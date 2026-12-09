@@ -10,11 +10,17 @@
 - Save an editable snapshot, then use **Export fixed HTML** once the images and captions are complete. The exported copy contains its own assets and has no editor controls. Retain that file as submitted.
 - To rebuild the download artifacts from source, run `python3 portfolio/export.py /path/to/downloads` from the repository root.
 
+## V1 handoff
+
+V1 has 14 numbered pages. The competitive research page groups online study and timers separately from physical toys and digital companions. The iteration overview uses original archive screenshots and links to the full September–November sequence. The Business Model page carries over the original presentation's proposed revenue streams.
+
+Page 14 (`#objects`) is reserved for the physical product iteration. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive remains a reference copy for that update.
+
 ## Image evidence
 
 | Asset | Capture or source |
 | --- | --- |
-| `early-concept.png` | Original LOOP PET landing-page archive. Captured in isolated Chromium. |
+| `early-concept.png` | Original LOOP PET landing-page screenshot, copied from `desktop_top.png` in the supplied October archive. |
 | `early-companion.png` | Interactive LOOP PET soft prototype archive. Captured in isolated Chromium. |
 | `early-physical-concept.png` | Original LOOP PET archive’s desk, wrist and bag form studies. |
 | `keychain-lavender.png` | Retouched from the supplied team prototype photo. |
@@ -27,9 +33,8 @@
 | `wardrobe.png` | Product screenshot from the joint Eumo presentation assets. |
 | `iteration-shop.png` | October Eumo v2 archive, `docs/images/eumo-v2-shop.png`. |
 | `iteration-floating.png`, `iteration-woodland.png`, `iteration-flower.png`, `iteration-burrow.png` | November development captures from `docs/images/`: `eumo-floating-crisp.png`, `eumo-woodland-day.png`, `eumo-flower-day.png`, and `eumo-burrow-personalized.png`. |
-| `compare-zoom.png`, `compare-discord.png` | Brand marks from [Simple Icons](https://simpleicons.org/). The marks belong to their respective owners. |
-| `compare-habitica.png` | Habitica logo by HabitRPG, Inc., converted from the [original SVG](https://github.com/HabitRPG/habitica/blob/develop/website/client/src/assets/svg/habitica-logo-purple.svg) to PNG. [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). |
-| `compare-focusmate.png`, `compare-study-together.png`, `compare-forest.png` | Original illustrations of the products' core features. |
+| `reference-study.png`, `reference-pet.png`, `competitor-reference-illustrations.png`, `reference-mole.png` | Copied from the original Eumo presentation. The Pomodoro and Cat On Chair illustrations share the reference sprite. See `present/THIRD_PARTY.md` for image provenance. |
+| `folio-shovel.png`, `folio-pickaxe.png` | Eumo's original Garden shovel and Focus pickaxe artwork, rasterized for the page numbers. |
 
 The iteration timeline uses the author's estimate of roughly 40–50 working versions. September reflects the author's account of the initial brief. The earliest dated LOOP PET archive is from October, and the Git history provides evidence for the selected October and November milestones.
 
