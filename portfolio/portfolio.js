@@ -91,9 +91,24 @@ if (document.body.hasAttribute('data-local-editor')) {
     clone.querySelectorAll('[contenteditable]').forEach(element => element.removeAttribute('contenteditable'));
     if (!creditText.textContent.trim()) clone.querySelector('#teaching-credit').hidden = true;
 
+    // Export the unenhanced markup so every panel also works without JavaScript.
+    clone.querySelector('#walkthrough [data-walkthrough-tabs]')?.removeAttribute('role');
+    clone.querySelectorAll('#walkthrough [data-walkthrough-tabs] [role="tab"]').forEach(tab => {
+      ['role', 'aria-controls', 'aria-selected', 'tabindex'].forEach(attribute => tab.removeAttribute(attribute));
+    });
+    clone.querySelectorAll('#walkthrough [data-walkthrough-panels] [role="tabpanel"]').forEach(panel => {
+      panel.hidden = false;
+      panel.removeAttribute('role');
+      panel.removeAttribute('tabindex');
+      const originalLabel = panel.dataset.walkthroughLabel;
+      if (originalLabel) panel.setAttribute('aria-labelledby', originalLabel);
+      else panel.removeAttribute('aria-labelledby');
+      delete panel.dataset.walkthroughLabel;
+    });
+
     if (fixed) {
       body.removeAttribute('data-local-editor');
-      clone.querySelectorAll('[data-editor], script').forEach(element => element.remove());
+      clone.querySelectorAll('[data-editor], script:not([data-walkthrough-script])').forEach(element => element.remove());
       clone.querySelectorAll('[data-editor-until-photo]').forEach(element => element.removeAttribute('data-editor-until-photo'));
     } else {
       const edit = clone.querySelector('#edit-text');

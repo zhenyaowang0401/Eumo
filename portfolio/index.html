@@ -27,15 +27,17 @@
     <a class="brand" href="#main" aria-label="Eumo portfolio home">Eu<span>mo</span><i aria-hidden="true"></i></a>
     <nav aria-label="Portfolio sections">
       <a href="#work">Work</a>
+      <a href="#brief">Need Key</a>
       <a href="#testing">Research</a>
       <a href="#iteration">Iteration</a>
+      <a href="#walkthrough">Walkthrough</a>
       <a href="#credits">Credits</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
+<main id="main" tabindex="-1">
+  <section class="hero wrap scroll-chapter" id="work" aria-labelledby="hero-title">
     <div class="hero-head">
       <div>
         <p class="eyebrow">Individual Portfolio · Zhenyao Wang</p>
@@ -47,71 +49,50 @@
         <a class="button" href="https://1111-phi-ten.vercel.app/#focus">Open Eumo <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="hero-work" id="work">
+    <div class="hero-work">
       <figure class="hero-piece hero-web">
-        <div class="piece-media"><img src="assets/focus.png" width="1440" height="970" alt="Eumo Focus studio with its pixel mole, personal task and timer." fetchpriority="high"></div>
-        <figcaption><a href="#outcome">Eumo Web <span aria-hidden="true">↘</span></a><small>App capture · Staged save</small></figcaption>
+        <a class="piece-link piece-media" href="#web-story" aria-label="Explore Eumo Web"><img src="assets/focus.png" width="1440" height="970" alt="Eumo’s pixel mole, personal task and timer on one screen." fetchpriority="high"><span class="piece-arrow" aria-hidden="true">↘</span></a>
+        <figcaption><a href="#web-story">Eumo Web</a><small>App capture · Staged save</small></figcaption>
       </figure>
       <figure class="hero-piece hero-key">
-        <div class="piece-media"><img src="assets/keychain-lavender.png" width="1254" height="1254" alt="Lavender beaded mole keychain with a matching clasp." fetchpriority="high"></div>
-        <figcaption><a href="#objects">NFC Keychain <span aria-hidden="true">↘</span></a><small>Retouched prototype photo</small></figcaption>
+        <a class="piece-link piece-media" href="#keychain-story" aria-label="Explore the NFC keychain"><img src="assets/keychain-lavender.png" width="1254" height="1254" alt="Lavender beaded mole keychain with a matching clasp." fetchpriority="high"><span class="piece-arrow" aria-hidden="true">↘</span></a>
+        <figcaption><a href="#keychain-story">NFC Keychain</a><small>Retouched prototype photo</small></figcaption>
       </figure>
       <figure class="hero-piece hero-device">
-        <div class="piece-media"><img src="assets/canele-yellow.png" width="1254" height="1254" alt="Yellow Canele handheld with a small display showing a pixel mole and digging timer." fetchpriority="high"></div>
-        <figcaption><a href="#objects">Canele <span aria-hidden="true">↘</span></a><small>Photo-based visualization</small></figcaption>
+        <a class="piece-link piece-media" href="#canele-story" aria-label="Explore Canele"><img src="assets/canele-yellow.png" width="1254" height="1254" alt="Yellow Canele with a small display showing a pixel mole and digging timer." fetchpriority="high"><span class="piece-arrow" aria-hidden="true">↘</span></a>
+        <figcaption><a href="#canele-story">Canele</a><small>Photo-based visualization</small></figcaption>
       </figure>
     </div>
   </section>
 
-  <section id="brief" class="section border" aria-labelledby="brief-title">
-    <div class="wrap brief-row">
-      <div>
+  <section class="brief-section wrap scroll-chapter" id="brief" tabindex="-1" aria-labelledby="brief-title">
+    <div class="opening-brief">
+      <div class="opening-overview">
         <p class="eyebrow">Client Brief</p>
-        <h2 id="brief-title" data-editable>Make it easier to <em>start again.</em></h2>
+        <h2 id="brief-title">What is Eumo?</h2>
+        <p data-editable>Eumo is a study companion for students who often work alone. Focus with a mole, discover its underground world and make it your own. Carry Eumo on an NFC keychain or study beside the handheld Canele.</p>
       </div>
-      <p class="section-lead" data-editable>Support students who set their own study goals. They choose a task, set the pace and decide what progress means. The mole and an optional friend provide company.</p>
-    </div>
-  </section>
-
-  <section id="objects" class="section object-section" aria-labelledby="objects-title">
-    <div class="wrap">
-      <p class="eyebrow">Physical Design</p>
-      <h2 id="objects-title" data-editable>From three ideas to <em>two objects.</em></h2>
-      <div class="object-grid">
-        <figure class="origin">
-          <img src="assets/early-physical-concept.png" loading="lazy" alt="Original LOOP PET design exploration showing desk, wrist and bag forms for the companion." width="1152" height="754">
-          <figcaption data-editable>Earliest archive · Desk, wrist and bag concept studies</figcaption>
-        </figure>
-        <div class="object-notes">
-          <article>
-            <p class="eyebrow">Bag · NFC Keychain</p>
-            <h3>Tap to reach the web</h3>
-            <p data-editable>The beaded mole carries a programmed link. A tap on a compatible phone opens it.</p>
-          </article>
-          <article>
-            <p class="eyebrow">Desk · Canele</p>
-            <h3>Study beside the mole</h3>
-            <p data-editable>The handheld has its own timer and digging scene. I worked on the four-digit pairing, device confirmation and web import. Yun Ye led the enclosure, form and visual design.</p>
-            <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/commit/6ce37b2b88972f2de3e3f31877db5bb8665a0b6d">Pairing and import iteration ↗</a>
-          </article>
-        </div>
-      </div>
-      <div class="photo-grid">
-        <figure class="photo-slot" data-photo-slot data-required-photo data-editor-until-photo hidden>
-          <img alt="Physical prototype or making process photograph" data-photo hidden>
-          <button class="photo-button" type="button" data-editor hidden>Add process photo</button>
-          <figcaption data-editable>Making process · Add the date, what is shown and the photographer’s credit.</figcaption>
-        </figure>
-        <figure class="photo-slot" data-photo-slot data-required-photo data-editor-until-photo hidden>
-          <img alt="Finished physical Canele enclosure" data-photo hidden>
-          <button class="photo-button" type="button" data-editor hidden>Add enclosure photo</button>
-          <figcaption data-editable>Finished Canele enclosure · Add the date and photographer’s credit.</figcaption>
-        </figure>
+      <div class="need-key">
+        <h2>Need Key</h2>
+        <dl>
+          <div><dt>Who</dt><dd data-editable>Undergraduate students who regularly study independently on a laptop at home or in a library.</dd></div>
+          <div><dt>Current situation</dt><dd data-editable>Starting a self-directed study task alone and returning to it after an interruption.</dd></div>
+          <div><dt>Improved situation</dt><dd data-editable>Easier starts and returns to the task, with a sense of company and control over the pace.</dd></div>
+        </dl>
       </div>
     </div>
+    <details class="source-fold brief-specs">
+      <summary>View Constraints and Specifications</summary>
+      <dl class="specs">
+        <div><dt>Focus after a pause</dt><dd>Paused time stays out of study totals. Target on Canele: 30 seconds studying, 10 seconds paused, then 30 seconds studying gives 60 ± 2 seconds in all three trials.</dd></div>
+        <div><dt>Connect Canele</dt><dd>Confirm on the device. Target: at least four of five first-time users connect within 60 seconds unaided. All three attempts without confirmation stay disconnected.</dd></div>
+        <div><dt>Keep earned rewards</dt><dd>Target: correct rewards appear in Eumo within 15 seconds in all three trials. Repeating the import adds zero extra items.</dd></div>
+      </dl>
+      <p class="scope">The three browser timing checks came in at 60.33, 60.24 and 60.27 seconds. The figures above set the targets for Canele.</p>
+    </details>
   </section>
 
-  <section id="testing" class="section research-section" aria-labelledby="testing-title">
+  <section id="testing" class="section research-section scroll-chapter" tabindex="-1" aria-labelledby="testing-title">
     <div class="wrap">
       <p class="eyebrow">Research &amp; User Testing</p>
       <h2 id="testing-title" data-editable>What should help <em>someone return?</em></h2>
@@ -141,11 +122,19 @@
           <div class="study-links"><a class="source-link" href="https://doi.org/10.1007/s10648-019-09498-w">Sailer &amp; Homner ↗</a><a class="source-link" href="https://doi.org/10.1037/0033-2909.125.6.627">Deci et al. ↗</a></div>
         </article>
       </div>
-      <p class="scope" data-editable>These studies informed the design. The Eumo pilot will track time to start, return after a break, perceived company and willingness to continue without a bonus.</p>
-      <div class="testing-band">
-        <div><strong>Formative input</strong><p data-editable>Instructor critique asked for clearer design rationale. Reported feedback highlighted outfits, computer use and simpler controls.</p></div>
-        <div><strong>69 software checks passed</strong><p data-editable>38 co-study, 24 device and save, and 7 friends checks. The six-person user pilot remains pending.</p><a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/tree/f096ce4012de8c44e356445a7f7a9caea9712f95/tests">Test files ↗</a></div>
-      </div>
+      <figure class="feedback-map" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">Early feedback → design response</h3>
+        <dl>
+          <div><dt>Study on a computer</dt><dd>Web and desktop access</dd></div>
+          <div><dt>Give outfits a purpose</dt><dd>Earn or redeem accessories through study</dd></div>
+          <div><dt>Simplify the controls</dt><dd>Shorter copy around the task and timer</dd></div>
+        </dl>
+        <figcaption>Reported formative feedback from the project archive. <a href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/presentation-evidence.md#L105-L119">Evidence notes ↗</a></figcaption>
+      </figure>
+      <details class="source-fold">
+        <summary>Software verification <span>69 checks passed</span></summary>
+        <p class="scope">Automated code checks: 38 co-study, 24 device and save, and 7 friends. <a href="https://github.com/zhenyaowang0401/Eumo/tree/f096ce4012de8c44e356445a7f7a9caea9712f95/tests">Test files ↗</a></p>
+      </details>
       <details class="source-fold" id="comparisons">
         <summary>Competitive research <span>Six references</span></summary>
         <div class="compare-grid">
@@ -156,12 +145,12 @@
           <article><h3>Forest</h3><p>A focus timer grows a tree. Eumo carries earned progress across early endings.</p><a href="https://www.forestapp.cc/">Official product site ↗</a></article>
           <article><h3>Habitica</h3><p>Task checkoffs earn game rewards. Eumo tracks time and lets the learner opt into a goal review.</p><a href="https://github.com/HabitRPG/habitica/blob/develop/website/common/locales/en/front.json">Official feature copy ↗</a></article>
         </div>
-        <p class="scope">Forest follows the November research log. Focusmate’s core flow is documented in an independent connector. Study Together’s current room features are pending direct verification.</p>
+        <p class="scope">Forest follows the November research log. Focusmate’s core flow is documented in an independent connector. Study Together informed the concept of a community study room.</p>
       </details>
     </div>
   </section>
 
-  <section id="iteration" class="section border" aria-labelledby="iteration-title">
+  <section id="iteration" class="section border scroll-chapter" tabindex="-1" aria-labelledby="iteration-title">
     <div class="wrap">
       <p class="eyebrow">Iteration</p>
       <h2 id="iteration-title" data-editable>How the companion <em>took shape.</em></h2>
@@ -178,6 +167,10 @@
           <img src="assets/early-pixels.png" width="1440" height="1145" loading="lazy" alt="Archived pixel build showing a mole diving into a mine beside the early focus controls.">
           <figcaption data-editable><strong>Make effort visible.</strong> The pixel mine turns elapsed time into a changing scene.</figcaption>
         </figure>
+        <figure>
+          <img src="assets/focus.png" width="1440" height="970" loading="lazy" alt="Current Focus screen with a woodland backdrop, pixel mine and cream timer controls.">
+          <figcaption data-editable><strong>Give the world a visual identity.</strong> Woodland pixels and restrained controls keep the mine and task in view.</figcaption>
+        </figure>
       </div>
       <div class="timeline">
         <article><time datetime="2026-10-21">Oct 21</time><p data-editable><strong>Early exits lost progress.</strong> Keep active time and settle earned rewards when the session ends.</p><a href="https://github.com/zhenyaowang0401/Eumo/commit/1636472a18abbfab21c2b4db0037e080e41e7eee">Reward history ↗</a></article>
@@ -187,55 +180,309 @@
     </div>
   </section>
 
-  <section id="outcome" class="section outcome-section" aria-labelledby="outcome-title">
+  <section id="objects" class="section object-section scroll-chapter" tabindex="-1" aria-labelledby="objects-title">
     <div class="wrap">
-      <p class="eyebrow">Outcome · Design &amp; Engineering</p>
-      <h2 id="outcome-title" data-editable>Choose a task. <em>Study with company.</em></h2>
-      <div class="outcomes-grid">
-        <article>
-          <figure><img src="assets/current-shared.png" loading="lazy" width="960" height="848" alt="Two staged Eumo accounts in a shared Challenge room with visible moles and separate timers."><figcaption>Co-study · Captured with two local demo accounts</figcaption></figure>
-          <h3>One start, two timers</h3>
-          <p data-editable>Pause independently. Wave to a friend. The scene stays mounted as the timers tick.</p>
-          <details class="record-detail">
-            <summary>View the co-study record</summary>
-            <figure><img src="assets/current-record.png" loading="lazy" width="1354" height="1525" alt="Calendar and activity log showing a demo partner, Challenge round and local start time."><figcaption>Personal record · Staged account</figcaption></figure>
-          </details>
-        </article>
-        <article>
-          <figure><img src="assets/goal-review.png" width="420" height="586" loading="lazy" alt="Goal review with buttons for partial progress or changing tasks."><figcaption>Goal review · Staged 20-minute solo session</figcaption></figure>
-          <h3>4 base stars + up to 2 goal stars</h3>
-          <p data-editable>In a 20-minute solo session, partial progress can earn the optional bonus. Switching tasks keeps earned base stars.</p>
-          <details class="record-detail">
-            <summary>View reward rules</summary>
-            <p>Base stars accrue every five active minutes. An opted-in and confirmed goal earns one extra star per ten active minutes, capped at two. A verified 20-minute challenge round and review earn a separate point. Pauses and breaks earn no focus time.</p>
-            <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/goal-rewards.js">Goal reward rules in code ↗</a>
-          </details>
-        </article>
-        <article>
-          <figure><img src="assets/wardrobe.png" loading="lazy" alt="The team’s Eumo wardrobe showing collectible outfits and accessories."><figcaption>Wardrobe · Joint project capture</figcaption></figure>
-          <h3>Dress the mole</h3>
-          <p data-editable>I contributed to selected outfits and accessory series so learners can make the companion their own.</p>
-        </article>
+      <p class="eyebrow">Physical Design</p>
+      <h2 id="objects-title" data-editable>From three ideas to <em>two objects.</em></h2>
+      <div class="object-grid">
+        <figure class="origin">
+          <img src="assets/early-physical-concept.png" loading="lazy" alt="Original LOOP PET design exploration showing desk, wrist and bag forms for the companion." width="1152" height="754">
+          <figcaption data-editable>Earliest archive · Desk, wrist and bag concept studies</figcaption>
+        </figure>
+        <div class="object-notes">
+          <article>
+            <p class="eyebrow">Bag · NFC Keychain</p>
+            <h3>A wearable entry point</h3>
+            <p data-editable>Translate the pixel silhouette into beads and a clasp so the companion can travel on a bag.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Desk · Canele</p>
+            <h3>Study beside the mole</h3>
+            <p data-editable>The handheld has its own timer and digging scene. I worked on the four-digit pairing, device confirmation and web import. Yun Ye led the enclosure, form and visual design.</p>
+            <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/commit/6ce37b2b88972f2de3e3f31877db5bb8665a0b6d">Pairing and import iteration ↗</a>
+          </article>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-slot" data-photo-slot data-required-photo data-editor-until-photo hidden>
+          <img alt="Physical prototype or making process photograph" data-photo hidden>
+          <button class="photo-button" type="button" data-editor hidden>Add process photo</button>
+          <figcaption data-editable>Making process · Add the date, what is shown and the photographer’s credit.</figcaption>
+        </figure>
+        <figure class="photo-slot" data-photo-slot data-required-photo data-editor-until-photo hidden>
+          <img alt="Finished physical Canele enclosure" data-photo hidden>
+          <button class="photo-button" type="button" data-editor hidden>Add enclosure photo</button>
+          <figcaption data-editable>Finished Canele enclosure · Add the date and photographer’s credit.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="next" class="section border" aria-labelledby="next-title">
+  <section id="walkthrough" class="section walkthrough scroll-chapter" tabindex="-1" aria-labelledby="walkthrough-title">
+    <div class="wrap">
+      <div class="walkthrough-heading">
+        <div>
+          <p class="eyebrow">Outcome · Product Walkthrough</p>
+          <h2 id="walkthrough-title">The product <em>in use.</em></h2>
+        </div>
+        <a class="button" href="https://1111-phi-ten.vercel.app/#focus">Open Eumo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="walkthrough-layout">
+        <div class="walkthrough-tabs" data-walkthrough-tabs aria-label="Eumo features">
+          <a href="#setup-story">Setup</a>
+          <a href="#web-story">Focus</a>
+          <a href="#chat-story">Chat &amp; Voice</a>
+          <a href="#friends-story">Co-study</a>
+          <a href="#music-story">Music &amp; Floating</a>
+          <a href="#rewards-story">Goals &amp; Rewards</a>
+          <a href="#record-story">Record</a>
+          <a href="#home-story">Home &amp; Equipment</a>
+          <a href="#keychain-story">NFC Keychain</a>
+          <a href="#canele-story">Canele</a>
+        </div>
+        <div class="walkthrough-panels" data-walkthrough-panels>
+        <section id="setup-story" class="walkthrough-panel" aria-labelledby="setup-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Setup</p>
+              <h3 id="setup-story-title" data-editable>Meet <em>your mole.</em></h3>
+              <p data-editable>Give your companion a name, a color and a world to live in.</p>
+              <ul class="showcase-steps">
+                <li><strong>Language</strong> switches between English and Simplified Chinese.</li>
+                <li><strong>Mole name</strong> and <strong>Color</strong> personalize your companion.</li>
+                <li><strong>Start</strong> takes you to Focus. You can return to setup to change the look.</li>
+              </ul>
+            </div>
+            <figure class="showcase-media showcase-screen">
+                <img src="assets/current-setup.png" width="1312" height="802" loading="lazy" alt="Eumo setup with the pixel mole preview, name field, color swatches, language and Start.">
+              <figcaption>Mole setup · Product capture</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="web-story" class="walkthrough-panel" aria-labelledby="web-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Eumo Web</p>
+              <h3 id="web-story-title" data-editable>Study at your <em>own pace.</em></h3>
+              <p data-editable>Set your own task and pace. The mole digs while the timer runs.</p>
+              <ol class="showcase-steps">
+                <li><strong>Study / Work</strong> sets what you’re doing. Enter a task and pick 5–120 minutes.</li>
+                <li><strong>Start / Pause</strong> controls digging. <strong>End session</strong> keeps your active time.</li>
+                <li><strong>Break</strong> starts a separate timer while the mole rests.</li>
+              </ol>
+            </div>
+            <figure class="showcase-media showcase-screen">
+              <img src="assets/focus.png" width="1440" height="970" loading="lazy" alt="Eumo Focus with the mole, personal task, timer and Goal bonus controls.">
+              <figcaption>App capture · Staged save</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="chat-story" class="walkthrough-panel" aria-labelledby="chat-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Chat &amp; Voice</p>
+              <h3 id="chat-story-title" data-editable>Talk to <em>your mole.</em></h3>
+              <p data-editable>Ask for a first step, plan a study session or chat on a break.</p>
+              <ol class="showcase-steps">
+                <li>Open the <strong>chat</strong> panel in Focus. Type or tap the microphone and speak.</li>
+                <li>Tap the mic again to finish. Check or edit the transcript, then press <strong>Send</strong>.</li>
+                <li>The mole replies in text. Open the full conversation for prompts like <strong>Plan today</strong>.</li>
+              </ol>
+              <details class="source-fold showcase-more">
+                <summary>Voice and privacy</summary>
+                <p>Dictation needs internet and microphone permission. You can choose whether to share the current task and focus summary when you send a message.</p>
+                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/commit/e812e586ebd5dd8e6aa3304b706601727edccab8">Voice input on GitHub ↗</a>
+              </details>
+            </div>
+            <figure class="showcase-media showcase-screen">
+              <img src="assets/companion-chat.png" width="700" height="592" loading="lazy" alt="Luka's chat panel showing a sample conversation, quick prompts and a microphone button.">
+              <figcaption>Chat · Staged conversation</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="friends-story" class="walkthrough-panel" aria-labelledby="friends-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Co-study</p>
+              <h3 id="friends-story-title" data-editable>Start together. <em>Pause on your own.</em></h3>
+              <p data-editable>Invite a friend into a shared mining scene. Each person controls their own timer.</p>
+              <ol class="showcase-steps">
+                <li>Add a friend by code. In Focus, open <strong>Study together</strong>, choose <strong>Together</strong> or <strong>Challenge</strong> and invite them.</li>
+                <li>After they join, set your own tasks and select <strong>Ready</strong>. The host starts the countdown.</li>
+                <li>Use <strong>Wave</strong> to say hi. Pause or end independently, then review your round.</li>
+              </ol>
+              <details class="source-fold showcase-more">
+                <summary>Challenge points</summary>
+                <p>Together keeps the usual time rewards. Challenge adds one separate point for 20 verified active minutes and a saved review, with up to two rounds per room.</p>
+                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/CO_STUDY.md#product-decisions-and-limits">Co-study rules ↗</a>
+              </details>
+            </div>
+            <figure class="showcase-media showcase-screen">
+              <img src="assets/current-shared.png" width="960" height="848" loading="lazy" alt="Two demo accounts in Challenge showing their moles, tasks and separate timers beside the Wave control.">
+              <figcaption>Co-study · Staged two-person room</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="music-story" class="walkthrough-panel" aria-labelledby="music-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Music &amp; Floating</p>
+              <h3 id="music-story-title" data-editable>Set the mood. <em>Keep the mole close.</em></h3>
+              <p data-editable>Choose a soundtrack or keep the timer visible beside your work.</p>
+              <ul class="showcase-steps">
+                <li><strong>Music</strong> opens the player. Pick a track or white noise and press play.</li>
+                <li><strong>Float mole</strong> keeps the same timer and mine in a small window on supported desktop browsers and in the desktop app.</li>
+                <li><strong>Study prompts</strong> lets you choose reminders to start or resume a task.</li>
+              </ul>
+            </div>
+            <div class="showcase-media showcase-pair">
+              <figure class="showcase-screen">
+                  <img src="assets/current-music.png" width="680" height="564" loading="lazy" alt="Eumo music player showing its track library and playback controls.">
+                <figcaption>Music library · Product capture</figcaption>
+              </figure>
+              <figure class="showcase-screen">
+                  <img src="assets/floating-mole.png" width="400" height="479" loading="lazy" alt="Small Eumo floating window showing the mole, timer and depth.">
+                <figcaption>Floating mole · Desktop view</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="rewards-story" class="walkthrough-panel" aria-labelledby="rewards-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Rewards &amp; Review</p>
+              <h3 id="rewards-story-title" data-editable>Keep what <em>you earned.</em></h3>
+              <p data-editable>Twenty active minutes earn four base stars. A goal you choose can add up to two more.</p>
+              <ol class="showcase-steps">
+                <li>In a solo Study or Work session, enter a task and turn on <strong>Goal bonus</strong> before starting.</li>
+                <li>At the end, tell Eumo whether you worked on that task. Partial progress qualifies.</li>
+                <li>If you switched tasks, keep your base stars and choose a new goal next time.</li>
+              </ol>
+              <details class="source-fold showcase-more">
+                <summary>How the stars are counted</summary>
+                <p>Every five active minutes earns one base star. A confirmed goal earns one extra star per ten active minutes, capped at two. Pauses and breaks add zero study time. Challenge points are tracked separately.</p>
+                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/goal-rewards.js">Goal reward rules ↗</a>
+              </details>
+            </div>
+            <figure class="showcase-media showcase-screen">
+              <img src="assets/goal-review.png" width="420" height="586" loading="lazy" alt="Goal review showing that partial progress qualifies and switching tasks keeps base stars.">
+              <figcaption>Goal review · Staged 20-minute session</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="record-story" class="walkthrough-panel" aria-labelledby="record-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Record</p>
+              <h3 id="record-story-title" data-editable>See when <em>you showed up.</em></h3>
+              <p data-editable>Look back at what you worked on, how much active time you logged and who studied with you.</p>
+              <ol class="showcase-steps">
+                <li>Open <strong>Today and reports</strong> from Focus, then choose a date in the calendar.</li>
+                <li>Review your study and work totals, tasks and saved reflections.</li>
+                <li>A co-study entry shows the friend, round and start time when available in this browser's record.</li>
+              </ol>
+            </div>
+            <figure class="showcase-media showcase-screen">
+              <img src="assets/current-record.png" width="1354" height="1525" loading="lazy" alt="Calendar and activity log showing a demo partner, a Challenge round and a local start time.">
+              <figcaption>Personal record · Staged save</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="home-story" class="walkthrough-panel" aria-labelledby="home-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Home &amp; Equipment</p>
+              <h3 id="home-story-title" data-editable>Make it <em>yours.</em></h3>
+              <p data-editable>Turn stars and discoveries into outfits, tools and a home for your mole.</p>
+              <ol class="showcase-steps">
+                <li>In <strong>Equipment</strong>, buy or redeem a piece in <strong>Shop</strong>. Equip it from <strong>Owned</strong>.</li>
+                <li>In <strong>Home → Craft decor</strong>, turn spare finds into furniture. Pick <strong>Place at home</strong> and choose a spot.</li>
+                <li>Move your furniture later in <strong>Decorate</strong> or visit a friend's burrow.</li>
+              </ol>
+            </div>
+            <div class="showcase-media showcase-pair">
+              <figure class="showcase-screen">
+                <img src="assets/current-home.png" width="1312" height="874" loading="lazy" alt="Eumo Home showing the furnished burrow and crafting, decorating and visiting controls.">
+                <figcaption>Home · Staged save</figcaption>
+              </figure>
+              <figure class="showcase-screen">
+                <img src="assets/wardrobe.png" loading="lazy" alt="Equipment wardrobe showing pixel outfits and accessories.">
+                <figcaption>Equipment · Joint project</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="keychain-story" class="walkthrough-panel" aria-labelledby="keychain-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">NFC Keychain</p>
+              <h3 id="keychain-story-title" data-editable>Take your <em>mole along.</em></h3>
+              <p data-editable>The beaded mole is a small physical shortcut back to Eumo.</p>
+              <ol class="showcase-steps">
+                <li>Clip the mole to your bag or keys.</li>
+                <li>Hold a compatible phone near its <strong>NFC tag</strong>.</li>
+                <li>Open the link on the phone to start a web session.</li>
+              </ol>
+            </div>
+            <figure class="showcase-media showcase-object">
+              <img src="assets/keychain-lavender.png" width="1254" height="1254" loading="lazy" alt="The lavender beaded Eumo mole and its clasp.">
+              <figcaption>Retouched prototype photo</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="canele-story" class="walkthrough-panel" aria-labelledby="canele-story-title">
+          <div class="showcase-grid">
+            <div class="showcase-copy">
+              <p class="eyebrow">Canele</p>
+              <h3 id="canele-story-title" data-editable>A companion <em>on your desk.</em></h3>
+              <p data-editable>Use a handheld timer beside your laptop and bring your earned rewards back to Eumo.</p>
+              <ol class="showcase-steps">
+                <li>On Canele, tap <strong>Start</strong> or <strong>Pause</strong>. Swipe the mine to revisit the tunnel.</li>
+                <li>Open <strong>Setup → Pair screen → New code</strong>. Enter the four digits in the web Focus Canele panel and confirm the connection on the device.</li>
+                <li>Tap <strong>END → End and save</strong>. The paired browser imports the settled session and its rewards.</li>
+              </ol>
+              <details class="source-fold showcase-more">
+                <summary>Offline use and reward import</summary>
+                  <p>Once the device clock is ready, the firmware can save a session offline. When the device reconnects, the paired browser uses session IDs to import each settled reward into that save once.</p>
+                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/SCREEN_PAIRING.md#配对流程">Pairing and sync guide ↗</a>
+              </details>
+            </div>
+            <figure class="showcase-media showcase-object">
+              <img src="assets/canele-yellow.png" width="1254" height="1254" loading="lazy" alt="The yellow Canele handheld with a built-in focus timer and pixel mole.">
+              <figcaption>Photo-based visualization</figcaption>
+            </figure>
+          </div>
+        </section>
+        </div>
+      </div>
+      <details class="source-fold engineering-notes">
+        <summary>Design &amp; engineering on GitHub</summary>
+      <ul class="change-list">
+        <li><strong>Study loop.</strong> I designed the self-review and separated earned time rewards from the optional goal bonus. <a href="#rewards-story">See the goal review ↗</a></li>
+        <li><strong>Shared space.</strong> I kept the mine scene mounted as timers update and added dated co-study history. <a href="https://github.com/zhenyaowang0401/Eumo/commit/f096ce4012de8c44e356445a7f7a9caea9712f95">Latest product changes ↗</a></li>
+        <li><strong>Physical link.</strong> I worked on device-confirmed pairing and importing settled device rewards into the browser save. <a href="https://github.com/zhenyaowang0401/Eumo/commit/6ce37b2b88972f2de3e3f31877db5bb8665a0b6d">Pairing and import changes ↗</a></li>
+        <li><strong>Character and collection.</strong> I contributed selected outfits and accessory series. <a href="#home-story">See the wardrobe ↗</a></li>
+      </ul>
+        <a class="source-link" href="https://1111-phi-ten.vercel.app/present/#demo">Team product walkthrough ↗</a>
+      </details>
+    </div>
+  </section>
+
+  <section id="next" class="section border scroll-chapter" aria-labelledby="next-title">
     <div class="wrap brief-row">
       <div>
         <p class="eyebrow">Next Steps</p>
-        <h2 id="next-title" data-editable>Take it into <em>real study.</em></h2>
+        <h2 id="next-title" data-editable>Keep building <em>for real study.</em></h2>
       </div>
       <ul class="next-list">
-        <li>Compare solo, co-study and Challenge in the six-person pilot.</li>
-        <li>Measure Canele pairing and reward import on the actual device.</li>
-        <li>Check timer and review controls with real phone keyboards.</li>
+        <li>Follow how students start, take breaks and return in their own study spaces.</li>
+        <li>Explore how a handheld companion fits alongside a laptop.</li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="section credits-section" id="credits" aria-labelledby="credit-title">
+<footer class="section credits-section" id="credits" tabindex="-1" aria-labelledby="credit-title">
   <div class="wrap">
     <div class="credit-grid">
       <div>
@@ -255,14 +502,14 @@
         <li>Kizilcec et al. studied 4,831 participants across six MOOCs. Associations with goal attainment motivate letting learners set their own tasks. <a href="https://doi.org/10.1016/j.compedu.2016.10.001">Publication ↗</a></li>
         <li>Shockley et al. analyzed 1,408 daily observations from 103 employees in a four-week camera-use experiment. The study measured work meetings. Eumo’s student pilot will test whether avatars provide enough company. <a href="https://doi.org/10.1037/apl0000948">Publication ↗</a></li>
         <li>The motivational estimate from Sailer and Homner is a standardized effect size. Their 16 motivational studies used different game elements. Deci et al. examined contingent extrinsic rewards and later voluntary engagement. <a href="https://doi.org/10.1007/s10648-019-09498-w">Gamification synthesis ↗</a> · <a href="https://doi.org/10.1037/0033-2909.125.6.627">Reward synthesis ↗</a></li>
-        <li>Early digital and form studies are archive captures. Focus, shared room, goal review and Record are staged product captures. The keychain image was retouched from a prototype photo. The Canele visualization uses the enclosure model and prototype photo as references. <a href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/present/THIRD_PARTY.md#L44-L56">Image provenance ↗</a></li>
-        <li>The final enclosure and making-process photographs are pending. <a href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/presentation-evidence.md#L105-L115">Project evidence record ↗</a></li>
+        <li>Early digital and form studies are archive captures. Focus, Chat, shared room, goal review, Record and Home use staged saves. The keychain image was retouched from a prototype photo. The Canele visualization uses the enclosure model and prototype photo as references. <a href="https://github.com/zhenyaowang0401/Eumo/blob/main/portfolio/README.md#image-evidence">Image provenance ↗</a></li>
         <li><a href="assets/dm-sans-OFL.txt" download="DM-Sans-OFL.txt" data-embed-license>DM Sans license</a> · <a href="assets/OFL.txt" download="Pixelify-Sans-OFL.txt" data-embed-license>Pixelify Sans license</a></li>
       </ul>
     </details>
     <p class="footer-line"><span>Eumo · Individual Portfolio</span><a href="#main">Back to top ↑</a></p>
   </div>
 </footer>
+<script defer src="walkthrough.js" data-walkthrough-script></script>
 <script defer src="portfolio.js"></script>
 </body>
 </html>

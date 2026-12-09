@@ -22,10 +22,13 @@ def standalone() -> str:
     page = (ROOT / 'index.html').read_text(encoding='utf-8')
     css = (ROOT / 'style.css').read_text(encoding='utf-8')
     script = (ROOT / 'portfolio.js').read_text(encoding='utf-8')
+    walkthrough = (ROOT / 'walkthrough.js').read_text(encoding='utf-8')
     css = re.sub(r'url\("(assets/[^"]+)"\)', lambda match: f'url("{data_uri(match[1])}")', css)
     page = re.sub(r'(src|href)="(assets/[^"]+)"', lambda match: f'{match[1]}="{data_uri(match[2])}"', page)
     page = page.replace('<link rel="stylesheet" href="style.css">', f'<style>\n{css}</style>')
     page = page.replace('<body>', '<body data-local-editor>')
+    page = page.replace('<script defer src="walkthrough.js" data-walkthrough-script></script>',
+                        f'<script data-walkthrough-script>\n{walkthrough}</script>')
     return page.replace('<script defer src="portfolio.js"></script>', f'<script>\n{script}</script>')
 
 
