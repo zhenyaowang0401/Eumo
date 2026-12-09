@@ -14,6 +14,9 @@
 | --- | --- |
 | `early-concept.png` | Original LOOP PET landing-page archive. Captured in isolated Chromium. |
 | `early-companion.png` | Interactive LOOP PET soft prototype archive. Captured in isolated Chromium. |
+| `early-physical-concept.png` | Original LOOP PET archive’s desk, wrist and bag form studies. |
+| `keychain-lavender.png` | Retouched from the supplied team prototype photo. |
+| `canele-yellow.png` | Product visualization based on the enclosure model and yellow working-prototype photo. |
 | `early-pixels.png` | Preserved LOOP PET Pixel v1 development preview. |
 | `focus.png`, `goal-review.png` | Product commit `f096ce4`, staged isolated save and test timer. |
 | `current-shared.png`, `current-record.png` | Product commit `f096ce4`, two local demo accounts using the actual shared API and database fixture. |
