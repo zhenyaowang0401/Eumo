@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f3e4">
 <meta name="description" content="Zhenyao Wang’s individual design engineering portfolio for Eumo, a web and physical study companion co-developed with Yun Ye.">
-<title>Eumo · Individual Portfolio by Zhenyao Wang</title>
+<title>Eumo · Zhenyao Wang</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,7 +37,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero wrap scroll-chapter" id="work" aria-labelledby="hero-title">
+  <section class="hero wrap scroll-chapter slide" id="work" tabindex="-1" aria-labelledby="hero-title">
     <div class="hero-head">
       <div>
         <p class="eyebrow">Individual Portfolio · Zhenyao Wang</p>
@@ -63,9 +63,10 @@
         <figcaption><a href="#canele-story">Canele</a><small>Photo-based visualization</small></figcaption>
       </figure>
     </div>
+    <div class="slide-next"><a href="#brief">Need Key <span aria-hidden="true">↓</span></a></div>
   </section>
 
-  <section class="brief-section wrap scroll-chapter" id="brief" tabindex="-1" aria-labelledby="brief-title">
+  <section class="brief-section wrap scroll-chapter slide" id="brief" tabindex="-1" aria-labelledby="brief-title">
     <div class="opening-brief">
       <div class="opening-overview">
         <p class="eyebrow">Client Brief</p>
@@ -90,98 +91,215 @@
       </dl>
       <p class="scope">The three browser timing checks came in at 60.33, 60.24 and 60.27 seconds. The figures above set the targets for Canele.</p>
     </details>
+    <div class="slide-next"><a href="#testing">Research <span aria-hidden="true">↓</span></a></div>
   </section>
 
-  <section id="testing" class="section research-section scroll-chapter" tabindex="-1" aria-labelledby="testing-title">
-    <div class="wrap">
+  <section id="testing" class="section research-section scroll-chapter slide" tabindex="-1" aria-labelledby="testing-title">
+    <div class="wrap slide-body">
       <p class="eyebrow">Research &amp; User Testing</p>
       <h2 id="testing-title" data-editable>What should help <em>someone return?</em></h2>
-      <div class="research-grid">
-        <article>
-          <p class="research-signal">Choose</p>
-          <h3>Keep the goal personal</h3>
-          <p data-editable>Across six MOOCs, goal-setting and strategic planning predicted learners’ self-selected goal attainment. Eumo gives learners their own task, pace and pause.</p>
-          <a class="source-link" href="https://doi.org/10.1016/j.compedu.2016.10.001">Kizilcec et al. · 2017 ↗</a>
-        </article>
-        <article>
-          <p class="research-signal">See progress</p>
-          <h3>Put effort on record</h3>
-          <p data-editable>Across <strong>138 randomized studies</strong>, monitoring progress helped people meet goals (<i>d</i> = 0.40). I connected active time to the digging scene and dated records.</p>
-          <a class="source-link" href="https://doi.org/10.1037/bul0000025">Harkin et al. · 2016 ↗</a>
-        </article>
-        <article>
-          <p class="research-signal">Study together</p>
-          <h3>Make presence visible</h3>
-          <p data-editable>A four-week workplace experiment linked camera use to fatigue. I chose an avatar-based room with independent timers as a lighter cue of presence.</p>
-          <a class="source-link" href="https://doi.org/10.1037/apl0000948">Shockley et al. · 2021 ↗</a>
-        </article>
-        <article>
-          <p class="research-signal">Come back</p>
-          <h3>Keep incentives optional</h3>
-          <p data-editable>Learning gamification showed a small motivational gain (<i>g</i> = 0.36). Some contingent rewards also reduced voluntary activity. Eumo caps the optional bonus and preserves base stars.</p>
-          <div class="study-links"><a class="source-link" href="https://doi.org/10.1007/s10648-019-09498-w">Sailer &amp; Homner ↗</a><a class="source-link" href="https://doi.org/10.1037/0033-2909.125.6.627">Deci et al. ↗</a></div>
-        </article>
-      </div>
-      <figure class="feedback-map" aria-labelledby="feedback-title">
-        <h3 id="feedback-title">Early feedback → design response</h3>
-        <dl>
-          <div><dt>Study on a computer</dt><dd>Web and desktop access</dd></div>
-          <div><dt>Give outfits a purpose</dt><dd>Earn or redeem accessories through study</dd></div>
-          <div><dt>Simplify the controls</dt><dd>Shorter copy around the task and timer</dd></div>
-        </dl>
-        <figcaption>Reported formative feedback from the project archive. <a href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/presentation-evidence.md#L105-L119">Evidence notes ↗</a></figcaption>
-      </figure>
-      <details class="source-fold">
-        <summary>Software verification <span>69 checks passed</span></summary>
-        <p class="scope">Automated code checks: 38 co-study, 24 device and save, and 7 friends. <a href="https://github.com/zhenyaowang0401/Eumo/tree/f096ce4012de8c44e356445a7f7a9caea9712f95/tests">Test files ↗</a></p>
-      </details>
-      <details class="source-fold" id="comparisons">
-        <summary>Competitive research <span>Six references</span></summary>
-        <div class="compare-grid">
-          <article><h3>Zoom</h3><p>Live audio and video. Eumo takes the shared start into a quiet visual room.</p><a href="https://github.com/zoom/meetingsdk-web/blob/master/index.d.ts">Official SDK ↗</a></article>
-          <article><h3>Discord</h3><p>Persistent text and voice channels. Eumo uses a private, task-centered room.</p><a href="https://github.com/discord/discord-api-docs/blob/main/developers/resources/channel.mdx">Official channel types ↗</a></article>
-          <article><h3>Focusmate</h3><p>Scheduled virtual coworking with an accountability partner. Eumo starts with a known friend.</p><a href="https://github.com/microsoft/PowerPlatformConnectors/blob/fe3cb660520a18fa39eee014ee0c41cabf4452a4/independent-publisher-connectors/Focusmate/readme.md">Connector documentation ↗</a></article>
-          <article><h3>Study Together</h3><p>Reference for community study rooms. Eumo uses two-person invites and independent pauses.</p><a href="https://www.studytogether.com/">Product overview ↗</a></article>
-          <article><h3>Forest</h3><p>A focus timer grows a tree. Eumo carries earned progress across early endings.</p><a href="https://www.forestapp.cc/">Official product site ↗</a></article>
-          <article><h3>Habitica</h3><p>Task checkoffs earn game rewards. Eumo tracks time and lets the learner opt into a goal review.</p><a href="https://github.com/HabitRPG/habitica/blob/develop/website/common/locales/en/front.json">Official feature copy ↗</a></article>
+      <div class="research-layout">
+        <div class="research-grid">
+          <article>
+            <p class="research-signal">Choose</p>
+            <h3>Keep the goal personal</h3>
+            <p data-editable>Across six MOOCs, planning and goal-setting predicted goal attainment. In Eumo, learners choose the task and pace.</p>
+            <a class="source-link" href="https://doi.org/10.1016/j.compedu.2016.10.001">Kizilcec et al. · 2017 ↗</a>
+          </article>
+          <article>
+            <p class="research-signal">See progress</p>
+            <h3>Put effort on record</h3>
+            <p data-editable>Across <strong>138 randomized studies</strong>, progress monitoring helped people meet goals (<i>d</i> = 0.40). Eumo shows active time through digging and records.</p>
+            <a class="source-link" href="https://doi.org/10.1037/bul0000025">Harkin et al. · 2016 ↗</a>
+          </article>
+          <article>
+            <p class="research-signal">Study together</p>
+            <h3>Make presence visible</h3>
+            <p data-editable>A workplace experiment linked camera use to fatigue. Eumo uses avatars and independent timers for quiet presence.</p>
+            <a class="source-link" href="https://doi.org/10.1037/apl0000948">Shockley et al. · 2021 ↗</a>
+          </article>
+          <article>
+            <p class="research-signal">Come back</p>
+            <h3>Keep incentives optional</h3>
+            <p data-editable>Gamification showed a small motivational gain (<i>g</i> = 0.36). Some contingent rewards reduced voluntary activity. Eumo caps the optional bonus.</p>
+            <div class="study-links"><a class="source-link" href="https://doi.org/10.1007/s10648-019-09498-w">Sailer &amp; Homner ↗</a><a class="source-link" href="https://doi.org/10.1037/0033-2909.125.6.627">Deci et al. ↗</a></div>
+          </article>
         </div>
-        <p class="scope">Forest follows the November research log. Focusmate’s core flow is documented in an independent connector. Study Together informed the concept of a community study room.</p>
-      </details>
+        <figure class="feedback-map" aria-labelledby="feedback-title">
+          <h3 id="feedback-title">Early feedback</h3>
+          <dl>
+            <div><dt>Study on a computer</dt><dd>Web and desktop access</dd></div>
+            <div><dt>Give outfits a purpose</dt><dd>Earn or redeem accessories through study</dd></div>
+            <div><dt>Simplify the controls</dt><dd>Shorter copy around the task and timer</dd></div>
+          </dl>
+          <figcaption>Reported in the project archive.</figcaption>
+        </figure>
+      </div>
+      <div class="slide-next"><a href="#comparisons">Competitive research <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
-  <section id="iteration" class="section border scroll-chapter" tabindex="-1" aria-labelledby="iteration-title">
-    <div class="wrap">
+  <section id="comparisons" class="section compare-section scroll-chapter slide" tabindex="-1" aria-labelledby="comparisons-title">
+    <div class="wrap slide-body">
+      <p class="eyebrow">Competitive Research</p>
+      <h2 id="comparisons-title" data-editable>Where Eumo <em>fits.</em></h2>
+      <div class="compare-grid">
+        <article><span class="compare-mark"><img src="assets/compare-zoom.png" width="200" height="46" loading="lazy" alt=""></span><h3>Zoom</h3><p>Live audio and video. Eumo takes the shared start into a quiet visual room.</p></article>
+        <article><span class="compare-mark"><img src="assets/compare-discord.png" width="201" height="154" loading="lazy" alt=""></span><h3>Discord</h3><p>Persistent text and voice channels. Eumo gives friends a private room around a study task.</p></article>
+        <article><span class="compare-mark"><img src="assets/compare-focusmate.png" width="208" height="116" loading="lazy" alt="Feature illustration of two partners joining a scheduled video session."></span><h3>Focusmate</h3><p>Scheduled coworking with a matched partner. Eumo opens a session with a friend you already know.</p></article>
+        <article><span class="compare-mark"><img src="assets/compare-study-together.png" width="206" height="122" loading="lazy" alt="Feature illustration of a group study room."></span><h3>Study Together</h3><p>Community study rooms. Eumo gives two friends private invites and independent pauses.</p></article>
+        <article><span class="compare-mark"><img src="assets/compare-forest.png" width="198" height="120" loading="lazy" alt="Feature illustration of a focus timer and growing tree."></span><h3>Forest</h3><p>A focus timer grows a tree. Eumo makes effort visible through digging and keeps earned progress after an early finish.</p></article>
+        <article><span class="compare-mark"><img src="assets/compare-habitica.png" width="256" height="55" loading="lazy" alt=""></span><h3>Habitica</h3><p>Task checkoffs earn game rewards. Eumo uses active study time and offers a short self-review.</p></article>
+      </div>
+      <div class="slide-next"><a href="#iteration">Iteration <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <section id="iteration" class="section border scroll-chapter slide iteration-slide" tabindex="-1" aria-labelledby="iteration-title">
+    <div class="wrap slide-body">
       <p class="eyebrow">Iteration</p>
       <h2 id="iteration-title" data-editable>How the companion <em>took shape.</em></h2>
-      <div class="early-grid">
-        <figure>
-          <img src="assets/early-concept.png" width="1440" height="900" loading="lazy" alt="Original green LOOP PET concept page with the Start a little headline and an early pixel mole.">
-          <figcaption data-editable><strong>Start small.</strong> Original LOOP PET concept tests the idea of beginning alongside a mole.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/early-companion.png" width="1440" height="900" loading="lazy" alt="Early lilac LOOP PET prototype with Momo beside a 25-minute timer.">
-          <figcaption data-editable><strong>Make it playable.</strong> Early interactive build adds a persistent timer and collection.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/early-pixels.png" width="1440" height="1145" loading="lazy" alt="Archived pixel build showing a mole diving into a mine beside the early focus controls.">
-          <figcaption data-editable><strong>Make effort visible.</strong> The pixel mine turns elapsed time into a changing scene.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/focus.png" width="1440" height="970" loading="lazy" alt="Current Focus screen with a woodland backdrop, pixel mine and cream timer controls.">
-          <figcaption data-editable><strong>Give the world a visual identity.</strong> Woodland pixels and restrained controls keep the mine and task in view.</figcaption>
-        </figure>
-      </div>
-      <div class="timeline">
-        <article><time datetime="2026-10-21">Oct 21</time><p data-editable><strong>Early exits lost progress.</strong> Keep active time and settle earned rewards when the session ends.</p><a href="https://github.com/zhenyaowang0401/Eumo/commit/1636472a18abbfab21c2b4db0037e080e41e7eee">Reward history ↗</a></article>
-        <article><time datetime="2026-11-25">Nov 25</time><p data-editable><strong>Presence alone could not coordinate a start.</strong> Add a two-friend invitation, readiness and independent pauses.</p><a href="https://github.com/zhenyaowang0401/Eumo/commit/62cca68dd598294e89a67457f06376d8cb52e915">Shared-room history ↗</a></article>
-        <article><time datetime="2026-12-09">Dec 9</time><p data-editable><strong>Time showed duration.</strong> Add an optional goal self-review, stable timer updates and a dated co-study record.</p><a href="https://github.com/zhenyaowang0401/Eumo/commit/f096ce4012de8c44e356445a7f7a9caea9712f95">Release history ↗</a></article>
-      </div>
+      <p class="section-lead iteration-estimate" data-editable><strong>About 40–50 working versions</strong> from September to November (project estimate).</p>
+
+      <article class="iteration-month" aria-labelledby="september-title">
+        <div class="iteration-month-head">
+          <div>
+            <time datetime="2026-09">September</time>
+            <h3 id="september-title" data-editable>Find where to help.</h3>
+          </div>
+          <p data-editable>Our starting question was how to help someone begin studying alone and return after an interruption. We started with company and control over the pace as the two things to design for.</p>
+        </div>
+        <a class="source-link" href="#brief">Starting brief and Need Key ↑</a>
+      </article>
+      <div class="slide-next"><a href="#iteration-october">October · Early prototypes <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
-  <section id="objects" class="section object-section scroll-chapter" tabindex="-1" aria-labelledby="objects-title">
-    <div class="wrap">
+  <section id="iteration-october" class="section border scroll-chapter slide iteration-slide" tabindex="-1" aria-labelledby="october-title">
+    <div class="wrap slide-body">
+      <div class="iteration-month-head">
+        <div>
+          <time datetime="2026-10">October</time>
+          <h2 id="october-title" data-editable>Turn a timer <em>into a world.</em></h2>
+        </div>
+        <p data-editable>The first LOOP PET screens paired a small starting task with a companion. A dedicated study timer and local progress gave the companion a daily routine.</p>
+      </div>
+      <div class="iteration-evidence">
+        <div class="early-grid">
+          <figure>
+            <img src="assets/early-concept.png" width="1440" height="900" loading="lazy" alt="Original green LOOP PET page with the Start a little headline and an early mole.">
+            <figcaption data-editable><strong>LOOP PET concept.</strong> A small start beside a companion.</figcaption>
+            </figure>
+          <figure>
+            <img src="assets/early-companion.png" width="1440" height="900" loading="lazy" alt="Lilac LOOP PET prototype showing Momo beside a 25-minute timer.">
+            <figcaption data-editable><strong>Interactive study timer.</strong> Focus controls, a closet and saved progress take shape.</figcaption>
+            </figure>
+        </div>
+        <ul class="iteration-milestones" role="list">
+          <li><h3 data-editable>Show effort as digging</h3><p data-editable>A countdown showed time left. Mining added visible depth and discoveries tied to active time.</p></li>
+          <li><h3 data-editable>Keep progress after an early finish</h3><p data-editable>People may stop before the bell. We made earned time and rewards carry into the next session.</p></li>
+          <li><h3 data-editable>Give discoveries somewhere to go</h3><p data-editable>The LOOP PET → Supermo → Eumo builds added a burrow, a chest and separate categories for outfits and tools.</p></li>
+        </ul>
+      </div>
+      <div class="slide-next"><a href="#iteration-october-world">October · The pixel world <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <section id="iteration-october-world" class="section border scroll-chapter slide iteration-slide" tabindex="-1" aria-labelledby="october-world-title">
+    <div class="wrap slide-body">
+      <div class="iteration-month-head">
+        <div>
+          <time datetime="2026-10">October</time>
+          <h2 id="october-world-title" data-editable>Give the mole <em>more to do.</em></h2>
+        </div>
+        <p data-editable>The pixel mine and wardrobe connected study time with collecting and personal choices. Chat, music and mutual friendships opened more ways to spend time with the mole.</p>
+      </div>
+      <div class="iteration-evidence">
+        <div class="early-grid">
+          <figure>
+            <img src="assets/early-pixels.png" width="1440" height="1145" loading="lazy" alt="Early pixel mine with a mole digging beside the timer.">
+            <figcaption data-editable><strong>Pixel mine.</strong> The mole descends as active time accumulates.</figcaption>
+            </figure>
+          <figure>
+            <img src="assets/iteration-shop.png" width="1440" height="1050" loading="lazy" alt="Archived Eumo v2 shop with pixel clothing and equipment.">
+            <figcaption data-editable><strong>Eumo wardrobe.</strong> The shop gains categories and a compact scrolling layout.</figcaption>
+            </figure>
+        </div>
+        <ul class="iteration-milestones" role="list">
+          <li><h3 data-editable>Make the companion respond</h3><p data-editable>The mole gained a chat window and distinct reactions for starting, pausing and taking a break.</p></li>
+          <li><h3 data-editable>Make room for music and exploration</h3><p data-editable>We added a music library, a mine you could revisit and rare finds to discover in longer sessions.</p></li>
+          <li><h3 data-editable>Bring real friends into the experience</h3><p data-editable>Friend codes and mutual requests let people decide who could see their shared status.</p></li>
+        </ul>
+      </div>
+      <div class="slide-next"><a href="#iteration-november">November · More places to focus <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <section id="iteration-november" class="section border scroll-chapter slide iteration-slide" tabindex="-1" aria-labelledby="november-title">
+    <div class="wrap slide-body">
+      <div class="iteration-month-head">
+        <div>
+          <time datetime="2026-11">November</time>
+          <h2 id="november-title" data-editable>Make room <em>for company.</em></h2>
+        </div>
+        <p data-editable>We explored how the mole could stay present across windows and how the pixel world could feel quieter around the timer.</p>
+      </div>
+      <div class="iteration-evidence">
+        <div class="early-grid">
+          <figure>
+            <img src="assets/iteration-floating.png" width="240" height="320" loading="lazy" alt="Early floating mine window with a mole, focus timer and controls.">
+            <figcaption data-editable><strong>A smaller window.</strong> The same timer stays visible while you work elsewhere.</figcaption>
+            </figure>
+          <figure>
+            <img src="assets/iteration-woodland.png" width="1440" height="960" loading="lazy" alt="November woodland pixel theme with an early forest scene and focus card.">
+            <figcaption data-editable><strong>Woodland study.</strong> Day and night moods around the mine.</figcaption>
+            </figure>
+        </div>
+        <ul class="iteration-milestones" role="list">
+          <li><h3 data-editable>Keep the mole in view</h3><p data-editable>The floating window carried the current focus timer and controls alongside other tabs.</p></li>
+          <li><h3 data-editable>Turn finds into decor</h3><p data-editable>Spare finds became materials for permanent decorations, giving discoveries a use beyond collecting.</p></li>
+          <li><h3 data-editable>Make setup easier to enter</h3><p data-editable>English and Chinese choices and an optional tour gave new learners a shorter path into Focus.</p></li>
+          <li><h3 data-editable>Refine scene and character together</h3><p data-editable>Woodland and floral trials changed the backdrop, silhouette and accessory fit while keeping the timer readable.</p></li>
+        </ul>
+      </div>
+      <div class="slide-next"><a href="#iteration-november-together">November · Across rooms and devices <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <section id="iteration-november-together" class="section border scroll-chapter slide iteration-slide" tabindex="-1" aria-labelledby="november-together-title">
+    <div class="wrap slide-body">
+      <div class="iteration-month-head">
+        <div>
+          <time datetime="2026-11">November</time>
+          <h2 id="november-together-title" data-editable>Study <em>across spaces.</em></h2>
+        </div>
+        <p data-editable>The burrow became a place to explore, the companion moved beyond the browser, and two friends could start a round together.</p>
+      </div>
+      <div class="iteration-evidence">
+        <div class="early-grid">
+          <figure>
+            <img src="assets/iteration-flower.png" width="1440" height="960" loading="lazy" alt="November flower backdrop and revised pixel mole on the focus screen.">
+            <figcaption data-editable><strong>Flower backdrop.</strong> A quieter palette keeps the task and timer readable.</figcaption>
+            </figure>
+          <figure>
+            <img src="assets/iteration-burrow.png" width="1440" height="1062" loading="lazy" alt="Personalized underground rooms with pixel furniture and connecting passages.">
+            <figcaption data-editable><strong>A lived-in burrow.</strong> Connected rooms and furniture make room for personal choices.</figcaption>
+            </figure>
+        </div>
+        <ul class="iteration-milestones" role="list">
+          <li><h3 data-editable>Open up the burrow</h3><p data-editable>Connected rooms replaced a single space. Learners could furnish their own burrow and visit a friend's.</p></li>
+          <li><h3 data-editable>Move focus onto the desktop</h3><p data-editable>Windows and macOS builds added a native floating window and a way to transfer saved progress.</p></li>
+          <li><h3 data-editable>Let people dictate to the mole</h3><p data-editable>Microphone permission and an editable transcript let learners check what they said before sending.</p></li>
+          <li><h3 data-editable>Bring handheld progress back</h3><p data-editable>Canele gained four-digit pairing confirmed on the device and a way to import its settled rewards once.</p></li>
+          <li><h3 data-editable>Give friends a shared start</h3><p data-editable>Presence became a two-person room where each friend could get ready, start together and pause independently.</p></li>
+        </ul>
+      </div>
+      <div class="slide-next"><a href="#objects">Physical Design <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <section id="objects" class="section object-section scroll-chapter slide" tabindex="-1" aria-labelledby="objects-title">
+    <div class="wrap slide-body">
       <p class="eyebrow">Physical Design</p>
       <h2 id="objects-title" data-editable>From three ideas to <em>two objects.</em></h2>
       <div class="object-grid">
@@ -199,7 +317,7 @@
             <p class="eyebrow">Desk · Canele</p>
             <h3>Study beside the mole</h3>
             <p data-editable>The handheld has its own timer and digging scene. I worked on the four-digit pairing, device confirmation and web import. Yun Ye led the enclosure, form and visual design.</p>
-            <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/commit/6ce37b2b88972f2de3e3f31877db5bb8665a0b6d">Pairing and import iteration ↗</a>
+
           </article>
         </div>
       </div>
@@ -215,11 +333,12 @@
           <figcaption data-editable>Finished Canele enclosure · Add the date and photographer’s credit.</figcaption>
         </figure>
       </div>
+      <div class="slide-next"><a href="#walkthrough">Product walkthrough <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
-  <section id="walkthrough" class="section walkthrough scroll-chapter" tabindex="-1" aria-labelledby="walkthrough-title">
-    <div class="wrap">
+  <section id="walkthrough" class="section walkthrough scroll-chapter slide" tabindex="-1" aria-labelledby="walkthrough-title">
+    <div class="wrap slide-body">
       <div class="walkthrough-heading">
         <div>
           <p class="eyebrow">Outcome · Product Walkthrough</p>
@@ -288,11 +407,7 @@
                 <li>Tap the mic again to finish. Check or edit the transcript, then press <strong>Send</strong>.</li>
                 <li>The mole replies in text. Open the full conversation for prompts like <strong>Plan today</strong>.</li>
               </ol>
-              <details class="source-fold showcase-more">
-                <summary>Voice and privacy</summary>
-                <p>Dictation needs internet and microphone permission. You can choose whether to share the current task and focus summary when you send a message.</p>
-                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/commit/e812e586ebd5dd8e6aa3304b706601727edccab8">Voice input on GitHub ↗</a>
-              </details>
+              <p class="showcase-note">Dictation needs internet and mic permission. Sharing the task with chat is optional.</p>
             </div>
             <figure class="showcase-media showcase-screen">
               <img src="assets/companion-chat.png" width="700" height="592" loading="lazy" alt="Luka's chat panel showing a sample conversation, quick prompts and a microphone button.">
@@ -311,11 +426,7 @@
                 <li>After they join, set your own tasks and select <strong>Ready</strong>. The host starts the countdown.</li>
                 <li>Use <strong>Wave</strong> to say hi. Pause or end independently, then review your round.</li>
               </ol>
-              <details class="source-fold showcase-more">
-                <summary>Challenge points</summary>
-                <p>Together keeps the usual time rewards. Challenge adds one separate point for 20 verified active minutes and a saved review, with up to two rounds per room.</p>
-                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/CO_STUDY.md#product-decisions-and-limits">Co-study rules ↗</a>
-              </details>
+              <p class="showcase-note">Together keeps the usual time rewards. Challenge adds one separate point for 20 verified active minutes and a saved review, with up to two rounds per room.</p>
             </div>
             <figure class="showcase-media showcase-screen">
               <img src="assets/current-shared.png" width="960" height="848" loading="lazy" alt="Two demo accounts in Challenge showing their moles, tasks and separate timers beside the Wave control.">
@@ -358,11 +469,10 @@
                 <li>At the end, tell Eumo whether you worked on that task. Partial progress qualifies.</li>
                 <li>If you switched tasks, keep your base stars and choose a new goal next time.</li>
               </ol>
-              <details class="source-fold showcase-more">
-                <summary>How the stars are counted</summary>
-                <p>Every five active minutes earns one base star. A confirmed goal earns one extra star per ten active minutes, capped at two. Pauses and breaks add zero study time. Challenge points are tracked separately.</p>
-                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/goal-rewards.js">Goal reward rules ↗</a>
-              </details>
+              <p class="showcase-note">Earn one base star every five active minutes. A confirmed goal adds one star per ten active minutes, up to two. Challenge points stay separate.</p>
+              <ol class="reward-cycle" aria-label="Reward loop">
+                <li>Choose a task</li><li>Focus &amp; dig</li><li>Earn stars &amp; find materials</li><li>Equip or decorate</li><li>Return to Focus</li>
+              </ol>
             </div>
             <figure class="showcase-media showcase-screen">
               <img src="assets/goal-review.png" width="420" height="586" loading="lazy" alt="Goal review showing that partial progress qualifies and switching tasks keeps base stars.">
@@ -441,11 +551,7 @@
                 <li>Open <strong>Setup → Pair screen → New code</strong>. Enter the four digits in the web Focus Canele panel and confirm the connection on the device.</li>
                 <li>Tap <strong>END → End and save</strong>. The paired browser imports the settled session and its rewards.</li>
               </ol>
-              <details class="source-fold showcase-more">
-                <summary>Offline use and reward import</summary>
-                  <p>Once the device clock is ready, the firmware can save a session offline. When the device reconnects, the paired browser uses session IDs to import each settled reward into that save once.</p>
-                <a class="source-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/SCREEN_PAIRING.md#配对流程">Pairing and sync guide ↗</a>
-              </details>
+              <p class="showcase-note">Canele saves offline once its clock is ready. The paired browser imports settled rewards once after reconnection.</p>
             </div>
             <figure class="showcase-media showcase-object">
               <img src="assets/canele-yellow.png" width="1254" height="1254" loading="lazy" alt="The yellow Canele handheld with a built-in focus timer and pixel mole.">
@@ -455,35 +561,36 @@
         </section>
         </div>
       </div>
-      <details class="source-fold engineering-notes">
-        <summary>Design &amp; engineering on GitHub</summary>
-      <ul class="change-list">
-        <li><strong>Study loop.</strong> I designed the self-review and separated earned time rewards from the optional goal bonus. <a href="#rewards-story">See the goal review ↗</a></li>
-        <li><strong>Shared space.</strong> I kept the mine scene mounted as timers update and added dated co-study history. <a href="https://github.com/zhenyaowang0401/Eumo/commit/f096ce4012de8c44e356445a7f7a9caea9712f95">Latest product changes ↗</a></li>
-        <li><strong>Physical link.</strong> I worked on device-confirmed pairing and importing settled device rewards into the browser save. <a href="https://github.com/zhenyaowang0401/Eumo/commit/6ce37b2b88972f2de3e3f31877db5bb8665a0b6d">Pairing and import changes ↗</a></li>
-        <li><strong>Character and collection.</strong> I contributed selected outfits and accessory series. <a href="#home-story">See the wardrobe ↗</a></li>
-      </ul>
-        <a class="source-link" href="https://1111-phi-ten.vercel.app/present/#demo">Team product walkthrough ↗</a>
-      </details>
+      <div class="slide-next"><a href="#next">Product position <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
-  <section id="next" class="section border scroll-chapter" aria-labelledby="next-title">
-    <div class="wrap brief-row">
-      <div>
-        <p class="eyebrow">Next Steps</p>
-        <h2 id="next-title" data-editable>Keep building <em>for real study.</em></h2>
+  <section id="next" class="section position-section border scroll-chapter slide" tabindex="-1" aria-labelledby="position-title">
+    <div class="wrap slide-body">
+      <p class="eyebrow">Product Position &amp; Next Steps</p>
+      <h2 id="position-title" data-editable>Ready to study <em>with a companion.</em></h2>
+      <p class="section-lead" data-editable>Eumo is a focus companion for independent learners who want flexible pacing and the option of quiet company.</p>
+      <div class="position-grid">
+        <article>
+          <h3 data-editable>Available now</h3>
+          <p data-editable>The web and desktop app support a full study loop, from choosing a task and focusing solo or with a friend to reviewing progress and using earned rewards.</p>
+        </article>
+        <article>
+          <h3 data-editable>Early feedback</h3>
+          <p data-editable>Early feedback pointed to computer access, earnable outfits and simpler controls. Those priorities shaped what we built into Eumo.</p>
+        </article>
+        <article>
+          <h3 data-editable>Learn after release</h3>
+          <p data-editable>See how students start, pause and return in their own study spaces. Ask when they choose Eumo over the tools they already use.</p>
+        </article>
       </div>
-      <ul class="next-list">
-        <li>Follow how students start, take breaks and return in their own study spaces.</li>
-        <li>Explore how a handheld companion fits alongside a laptop.</li>
-      </ul>
+      <div class="slide-next"><a href="#credits">Team &amp; credits <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 </main>
 
-<footer class="section credits-section" id="credits" tabindex="-1" aria-labelledby="credit-title">
-  <div class="wrap">
+<footer class="section credits-section scroll-chapter slide" id="credits" tabindex="-1" aria-labelledby="credit-title">
+  <div class="wrap slide-body">
     <div class="credit-grid">
       <div>
         <p class="eyebrow">Credits</p>
@@ -496,17 +603,18 @@
       </dl>
     </div>
     <details class="source-fold" id="references">
-      <summary>Evidence and image credits</summary>
+      <summary>Research and image credits</summary>
       <ul class="references">
         <li>Harkin et al. included 19,951 participants in goal-monitoring interventions across contexts. The effect size describes standardized differences in goal attainment. <a href="https://doi.org/10.1037/bul0000025">Publication ↗</a></li>
         <li>Kizilcec et al. studied 4,831 participants across six MOOCs. Associations with goal attainment motivate letting learners set their own tasks. <a href="https://doi.org/10.1016/j.compedu.2016.10.001">Publication ↗</a></li>
         <li>Shockley et al. analyzed 1,408 daily observations from 103 employees in a four-week camera-use experiment. The study measured work meetings. Eumo’s student pilot will test whether avatars provide enough company. <a href="https://doi.org/10.1037/apl0000948">Publication ↗</a></li>
         <li>The motivational estimate from Sailer and Homner is a standardized effect size. Their 16 motivational studies used different game elements. Deci et al. examined contingent extrinsic rewards and later voluntary engagement. <a href="https://doi.org/10.1007/s10648-019-09498-w">Gamification synthesis ↗</a> · <a href="https://doi.org/10.1037/0033-2909.125.6.627">Reward synthesis ↗</a></li>
-        <li>Early digital and form studies are archive captures. Focus, Chat, shared room, goal review, Record and Home use staged saves. The keychain image was retouched from a prototype photo. The Canele visualization uses the enclosure model and prototype photo as references. <a href="https://github.com/zhenyaowang0401/Eumo/blob/main/portfolio/README.md#image-evidence">Image provenance ↗</a></li>
+        <li>Early digital and form studies are archive captures. Focus, Chat, shared room, goal review, Record and Home use staged saves. The keychain image was retouched from a prototype photo. The Canele visualization uses the enclosure model and prototype photo as references.</li>
+        <li>Zoom and Discord marks are from Simple Icons. Focusmate, Study Together and Forest are shown through feature illustrations. The Habitica logo is by HabitRPG, Inc. and was converted to PNG. <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Habitica logo license ↗</a></li>
         <li><a href="assets/dm-sans-OFL.txt" download="DM-Sans-OFL.txt" data-embed-license>DM Sans license</a> · <a href="assets/OFL.txt" download="Pixelify-Sans-OFL.txt" data-embed-license>Pixelify Sans license</a></li>
       </ul>
     </details>
-    <p class="footer-line"><span>Eumo · Individual Portfolio</span><a href="#main">Back to top ↑</a></p>
+    <div class="slide-next"><a href="#work">Back to the cover <span aria-hidden="true">↑</span></a></div>
   </div>
 </footer>
 <script defer src="walkthrough.js" data-walkthrough-script></script>
