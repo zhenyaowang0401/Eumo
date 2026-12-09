@@ -24,7 +24,7 @@
   document.getElementById('importProgress').onclick=()=>{if(available()){file.value='';file.click();}};
   file.onchange=async()=>{
    if(!file.files[0]||!available())return;
-   try{if(file.files[0].size>8000000)throw Error();const values=parse(await file.files[0].text());if(!available()||!confirm(t('Replace the progress on this device with this backup? Export your current progress first if you want to keep it.')))return;await bridge.beginImport?.();apply(localStorage,values);bridge.beforeReload();location.reload();}catch{bridge.cancelImport?.();status.textContent=t('This backup could not be imported. Your current game is still here.');}
+   try{if(file.files[0].size>8000000)throw Error();const values=parse(await file.files[0].text());if(!available()||!confirm(t('Replace the progress on this device with this backup? Export your current progress first if you want to keep it.')))return;await bridge.beginImport?.();apply(localStorage,bridge.prepareImport?.(values)??values);bridge.beforeReload();location.reload();}catch{bridge.cancelImport?.();status.textContent=t('This backup could not be imported. Your current game is still here.');}
   };
  }
  return {parse,encode,apply,init};

@@ -227,6 +227,9 @@ def run():
             first_source = member(a)['sourceSessionId']
             before = a.evaluate('({history:state.history.filter(h=>h.id===CoStudy.getRoom().members.find(m=>m.id===CoStudy.getState().self.id).sourceSessionId),balance:state.balance,inventory:state.inventory})')
             assert len(before['history']) == 1
+            assert before['history'][0]['coStudy'] == {'roomId': room_id, 'roundId': first_round,
+                                                        'partnerName': 'Momo', 'roundIndex': 1, 'mode': 'challenge'}
+            assert before['history'][0]['stars'] == 4 and 'goalBonusStars' not in before['history'][0]
             # Repeated and new-id retries cannot mint another completion or reward.
             request_id = str(uuid.uuid4())
             for _ in range(2):
@@ -244,6 +247,20 @@ def run():
             assert room(a)['id'] == room_id and member(a)['points'] == 1
             assert a.evaluate('state.owned.includes("hat") && state.owned.includes("scarf")')
             assert a.evaluate('state.history.filter(h=>h.id===' + json.dumps(first_source) + ').length') == 1
+            # An older local history row can resolve the friend and round from
+            # a room still available to the current authenticated member.
+            a.evaluate("""id=>{
+              const entry=state.history.find(item=>item.id===id);
+              entry.coStudy={roomId:entry.coStudy.roomId,roundId:entry.coStudy.roundId};
+              save();
+            }""", first_source)
+            refresh(a)
+            if a.locator('#coStudyDialog').is_visible():
+                a.locator('#coStudyClose').click()
+            a.locator('[data-page="reports"]').click()
+            expect(a.locator('#logEntries .co-study-log').first).to_contain_text('Shared study with Momo · Challenge round 1')
+            assert a.evaluate('state.balance') == before['balance']
+            a.locator('[data-page="focus"]').click()
 
             # A planned-break prompt returns to shared preparation; it cannot
             # silently create a personal timer while the friend is still waiting.

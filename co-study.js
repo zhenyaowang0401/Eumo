@@ -105,7 +105,7 @@ window.CoStudy=(()=>{
    return{id:m.id,name:m.name||'Momo',own,color:m.color||'#b784cf',equipped:own?s.equipped||[]:friend?.equipped||[],state,ready:!!m.ready,...(signal?{reaction:'wave',reactionAt:Date.now()-(now()-signal.at)}:{})};
   });
   window.CoStudyScene?.update(canvas,{roomId:room.id,members,phase:room.status,connected,visible:expanded&&!document.hidden});
-  const live=$('coStudyReactionStatus');if(live)live.textContent=members.filter(m=>m.reaction).map(m=>`${m.name}: ${t('wave')}`).join(' · ');
+  const live=$('coStudyReactionStatus');if(live)setText(live,members.filter(m=>m.reaction).map(m=>`${m.name}: ${t('wave')}`).join(' · '));
  }
  function errorKey(code){if(['UNAUTHORIZED','FRIENDS_REQUIRED'].includes(code))return'auth';if(/NOT_CONFIGURED|MIGRATION/.test(code))return'notConfigured';if(/RATE|LIMIT/.test(code))return'rate';if(/NOT_FRIEND|FRIENDSHIP/.test(code))return'notFriend';if(/CONFLICT|VERSION|STALE|REQUEST_REUSED|MEMBER_BUSY|NOT_FOUND|INVALID_STATE|ROUND|EXPIRED/.test(code))return'conflict';return navigator.onLine===false?'offline':'unavailable';}
  async function request(action,extra={},opts={}){
@@ -156,6 +156,8 @@ window.CoStudy=(()=>{
    if(data.room)data.room=data.rooms.find(r=>r.id===data.room.id)||data.room;
    const newerClock=!model||Number(data.serverTime)>=Number(model.serverTime);
    model={...data,serverTime:newerClock?data.serverTime:model.serverTime};connected=true;failure='';if(newerClock){clockBase=Number(data.serverTime)||Date.now();clockAt=performance.now();}
+   // A failed local record update must not mark the online room disconnected.
+   try{adapter.recordRooms?.(data.rooms,data.self.id);}catch{}
    if(data.room&&!dismissed.has(data.room.id)&&(mutation||!selectedId))selectedId=data.room.id;
    if(!selectedId){const candidate=data.rooms.find(r=>!terminal.has(r.status)&&r.status!=='inviting')||data.rooms.find(r=>r.status==='inviting'&&r.hostId===data.self.id);if(candidate)selectedId=candidate.id;}
    const selected=currentRoom();if(selected&&!terminal.has(selected.status)){if(selected.status!=='active')lastRoomVersion={roomId:selected.id,roundId:null};else if(room?.id===selected.id&&room.status!=='active'){lastRoomVersion={roomId:selected.id,roundId:selected.roundId};scheduleStart(selected);}}
@@ -176,12 +178,42 @@ window.CoStudy=(()=>{
   return t(m.ready?'ready':m.status);
  }
  function formatSeconds(seconds){const n=Math.max(0,Math.floor(Number(seconds)||0));return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;}
+ function setText(element,value){if(element.textContent!==value)element.textContent=value;}
+ function replaceNeighbors(anchor,next){
+  // Only the siblings of a retained room/stage may be replaced. Moving the
+  // canvas out and back in loses the browser's canvas layer even with the same node.
+  const siblings=(node,side)=>{
+   const nodes=[];for(let sibling=node[side];sibling;sibling=sibling[side])nodes.push(sibling);
+   return side==='previousSibling'?nodes.reverse():nodes;
+  };
+  for(const [side,place] of [['previousSibling','before'],['nextSibling','after']]){
+   const existing=siblings(anchor,side),incoming=siblings(next,side);
+   if(existing.length===incoming.length&&existing.every((node,index)=>node.isEqualNode(incoming[index])))continue;
+   existing.forEach(node=>node.remove());anchor[place](...incoming);
+  }
+ }
+ function replaceBody(body,html){
+  const room=body.querySelector('.co-study-room'),stage=room?.querySelector('.co-study-stage');
+  if(!stage){body.innerHTML=html;return;}
+  const template=document.createElement('template');template.innerHTML=html;
+  const nextRoom=template.content.querySelector('.co-study-room'),nextStage=nextRoom?.querySelector('.co-study-stage');
+  if(!nextStage||nextRoom.dataset.coRoom!==room.dataset.coRoom){body.replaceChildren(template.content);return;}
+  room.dataset.coPhase=nextRoom.dataset.coPhase;
+  replaceNeighbors(room,nextRoom);replaceNeighbors(stage,nextStage);
+  const roster=stage.querySelector('.co-study-room-roster'),nextRoster=nextStage.querySelector('.co-study-room-roster');
+  if(!roster.isEqualNode(nextRoster))roster.replaceWith(nextRoster);
+  const scene=$('coStudyScene'),label=nextStage.querySelector('canvas').getAttribute('aria-label');
+  if(scene.getAttribute('aria-label')!==label)scene.setAttribute('aria-label',label);
+ }
  function render(){
   if(!root||disposed)return;const r=currentRoom(),me=member(r),s=read(),busy=working,invites=incoming(),d=draft(r),block=blockReason(r),isHost=r?.hostId===model?.self?.id;
-  const focus=document.activeElement?.closest?.('#coStudyPanel')?{id:document.activeElement.id,start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
+  const clocks=[],clock=value=>`data-co-clock="${clocks.push(value)-1}"`;
   const headingDetail=invites.length?`${invites.length} ${t('inviteCount')}`:r?.status==='active'?t('roomActive'):r&&['ready','between_rounds'].includes(r.status)?`${(r.members||[]).filter(m=>m.ready&&m.status!=='left').length}/2 ${t('readyCount')}`:'';
-  const toggle=$('coStudyToggle');toggle.innerHTML=`<span class="co-study-mark" aria-hidden="true">✦</span><span>${esc(t('title'))}</span>${headingDetail?`<b class="co-study-summary">${esc(headingDetail)}</b>`:''}`;toggle.setAttribute('aria-expanded',String(expanded));
-  $('coStudyDialogTitle').textContent=t('title');$('coStudyClose').textContent='×';$('coStudyClose').setAttribute('aria-label',t('close'));
+  const toggle=$('coStudyToggle'),summary=$('coStudySummary');
+  setText($('coStudyToggleLabel'),t('title'));setText(summary,headingDetail);
+  if(summary.hidden===!!headingDetail){summary.hidden=!headingDetail;summary.classList.toggle('co-study-summary',!!headingDetail);}
+  if(toggle.getAttribute('aria-expanded')!==String(expanded))toggle.setAttribute('aria-expanded',String(expanded));
+  setText($('coStudyDialogTitle'),t('title'));const close=$('coStudyClose');if(close.getAttribute('aria-label')!==t('close'))close.setAttribute('aria-label',t('close'));
   let html='';
   if(failure)html+=`<div class="co-study-notice" role="status"><span>${esc(t(failure))}</span>${button('coStudyRetry',failure==='auth'?'connect':'retry',failure==='auth'?'friends':'refresh',busy)}</div>`;
   else if(!model)html+=`<p id="coStudyLoading">${esc(t('loading'))}</p>`;
@@ -194,9 +226,12 @@ window.CoStudy=(()=>{
    html+=`<div class="co-study-stage"><canvas id="coStudyScene" width="640" height="320" role="img" aria-label="${esc(t('sharedRoom'))}"></canvas><span id="coStudyReactionStatus" class="sr-only" role="status" aria-live="polite"></span><div class="co-study-members co-study-room-roster">${members.map(m=>{
     const own=m.id===model?.self?.id,local=own&&matchingSession(r),elapsed=local?s.session.elapsed:m.elapsedSeconds,task=own?d.task:m.shareTask&&m.task;
     const stale=!local&&['studying','paused'].includes(m.status)&&(!connected||Number(m.lastSeen)&&now()-Number(m.lastSeen)>90000);
-    return `<article class="co-member${own?' co-member-self':''}" data-co-member="${esc(m.id)}" data-co-status="${stale?'offline':local?(s.session.status==='running'?'studying':'paused'):m.status}"><div class="co-member-identity"><strong>${esc(m.name||'Momo')}</strong>${own?`<span class="co-member-you">${esc(t('you'))}</span>`:''}${m.id===r.hostId?`<small class="co-member-host">${esc(t('host'))}</small>`:''}</div><div class="co-member-details"><span class="co-member-status">${esc(statusLabel(m,r))}</span>${r.roundId?`<span class="co-member-time" data-co-time="${esc(m.id)}">${formatSeconds(elapsed)}<small> / ${formatSeconds(r.plannedSeconds)}</small></span>${!own?`<small class="co-member-time-label">${esc(t('lastSync'))}</small>`:local&&!connected?`<small class="co-member-time-label">${esc(t('localTime'))}</small>`:''}`:''}${task?`<span class="co-member-task" title="${esc(task)}">${esc(task)}</span>`:''}${r.mode==='challenge'?`<span class="co-member-points">${Number(m.points)||0} ${esc(t('points'))}${(m.verification==='pending_verification'||own&&gaps[m.sourceSessionId])?` · ${esc(t('unverified'))}`:''}</span>`:''}</div></article>`;
+    return `<article class="co-member${own?' co-member-self':''}" data-co-member="${esc(m.id)}" data-co-status="${stale?'offline':local?(s.session.status==='running'?'studying':'paused'):m.status}"><div class="co-member-identity"><strong>${esc(m.name||'Momo')}</strong>${own?`<span class="co-member-you">${esc(t('you'))}</span>`:''}${m.id===r.hostId?`<small class="co-member-host">${esc(t('host'))}</small>`:''}</div><div class="co-member-details"><span class="co-member-status">${esc(statusLabel(m,r))}</span>${r.roundId?`<span class="co-member-time" data-co-time="${esc(m.id)}"><span ${clock(formatSeconds(elapsed))}></span><small> / ${formatSeconds(r.plannedSeconds)}</small></span>${!own?`<small class="co-member-time-label">${esc(t('lastSync'))}</small>`:local&&!connected?`<small class="co-member-time-label">${esc(t('localTime'))}</small>`:''}`:''}${task?`<span class="co-member-task" title="${esc(task)}">${esc(task)}</span>`:''}${r.mode==='challenge'?`<span class="co-member-points">${Number(m.points)||0} ${esc(t('points'))}${(m.verification==='pending_verification'||own&&gaps[m.sourceSessionId])?` · ${esc(t('unverified'))}`:''}</span>`:''}</div></article>`;
    }).join('')}</div></div><div class="co-study-controls">`;
-   if(phase==='between_rounds')html+=`<div class="co-study-break">${d.breakEndsAt?`<span>${esc(t(now()<d.breakEndsAt?'breakTime':'breakDone'))}${now()<d.breakEndsAt?' · '+formatSeconds((d.breakEndsAt-now())/1000):''}</span>`:button('coStudyBreak','breakStart','break',false)}</div>`;
+   if(phase==='between_rounds'){
+    const remaining=d.breakEndsAt-now();
+    html+=`<div class="co-study-break">${d.breakEndsAt?`<span>${esc(t(remaining>0?'breakTime':'breakDone'))}${remaining>0?` · <span ${clock(formatSeconds(remaining/1000))}></span>`:''}</span>`:button('coStudyBreak','breakStart','break',false)}</div>`;
+   }
    if(['ready','between_rounds'].includes(phase)&&me?.status!=='left'){
     html+=`<div id="coStudyReadiness" class="co-study-readiness${allReady?' is-ready':''}" role="status" aria-live="polite"><strong>${readyCount}/2 ${esc(t('readyCount'))}</strong>${allReady?`<span>${esc(t(isHost?'allReady':'waitHost'))}</span>`:me?.ready?`<span>${esc(t('waitReady'))}</span>`:''}</div><div class="co-study-preparation"><div class="co-study-fields" ${me?.ready?'hidden':''}><label for="coStudyTask">${esc(t('task'))}</label><input id="coStudyTask" maxlength="100" autocomplete="off" placeholder="${esc(t('taskPlaceholder'))}" value="${esc(d.task)}" ${me?.ready?'disabled':''}><label class="co-study-check"><input id="coStudyShare" type="checkbox" ${d.share?'checked':''} ${me?.ready?'disabled':''}>${esc(t('share'))}</label><label class="co-study-check"><input id="coStudyConsent" type="checkbox" ${d.consent?'checked':''} ${me?.ready?'disabled':''}>${esc(t('consent'))}</label>`;
     if(isHost&&!r.roundIndex)html+=`<label class="co-study-mode-label" for="coStudyRoomMode">${esc(t('mode'))}<select id="coStudyRoomMode" ${busy?'disabled':''}><option value="together" ${r.mode==='together'?'selected':''}>${esc(t('together'))}</option><option value="challenge" ${r.mode==='challenge'?'selected':''}>${esc(t('challenge'))}</option></select></label>`;
@@ -205,7 +240,7 @@ window.CoStudy=(()=>{
     html+=`<div class="co-study-actions">${button('coStudyReady',me?.ready?'unready':'ready','ready',busy||(!me?.ready&&!!block),!me?.ready?'co-primary':'')}${isHost?button('coStudyStart','start','start',busy||!allReady||!!block,allReady?'co-primary':''):''}</div></div>`;
    }
    if(phase==='active'){
-    if(Number(r.startsAt)>now())html+=`<p class="co-study-countdown">${esc(t('countdown'))} <b id="coStudyCountdown">${Math.max(0,Math.ceil((r.startsAt-now())/1000))}</b> ${esc(t('seconds'))}</p>`;
+    if(Number(r.startsAt)>now())html+=`<p class="co-study-countdown">${esc(t('countdown'))} <b id="coStudyCountdown" ${clock(String(Math.max(0,Math.ceil((r.startsAt-now())/1000))))}></b> ${esc(t('seconds'))}</p>`;
     else if(matchingSession(r)||['studying','paused'].includes(me?.status)){
      if(block)html+=`<p class="co-study-warning">${esc(t(block))}</p>`;
      if(!matchingSession(r)&&!s.history?.some(h=>h.id===me.sourceSessionId))html+=`<p>${esc(t('recoverHint'))}</p>${button('coStudyRecover','recover','recover',busy||!!block,'co-primary')}`;
@@ -230,12 +265,14 @@ window.CoStudy=(()=>{
   const dialog=$('coStudyDialog'),body=$('coStudyBody');
   if(expanded&&!dialog.open)dialog.showModal();else if(!expanded&&dialog.open)dialog.close();
   syncSignals();
-  if(html===lastRender){renderScene(r,s);return;}
-  lastRender=html;const scrollTop=body.scrollTop,scene=$('coStudyScene');body.innerHTML=html;
-  // Keep a single canvas across one-second timer/form updates.
-  if(scene&&$('coStudyScene'))$('coStudyScene').replaceWith(scene);
-  body.scrollTop=scrollTop;
-  if(focus?.id){const el=$(focus.id);if(el&&!el.disabled){el.focus({preventScroll:true});try{el.setSelectionRange(focus.start,focus.end);}catch{}}}
+  if(html!==lastRender){
+   lastRender=html;
+   const scrollTop=body.scrollTop,focus=document.activeElement;
+   const start=focus?.selectionStart,end=focus?.selectionEnd;
+   replaceBody(body,html);body.scrollTop=scrollTop;
+   if(focus?.id&&!focus.isConnected){const el=$(focus.id);if(el&&!el.disabled){el.focus({preventScroll:true});try{el.setSelectionRange(start,end);}catch{}}}
+  }
+  for(const element of body.querySelectorAll('[data-co-clock]'))setText(element,clocks[Number(element.dataset.coClock)]);
   renderScene(r,s);
  }
  async function startLocal(room,explicit=false){
@@ -247,7 +284,7 @@ window.CoStudy=(()=>{
   // Only auto-start a round this tab observed becoming active. Reloads need an explicit action.
   if(!explicit&&lastRoomVersion?.roundId!==room.roundId)return false;
   autoStarting=true;startedRounds.add(stamp);
-  try{const ok=await adapter.start?.({id:me.sourceSessionId,sourceSessionId:me.sourceSessionId,roomId:room.id,roundId:room.roundId,plannedSeconds:room.plannedSeconds||1200,task:draft(room).task||read().lastTask||'',startedAt:now()});if(!ok){notice=t(blockReason(room)||'otherTab');return false;}if(me.status==='paused')await adapter.pause?.();lastHeartbeat=0;return true;}finally{autoStarting=false;render();}
+  try{const ok=await adapter.start?.({id:me.sourceSessionId,sourceSessionId:me.sourceSessionId,roomId:room.id,roundId:room.roundId,plannedSeconds:room.plannedSeconds||1200,task:draft(room).task||read().lastTask||'',startedAt:now(),partnerName:room.members.find(m=>m.id!==me.id)?.name,roundIndex:room.roundIndex,mode:room.mode});if(!ok){notice=t(blockReason(room)||'otherTab');return false;}if(me.status==='paused')await adapter.pause?.();lastHeartbeat=0;return true;}finally{autoStarting=false;render();}
  }
  async function reconcile(){
   if(disposed||working||timerActionInFlight||!connected)return;const room=activeRoom(),me=member(room);if(!room||!me)return;
@@ -321,7 +358,7 @@ window.CoStudy=(()=>{
  function notify(){if(!root)return;render();queueMicrotask(reconcile);}
  function init(bridge){
   if(root)return;adapter=bridge;root=$('coStudyPanel');if(!root)return;root.classList.add('co-study-panel');root.setAttribute('data-no-translate','');
-  root.innerHTML='<button id="coStudyToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="coStudyDialog"></button><dialog id="coStudyDialog" aria-labelledby="coStudyDialogTitle"><header class="co-study-heading"><h2 id="coStudyDialogTitle"></h2><button type="button" id="coStudyClose" data-co-action="close-panel" autofocus>×</button></header><div id="coStudyBody"></div></dialog>';
+  root.innerHTML='<button id="coStudyToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="coStudyDialog"><span class="co-study-mark" aria-hidden="true">✦</span><span id="coStudyToggleLabel"></span><b id="coStudySummary" hidden></b></button><dialog id="coStudyDialog" aria-labelledby="coStudyDialogTitle"><header class="co-study-heading"><h2 id="coStudyDialogTitle"></h2><button type="button" id="coStudyClose" data-co-action="close-panel" autofocus>×</button></header><div id="coStudyBody"></div></dialog>';
   $('coStudyDialog').addEventListener('cancel',e=>{e.preventDefault();expanded=false;savePrefs();render();});
   $('coStudyDialog').addEventListener('close',()=>{if(expanded){expanded=false;savePrefs();render();}$('coStudyToggle').focus({preventScroll:true});});
   try{const prefs=JSON.parse(localStorage.getItem(PREF)||'{}');expanded=false;rulesOpen=!!prefs.rulesOpen;selectedId=typeof prefs.selectedId==='string'?prefs.selectedId:null;Object.assign(drafts,JSON.parse(localStorage.getItem(DRAFT)||'{}'));Object.assign(gaps,JSON.parse(localStorage.getItem(GAPS)||'{}'));}catch{}

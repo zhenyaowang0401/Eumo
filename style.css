@@ -428,3 +428,17 @@ dialog.friends-dialog{width:min(600px,calc(100% - 28px));max-width:600px;max-hei
  #focus .control-panel > .task-label { margin-top: 4px; }
  #focus .control-panel > .timer-card { padding-top: 6px; gap: 6px; }
 }
+
+.goal-bonus-header,.goal-bonus-choice,.goal-bonus-actions{display:flex;align-items:center;gap:.4rem}
+.goal-bonus-header{justify-content:center;flex-wrap:wrap}
+.goal-bonus-header:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.goal-bonus-choice{flex-shrink:0;white-space:nowrap;cursor:pointer}
+.goal-bonus-choice input{margin:0;accent-color:currentColor}
+.goal-bonus-link{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.goal-bonus-review{margin-block:.75rem;border-top:1px solid currentColor;padding-top:.5rem}
+.goal-bonus-review h3,.goal-bonus-review p{margin:.3rem 0}
+#finishGoalTask{overflow-wrap:anywhere}
+.goal-bonus-actions{flex-wrap:wrap}
+.goal-bonus-actions .quiet-button{margin:0}
+.goal-bonus-rule{margin:.2rem 0 0;font-size:12px;line-height:1.25;color:var(--muted)}
+.goal-bonus-choice[hidden]{display:none}

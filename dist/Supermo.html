@@ -956,6 +956,20 @@ dialog.friends-dialog{width:min(600px,calc(100% - 28px));max-width:600px;max-hei
  #focus .control-panel > .timer-card { padding-top: 6px; gap: 6px; }
 }
 
+.goal-bonus-header,.goal-bonus-choice,.goal-bonus-actions{display:flex;align-items:center;gap:.4rem}
+.goal-bonus-header{justify-content:center;flex-wrap:wrap}
+.goal-bonus-header:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.goal-bonus-choice{flex-shrink:0;white-space:nowrap;cursor:pointer}
+.goal-bonus-choice input{margin:0;accent-color:currentColor}
+.goal-bonus-link{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.goal-bonus-review{margin-block:.75rem;border-top:1px solid currentColor;padding-top:.5rem}
+.goal-bonus-review h3,.goal-bonus-review p{margin:.3rem 0}
+#finishGoalTask{overflow-wrap:anywhere}
+.goal-bonus-actions{flex-wrap:wrap}
+.goal-bonus-actions .quiet-button{margin:0}
+.goal-bonus-rule{margin:.2rem 0 0;font-size:12px;line-height:1.25;color:var(--muted)}
+.goal-bonus-choice[hidden]{display:none}
+
 /* Eumo woodland desktop. Color and surface tokens follow the existing local clock.
    Layout, hit targets, game state and native form controls stay in their original owners. */
 :root, body, body[data-period="day"], body[data-period="morning"], body[data-period="evening"] {
@@ -1843,7 +1857,7 @@ body[data-period="night"]:has(#home:not([hidden])) .painted-backdrop{opacity:.09
 <main><p id="saveOwnerNotice" class="save-owner-notice" role="status" hidden>Progress is being updated in another tab. You can browse here.</p><section id="focus" class="page focus-page" aria-labelledby="focusTitle"><div class="page-heading"><h1 id="focusTitle">Focus</h1><div id="coStudyPanel" data-no-translate></div><div id="studyGuidance" data-no-translate></div><div class="focus-meta"><button id="connectCaneleButton" class="quiet-button canele-connect-button" type="button" aria-label="Connect your canele" title="Connect your canele" aria-haspopup="dialog" aria-controls="caneleDialog" aria-expanded="false" data-connection="disconnected"></button><button id="floatMoleButton" class="quiet-button float-mole-button" type="button" aria-pressed="false" title="Keep your mole with you in a floating window">Float mole ↗</button><div class="focus-status"><span id="focusMode">Study</span><time id="deviceTime" class="device-time"></time><div class="appearance-control"><button id="devicePeriod" class="period-label" type="button" aria-expanded="false" aria-controls="appearanceOptions"></button><div id="appearanceOptions" class="appearance-options" role="group" hidden><button data-appearance="auto">Auto</button><button data-appearance="day">Day</button><button data-appearance="night">Night</button></div></div></div></div></div><div class="game-layout"><div class="arcade-machine"><div class="screen-frame"><div class="screen-hud"><span><i></i><b id="mineStatus">Idle</b></span><button id="demoButton" class="mine-demo-button">15s demo</button><span><span class="sr-only">DEPTH </span><b id="depthDisplay">000</b><small> m</small></span></div><div class="pet-stage" id="petStage"><button class="pet-button" id="petButton" aria-label="Pet Momo" title="Pet Momo"><canvas id="miningCanvas" width="384" height="224" aria-label="Momo and the mine"></canvas></button><div id="petSpeech" class="pet-speech" role="status" hidden>yeeeeee</div><div id="goldenPickup" class="golden-pickup" role="status" hidden></div><div id="mineBrowseControls" class="mine-browse-controls" hidden><button id="mineToSurface" type="button">↑ Surface</button><button id="mineToMole" type="button">↓ Mole</button></div><span id="sceneLabel" class="scene-label">Surface</span></div></div><div id="moleDialogueSpace" class="mole-dialogue-space">
 <section class="mole-chat-window" aria-labelledby="moleChatTitle"><div class="mole-chat-titlebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v10H7l-4 3v-3H1z"/><path class="chat-icon-lines" d="M4 5h8v1H4zm0 3h5v1H4z"/></svg><h2 id="moleChatTitle"><span id="chatMoleName">Momo</span> · chat</h2><span class="chat-title-trim" aria-hidden="true"></span><button id="openMoleChat" class="chat-window-button" type="button" aria-label="Open full conversation" title="Open conversation">□</button><button id="toggleMoleChat" class="chat-window-button" type="button" aria-expanded="true" aria-controls="moleChatContent" aria-label="Minimize mole chat">−</button></div>
 <div id="moleChatContent" class="mole-chat-content"><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversation with your mole" tabindex="0"></div><form id="moleChatForm" class="mole-chat-compose"><label class="sr-only" for="moleChatInput">Message your mole</label><div class="voice-field"><input id="moleChatInput" type="text" maxlength="2000" placeholder="Talk to your mole…" autocomplete="off"><button id="moleChatMic" class="chat-mic-button" type="button" aria-label="Voice input" aria-pressed="false" aria-describedby="moleChatMicStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h2v9h-2v2H9v-2H7V4h2zm-5 8h2v5h2v2h8v-2h2v-5h2v6h-2v3h-5v2h4v2H7v-2h4v-2H6v-3H4z"/></svg></button><span id="moleChatMicStatus" class="voice-status" role="status" aria-live="polite" hidden></span></div><button id="moleChatSend" type="submit" class="chat-send-button">Send ↵</button></form></div></section>
-</div></div><aside class="control-panel"><div class="control-heading"><span>TIMER</span><span id="timerLabel">Ready</span></div><label class="task-label" for="taskInput">What are you working on?</label><input id="taskInput" class="task-input" maxlength="100" placeholder="Optional task"><div class="focus-section-gap" aria-hidden="true"></div><div class="timer-card"><div id="timeDisplay" class="timer-digits" role="timer">25<span>:</span>00</div><div class="duration-controls"><button id="minusTime" aria-label="Remove five minutes">−</button><span id="durationLabel">25 min</span><button id="plusTime" aria-label="Add five minutes">+</button></div><div class="focus-modes" aria-label="Session type"><button data-mode="study" class="selected">Study</button><button data-mode="work">Work</button><button data-mode="rest">Break</button></div><button id="startButton" class="start-button"><span class="play-symbol" aria-hidden="true"></span><span id="startText" class="sr-only">Start</span></button><button id="stopButton" class="stop-button" hidden>End session</button></div><div class="focus-section-gap after-timer" aria-hidden="true"></div><div class="mission-stats"><div><span>Focus today</span><strong id="todayMinutes">0m</strong></div><div><span>All-time depth</span><strong><b id="totalDepth">0</b><small> m</small></strong></div></div><div class="focus-section-gap" aria-hidden="true"></div><div class="depth-progress"><div><span>Dig progress</span><b id="digPercent">0%</b></div><div class="progress-track"><i id="digProgress"></i></div></div><div class="focus-section-gap" aria-hidden="true"></div><section class="music-module" aria-label="Music player"><div class="rain-controls"><button id="soundButton" class="sound-button" aria-pressed="false" aria-label="Play music" title="Play music"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Music</span><i class="toggle"></i></button><label class="sr-only" for="musicVolume">Music volume</label><input type="range" id="musicVolume" min="0" max="100" value="45" aria-label="Music volume"><button id="openMusicLibrary" class="music-library-button" type="button" aria-haspopup="dialog" aria-controls="musicDialog" aria-label="Open music library" title="Music library"><svg aria-hidden="true"><use href="#i-library"/></svg></button></div><button id="musicMiniPlayer" class="music-mini-player" type="button" aria-haspopup="dialog" aria-controls="musicDialog" aria-label="Open music player"><svg class="music-mini-disc music-vinyl" aria-hidden="true"><use href="#i-disc"/></svg><span class="music-mini-copy"><strong id="musicMiniTitle">Warm Focus</strong><small id="musicMiniState">Paused · Soft music</small></span><span class="music-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></section><button id="simpleViewButton" class="quiet-button" type="button" aria-pressed="false" aria-label="Hide animation" title="Hide animation"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="visibility-eye-open"><path d="M2 10h2V8h4V6h8v2h4v2h2v4h-2v2h-4v2H8v-2H4v-2H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9h4v6h-4z" fill="currentColor"/></g><g class="visibility-eye-closed" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9v3h2v2h4v2h8v-2h4v-2h2V9M6 15v4m6-3v4m6-5v4"/></g></svg></button></aside></div></section>
+</div></div><aside class="control-panel"><div class="control-heading"><span>TIMER</span><div class="goal-bonus-header"><label id="goalBonusChoice" class="goal-bonus-choice"><input id="goalBonusOptIn" type="checkbox" aria-describedby="goalBonusRule"><span>Goal bonus</span></label><button id="reviewGoalBonus" class="goal-bonus-link" type="button" aria-haspopup="dialog" aria-controls="finishDialog" hidden>Review goal</button></div><span id="timerLabel">Ready</span></div><label class="task-label" for="taskInput">What are you working on?</label><input id="taskInput" class="task-input" maxlength="100" placeholder="Optional task"><p id="goalBonusRule" class="goal-bonus-rule" hidden></p><div class="focus-section-gap" aria-hidden="true"></div><div class="timer-card"><div id="timeDisplay" class="timer-digits" role="timer">25<span>:</span>00</div><div class="duration-controls"><button id="minusTime" aria-label="Remove five minutes">−</button><span id="durationLabel">25 min</span><button id="plusTime" aria-label="Add five minutes">+</button></div><div class="focus-modes" aria-label="Session type"><button data-mode="study" class="selected">Study</button><button data-mode="work">Work</button><button data-mode="rest">Break</button></div><button id="startButton" class="start-button"><span class="play-symbol" aria-hidden="true"></span><span id="startText" class="sr-only">Start</span></button><button id="stopButton" class="stop-button" hidden>End session</button></div><div class="focus-section-gap after-timer" aria-hidden="true"></div><div class="mission-stats"><div><span>Focus today</span><strong id="todayMinutes">0m</strong></div><div><span>All-time depth</span><strong><b id="totalDepth">0</b><small> m</small></strong></div></div><div class="focus-section-gap" aria-hidden="true"></div><div class="depth-progress"><div><span>Dig progress</span><b id="digPercent">0%</b></div><div class="progress-track"><i id="digProgress"></i></div></div><div class="focus-section-gap" aria-hidden="true"></div><section class="music-module" aria-label="Music player"><div class="rain-controls"><button id="soundButton" class="sound-button" aria-pressed="false" aria-label="Play music" title="Play music"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Music</span><i class="toggle"></i></button><label class="sr-only" for="musicVolume">Music volume</label><input type="range" id="musicVolume" min="0" max="100" value="45" aria-label="Music volume"><button id="openMusicLibrary" class="music-library-button" type="button" aria-haspopup="dialog" aria-controls="musicDialog" aria-label="Open music library" title="Music library"><svg aria-hidden="true"><use href="#i-library"/></svg></button></div><button id="musicMiniPlayer" class="music-mini-player" type="button" aria-haspopup="dialog" aria-controls="musicDialog" aria-label="Open music player"><svg class="music-mini-disc music-vinyl" aria-hidden="true"><use href="#i-disc"/></svg><span class="music-mini-copy"><strong id="musicMiniTitle">Warm Focus</strong><small id="musicMiniState">Paused · Soft music</small></span><span class="music-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></section><button id="simpleViewButton" class="quiet-button" type="button" aria-pressed="false" aria-label="Hide animation" title="Hide animation"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="visibility-eye-open"><path d="M2 10h2V8h4V6h8v2h4v2h2v4h-2v2h-4v2H8v-2H4v-2H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9h4v6h-4z" fill="currentColor"/></g><g class="visibility-eye-closed" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9v3h2v2h4v2h8v-2h4v-2h2V9M6 15v4m6-3v4m6-5v4"/></g></svg></button></aside></div></section>
 <section id="home" class="page home-page" hidden aria-labelledby="homeTitle">
 <div class="page-heading"><h1 id="homeTitle">Home</h1><span id="homeThemeName" class="page-meta">Cozy cave</span></div>
 <div class="home-layout"><div class="home-room"><div class="home-stage"><button id="homePetButton" class="pet-button" aria-label="Pet Momo at home"><canvas id="homeCanvas" width="1280" height="720" aria-label="Your underground home"></canvas></button><button id="openChestButton" class="chest-hotspot" aria-label="Open treasure chest" title="Open chest"></button><div id="homeSpeech" class="pet-speech" hidden>yeeeeee</div></div><div class="home-actions"><button id="editHomeButton" class="quiet-button" aria-controls="homeEditor" aria-expanded="false">Decorate</button><button id="openChestShortcut" class="quiet-button">Open chest</button><button id="openCraftingButton" class="quiet-button">Craft decor</button><span id="homeEditHint">Place your finds here.</span><button id="visitFriendsButton" class="quiet-button">Visit friends</button></div><p class="home-walk-hint">Click a room to walk. The ladder connects floors.</p></div>
@@ -1903,7 +1917,16 @@ body[data-period="night"]:has(#home:not([hidden])) .painted-backdrop{opacity:.09
 <dialog id="saveTransferDialog" aria-labelledby="saveTransferTitle"><button class="dialog-close" aria-label="Close">×</button><h2 id="saveTransferTitle">Move / back up progress</h2><p>Export here, then import on your other device. This replaces that device’s progress. Friends reconnect separately; chat history stays on this device.</p><button id="exportProgress" class="quiet-button">Export progress</button> <button id="importProgress" class="quiet-button">Import progress</button><input id="saveTransferFile" type="file" accept=".json,application/json" hidden><p id="saveTransferStatus" role="status"></p></dialog><dialog id="infoDialog"><button class="dialog-close" aria-label="Close">×</button><h2>How it works</h2><p>Study or work while your mole digs. Every five minutes earns a star; every ten minutes has a 40% chance of a material find. Pickups are automatic. Pausing stops progress. Ending early keeps what you earned.</p><p>Developer demo: 15 seconds, one star and five metres per completed run. Demos do not grant materials. Demo rewards are spendable but excluded from focus reports.</p><p>Pet your mole while idle; tap three times quickly for a happy jump and spin. Pause or end your session to drag through the mine. Golden finds have a 3% bonus chance per ten-minute discovery, excluding demos; keep, display at home or sell for 99 stars. Display finds on your mole’s head at home. Craft decor with spare finds; each piece is yours to keep, and displayed finds stay safe. Mix hats, scarves and a small pin; tools appear only while digging. Music: soft music, groove and white noise, supplied by the creator.</p><button id="replayTour" class="dialog-primary">Show me around</button><p id="tourPauseNote" hidden>Pause your session to take the tour.</p><button id="openSaveTransfer" class="quiet-button">Move / back up progress</button><p><a href="https://github.com/zhenyaowang0401/1111/releases/latest" target="_blank" rel="noopener">Windows / Mac downloads ↗</a></p><button id="gotIt" class="dialog-primary">Close</button></dialog>
 <dialog id="craftingDialog" class="crafting-dialog" aria-labelledby="craftingTitle"><header class="crafting-header"><div><span class="eyebrow">FROM YOUR FINDS</span><h2 id="craftingTitle">Craft a little home</h2></div><button class="dialog-close" aria-label="Close crafting">×</button></header><div class="crafting-body"><p class="crafting-intro">Use spare finds from your chest. Displayed finds stay in place.</p><div id="craftMaterials" class="craft-materials" aria-label="Spare materials"></div><p id="craftingNotice" class="crafting-notice" role="status" aria-live="polite"></p><div id="craftRecipeGrid" class="craft-recipe-grid"></div></div><footer class="crafting-footer">Make each piece once. Move it around your home for free.</footer></dialog>
 <dialog id="craftConfirmDialog" class="craft-confirm-dialog" aria-labelledby="craftConfirmTitle"><h2 id="craftConfirmTitle">Make this decor?</h2><div id="craftConfirmArt" class="craft-confirm-art"></div><p id="craftConfirmCopy"></p><p id="craftConfirmStatus" class="craft-confirm-status" role="status"></p><div class="craft-confirm-actions"><button id="cancelCraft" class="quiet-button">Keep materials</button><button id="confirmCraft" class="dialog-primary">Make decor</button></div></dialog>
-<dialog id="sellTreasureDialog" aria-labelledby="sellTreasureTitle"><h2 id="sellTreasureTitle">Sell golden find?</h2><p id="sellTreasureCopy"></p><p>You receive 99 stars in your existing balance.</p><div class="treasure-confirm-actions"><button id="cancelTreasureSale" class="quiet-button">Keep it</button><button id="confirmTreasureSale" class="dialog-primary">Sell · +99 ✦</button></div></dialog><dialog id="finishDialog"><span class="eyebrow" id="finishHeading">SESSION COMPLETE</span><h2 id="finishStars"></h2><p id="finishCopy"></p><p id="discoveryCopy"></p><p id="goldenFinishCopy" class="golden-finish-copy" hidden></p><label for="outcomeInput" class="task-label">What did you finish?</label><input id="outcomeInput" class="task-input" maxlength="160" placeholder="Optional note"><button id="claimButton" class="dialog-primary">Done</button><a id="finishHome" href="#home">Home →</a></dialog>
+<dialog id="sellTreasureDialog" aria-labelledby="sellTreasureTitle"><h2 id="sellTreasureTitle">Sell golden find?</h2><p id="sellTreasureCopy"></p><p>You receive 99 stars in your existing balance.</p><div class="treasure-confirm-actions"><button id="cancelTreasureSale" class="quiet-button">Keep it</button><button id="confirmTreasureSale" class="dialog-primary">Sell · +99 ✦</button></div></dialog><dialog id="finishDialog"><span class="eyebrow" id="finishHeading">SESSION COMPLETE</span><h2 id="finishStars"></h2><p id="finishCopy"></p><p id="discoveryCopy"></p><p id="goldenFinishCopy" class="golden-finish-copy" hidden></p>
+<section id="finishGoalReview" class="goal-bonus-review" aria-labelledby="finishGoalTitle" hidden>
+ <h3 id="finishGoalTitle">Did you work on your goal?</h3>
+ <p id="finishGoalTask" data-no-translate></p>
+ <div class="goal-bonus-actions">
+  <button id="confirmGoalBonus" type="button" class="quiet-button">Yes, even partly</button>
+  <button id="changeGoalBonus" type="button" class="quiet-button">I changed tasks</button>
+ </div>
+</section>
+<p id="finishGoalStatus" role="status" hidden></p><label for="outcomeInput" class="task-label">What did you finish?</label><input id="outcomeInput" class="task-input" maxlength="160" placeholder="Optional note"><button id="claimButton" class="dialog-primary">Done</button><a id="finishHome" href="#home">Home →</a></dialog>
 <dialog id="stopDialog"><button class="dialog-close" aria-label="Close">×</button><h2 id="stopTitle">End session?</h2><p id="stopCopy">Your recorded time, dug depth and collected items will be saved.</p><button id="continueButton" class="dialog-primary">Keep focusing</button><button id="confirmStop" class="quiet-button">End and save</button></dialog>
 <dialog id="todayDialog"><button class="dialog-close" aria-label="Close">×</button><span class="eyebrow">TODAY</span><h2 id="todaySummaryTime"></h2><p id="moleTodayCopy"></p><div id="todaySummaryTasks" class="today-summary-tasks"></div><p id="todaySummaryRewards"></p><button id="closeTodayButton" class="dialog-primary">Finish</button></dialog>
 <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatDialogTitle"><div class="mole-chat-titlebar"><h2 id="chatDialogTitle" class="sr-only">Full conversation</h2><span class="chat-title-trim" aria-hidden="true"></span><button id="closeMoleChat" type="button" class="chat-window-button" aria-label="Close conversation">×</button></div><div class="chat-dialog-body"><div id="chatDialogMessages" class="chat-dialog-messages" role="log" aria-live="polite" aria-label="Full conversation" tabindex="0"></div><div class="chat-starters" aria-label="Conversation ideas"><button type="button" data-chat-starter="plan">Plan today</button><button type="button" data-chat-starter="study">Study help</button><button type="button" data-chat-starter="relax">Take a break</button><button type="button" data-chat-starter="story">Tiny story</button></div><form id="chatDialogForm" class="chat-dialog-compose"><label class="sr-only" for="chatDialogInput">Message your mole</label><div class="voice-field"><textarea id="chatDialogInput" rows="2" maxlength="2000" placeholder="Ask a question, plan your day, or just say hello…"></textarea><button id="chatDialogMic" class="chat-mic-button" type="button" aria-label="Voice input" aria-pressed="false" aria-describedby="chatDialogMicStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h2v9h-2v2H9v-2H7V4h2zm-5 8h2v5h2v2h8v-2h2v-5h2v6h-2v3h-5v2h4v2H7v-2h4v-2H6v-3H4z"/></svg></button><span id="chatDialogMicStatus" class="voice-status" role="status" aria-live="polite" hidden></span></div><button id="chatDialogSend" type="submit" class="chat-send-button">Send ↵</button></form><div class="chat-options"><label><input type="checkbox" id="shareGameContext" checked> Share task &amp; focus summary</label><button id="clearMoleChat" type="button">Clear conversation</button></div><p class="chat-privacy">Messages and the shared game summary go to the configured AI provider. Chat history stays in this browser. AI can make mistakes.</p></div></dialog>
@@ -2305,6 +2328,22 @@ window.EumoI18n=(()=>{
  "Study and Work use actual running time. Pauses, breaks and demos are excluded. Stored in this browser.": "学习和工作按实际计时统计，不含暂停、休息和试玩，数据保存在当前浏览器。",
  "SESSION COMPLETE": "本轮完成",
  "What did you finish?": "你完成了什么？",
+ "Goal bonus": "目标奖励",
+ "Review goal": "回顾目标",
+ "Earn 1 bonus star per {minutes} active minutes, up to {max}, if you worked on this task.": "如果本轮做了这项目标，每专注 {minutes} 分钟额外获得 1 星币，最多 {max} 星币。",
+ "Enter a task to set a goal.": "填写这轮的目标任务。",
+ "Did you work on your goal?": "这轮做了自己设定的任务吗？",
+ "Yes, even partly": "做了，部分完成也算",
+ "I changed tasks": "我换了任务",
+ "goal bonus stars": "目标奖励星币",
+ "Time rewards saved.": "时间奖励已保存。",
+ "Goal review saved.": "目标回顾已保存。",
+ "Shared study with": "共学好友：",
+ "Shared study": "共学",
+ "Challenge round {number}": "挑战第 {number} 轮",
+ "Round {number}": "第 {number} 轮",
+ "Could not save this session.": "本轮未能保存。",
+ "Could not save the goal review.": "目标回顾未能保存。",
  "Optional note": "填写笔记（可选）",
  "Done": "完成",
  "Home →": "去家园 →",
@@ -4461,6 +4500,39 @@ window.Onboarding=(()=>{
 })();
 
 </script><script>
+'use strict';
+((root,factory)=>{
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else root.GoalRewards=api;
+})(globalThis,()=>{
+ const rule=Object.freeze({secondsPerStar:600,maxStars:2});
+ const validId=id=>typeof id==='string'&&id.length>0&&id.length<=120;
+ const eligible=entry=>!!entry&&!entry.demo&&!entry.coStudy&&!entry.sourceDevice&&
+  ['study','work'].includes(entry.mode)&&typeof entry.task==='string'&&!!entry.task.trim()&&
+  validId(entry.id)&&Number.isFinite(entry.seconds)&&entry.seconds>0;
+
+ function receipts(...saves){
+  const ids=new Set();
+  for(const save of saves){
+   if(Array.isArray(save?.goalReviewReceipts))for(const id of save.goalReviewReceipts){if(validId(id))ids.add(id);}
+   if(Array.isArray(save?.history))for(const entry of save.history){
+    if(eligible(entry)&&['matched','changed'].includes(entry.goalReview))ids.add(entry.id);
+   }
+  }
+  return [...ids];
+ }
+ function pending(entry,settledIds){
+  return entry?.goalReview==='pending'&&eligible(entry)&&!settledIds.includes(entry.id);
+ }
+ function amount(seconds){
+  return Math.min(rule.maxStars,Math.floor(seconds/rule.secondsPerStar));
+ }
+ return {rule,eligible,receipts,pending,amount};
+});
+
+</script>
+<script>
 /* Portable progress only: no cookies, friend credentials or chat transcripts. */
 'use strict';
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.SaveTransfer=factory();})(typeof window==='undefined'?globalThis:window,()=>{
@@ -4487,7 +4559,7 @@ window.Onboarding=(()=>{
   document.getElementById('importProgress').onclick=()=>{if(available()){file.value='';file.click();}};
   file.onchange=async()=>{
    if(!file.files[0]||!available())return;
-   try{if(file.files[0].size>8000000)throw Error();const values=parse(await file.files[0].text());if(!available()||!confirm(t('Replace the progress on this device with this backup? Export your current progress first if you want to keep it.')))return;await bridge.beginImport?.();apply(localStorage,values);bridge.beforeReload();location.reload();}catch{bridge.cancelImport?.();status.textContent=t('This backup could not be imported. Your current game is still here.');}
+   try{if(file.files[0].size>8000000)throw Error();const values=parse(await file.files[0].text());if(!available()||!confirm(t('Replace the progress on this device with this backup? Export your current progress first if you want to keep it.')))return;await bridge.beginImport?.();apply(localStorage,bridge.prepareImport?.(values)??values);bridge.beforeReload();location.reload();}catch{bridge.cancelImport?.();status.textContent=t('This backup could not be imported. Your current game is still here.');}
   };
  }
  return {parse,encode,apply,init};
@@ -4953,7 +5025,7 @@ window.CoStudy=(()=>{
    return{id:m.id,name:m.name||'Momo',own,color:m.color||'#b784cf',equipped:own?s.equipped||[]:friend?.equipped||[],state,ready:!!m.ready,...(signal?{reaction:'wave',reactionAt:Date.now()-(now()-signal.at)}:{})};
   });
   window.CoStudyScene?.update(canvas,{roomId:room.id,members,phase:room.status,connected,visible:expanded&&!document.hidden});
-  const live=$('coStudyReactionStatus');if(live)live.textContent=members.filter(m=>m.reaction).map(m=>`${m.name}: ${t('wave')}`).join(' · ');
+  const live=$('coStudyReactionStatus');if(live)setText(live,members.filter(m=>m.reaction).map(m=>`${m.name}: ${t('wave')}`).join(' · '));
  }
  function errorKey(code){if(['UNAUTHORIZED','FRIENDS_REQUIRED'].includes(code))return'auth';if(/NOT_CONFIGURED|MIGRATION/.test(code))return'notConfigured';if(/RATE|LIMIT/.test(code))return'rate';if(/NOT_FRIEND|FRIENDSHIP/.test(code))return'notFriend';if(/CONFLICT|VERSION|STALE|REQUEST_REUSED|MEMBER_BUSY|NOT_FOUND|INVALID_STATE|ROUND|EXPIRED/.test(code))return'conflict';return navigator.onLine===false?'offline':'unavailable';}
  async function request(action,extra={},opts={}){
@@ -5004,6 +5076,8 @@ window.CoStudy=(()=>{
    if(data.room)data.room=data.rooms.find(r=>r.id===data.room.id)||data.room;
    const newerClock=!model||Number(data.serverTime)>=Number(model.serverTime);
    model={...data,serverTime:newerClock?data.serverTime:model.serverTime};connected=true;failure='';if(newerClock){clockBase=Number(data.serverTime)||Date.now();clockAt=performance.now();}
+   // A failed local record update must not mark the online room disconnected.
+   try{adapter.recordRooms?.(data.rooms,data.self.id);}catch{}
    if(data.room&&!dismissed.has(data.room.id)&&(mutation||!selectedId))selectedId=data.room.id;
    if(!selectedId){const candidate=data.rooms.find(r=>!terminal.has(r.status)&&r.status!=='inviting')||data.rooms.find(r=>r.status==='inviting'&&r.hostId===data.self.id);if(candidate)selectedId=candidate.id;}
    const selected=currentRoom();if(selected&&!terminal.has(selected.status)){if(selected.status!=='active')lastRoomVersion={roomId:selected.id,roundId:null};else if(room?.id===selected.id&&room.status!=='active'){lastRoomVersion={roomId:selected.id,roundId:selected.roundId};scheduleStart(selected);}}
@@ -5024,12 +5098,42 @@ window.CoStudy=(()=>{
   return t(m.ready?'ready':m.status);
  }
  function formatSeconds(seconds){const n=Math.max(0,Math.floor(Number(seconds)||0));return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;}
+ function setText(element,value){if(element.textContent!==value)element.textContent=value;}
+ function replaceNeighbors(anchor,next){
+  // Only the siblings of a retained room/stage may be replaced. Moving the
+  // canvas out and back in loses the browser's canvas layer even with the same node.
+  const siblings=(node,side)=>{
+   const nodes=[];for(let sibling=node[side];sibling;sibling=sibling[side])nodes.push(sibling);
+   return side==='previousSibling'?nodes.reverse():nodes;
+  };
+  for(const [side,place] of [['previousSibling','before'],['nextSibling','after']]){
+   const existing=siblings(anchor,side),incoming=siblings(next,side);
+   if(existing.length===incoming.length&&existing.every((node,index)=>node.isEqualNode(incoming[index])))continue;
+   existing.forEach(node=>node.remove());anchor[place](...incoming);
+  }
+ }
+ function replaceBody(body,html){
+  const room=body.querySelector('.co-study-room'),stage=room?.querySelector('.co-study-stage');
+  if(!stage){body.innerHTML=html;return;}
+  const template=document.createElement('template');template.innerHTML=html;
+  const nextRoom=template.content.querySelector('.co-study-room'),nextStage=nextRoom?.querySelector('.co-study-stage');
+  if(!nextStage||nextRoom.dataset.coRoom!==room.dataset.coRoom){body.replaceChildren(template.content);return;}
+  room.dataset.coPhase=nextRoom.dataset.coPhase;
+  replaceNeighbors(room,nextRoom);replaceNeighbors(stage,nextStage);
+  const roster=stage.querySelector('.co-study-room-roster'),nextRoster=nextStage.querySelector('.co-study-room-roster');
+  if(!roster.isEqualNode(nextRoster))roster.replaceWith(nextRoster);
+  const scene=$('coStudyScene'),label=nextStage.querySelector('canvas').getAttribute('aria-label');
+  if(scene.getAttribute('aria-label')!==label)scene.setAttribute('aria-label',label);
+ }
  function render(){
   if(!root||disposed)return;const r=currentRoom(),me=member(r),s=read(),busy=working,invites=incoming(),d=draft(r),block=blockReason(r),isHost=r?.hostId===model?.self?.id;
-  const focus=document.activeElement?.closest?.('#coStudyPanel')?{id:document.activeElement.id,start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
+  const clocks=[],clock=value=>`data-co-clock="${clocks.push(value)-1}"`;
   const headingDetail=invites.length?`${invites.length} ${t('inviteCount')}`:r?.status==='active'?t('roomActive'):r&&['ready','between_rounds'].includes(r.status)?`${(r.members||[]).filter(m=>m.ready&&m.status!=='left').length}/2 ${t('readyCount')}`:'';
-  const toggle=$('coStudyToggle');toggle.innerHTML=`<span class="co-study-mark" aria-hidden="true">✦</span><span>${esc(t('title'))}</span>${headingDetail?`<b class="co-study-summary">${esc(headingDetail)}</b>`:''}`;toggle.setAttribute('aria-expanded',String(expanded));
-  $('coStudyDialogTitle').textContent=t('title');$('coStudyClose').textContent='×';$('coStudyClose').setAttribute('aria-label',t('close'));
+  const toggle=$('coStudyToggle'),summary=$('coStudySummary');
+  setText($('coStudyToggleLabel'),t('title'));setText(summary,headingDetail);
+  if(summary.hidden===!!headingDetail){summary.hidden=!headingDetail;summary.classList.toggle('co-study-summary',!!headingDetail);}
+  if(toggle.getAttribute('aria-expanded')!==String(expanded))toggle.setAttribute('aria-expanded',String(expanded));
+  setText($('coStudyDialogTitle'),t('title'));const close=$('coStudyClose');if(close.getAttribute('aria-label')!==t('close'))close.setAttribute('aria-label',t('close'));
   let html='';
   if(failure)html+=`<div class="co-study-notice" role="status"><span>${esc(t(failure))}</span>${button('coStudyRetry',failure==='auth'?'connect':'retry',failure==='auth'?'friends':'refresh',busy)}</div>`;
   else if(!model)html+=`<p id="coStudyLoading">${esc(t('loading'))}</p>`;
@@ -5042,9 +5146,12 @@ window.CoStudy=(()=>{
    html+=`<div class="co-study-stage"><canvas id="coStudyScene" width="640" height="320" role="img" aria-label="${esc(t('sharedRoom'))}"></canvas><span id="coStudyReactionStatus" class="sr-only" role="status" aria-live="polite"></span><div class="co-study-members co-study-room-roster">${members.map(m=>{
     const own=m.id===model?.self?.id,local=own&&matchingSession(r),elapsed=local?s.session.elapsed:m.elapsedSeconds,task=own?d.task:m.shareTask&&m.task;
     const stale=!local&&['studying','paused'].includes(m.status)&&(!connected||Number(m.lastSeen)&&now()-Number(m.lastSeen)>90000);
-    return `<article class="co-member${own?' co-member-self':''}" data-co-member="${esc(m.id)}" data-co-status="${stale?'offline':local?(s.session.status==='running'?'studying':'paused'):m.status}"><div class="co-member-identity"><strong>${esc(m.name||'Momo')}</strong>${own?`<span class="co-member-you">${esc(t('you'))}</span>`:''}${m.id===r.hostId?`<small class="co-member-host">${esc(t('host'))}</small>`:''}</div><div class="co-member-details"><span class="co-member-status">${esc(statusLabel(m,r))}</span>${r.roundId?`<span class="co-member-time" data-co-time="${esc(m.id)}">${formatSeconds(elapsed)}<small> / ${formatSeconds(r.plannedSeconds)}</small></span>${!own?`<small class="co-member-time-label">${esc(t('lastSync'))}</small>`:local&&!connected?`<small class="co-member-time-label">${esc(t('localTime'))}</small>`:''}`:''}${task?`<span class="co-member-task" title="${esc(task)}">${esc(task)}</span>`:''}${r.mode==='challenge'?`<span class="co-member-points">${Number(m.points)||0} ${esc(t('points'))}${(m.verification==='pending_verification'||own&&gaps[m.sourceSessionId])?` · ${esc(t('unverified'))}`:''}</span>`:''}</div></article>`;
+    return `<article class="co-member${own?' co-member-self':''}" data-co-member="${esc(m.id)}" data-co-status="${stale?'offline':local?(s.session.status==='running'?'studying':'paused'):m.status}"><div class="co-member-identity"><strong>${esc(m.name||'Momo')}</strong>${own?`<span class="co-member-you">${esc(t('you'))}</span>`:''}${m.id===r.hostId?`<small class="co-member-host">${esc(t('host'))}</small>`:''}</div><div class="co-member-details"><span class="co-member-status">${esc(statusLabel(m,r))}</span>${r.roundId?`<span class="co-member-time" data-co-time="${esc(m.id)}"><span ${clock(formatSeconds(elapsed))}></span><small> / ${formatSeconds(r.plannedSeconds)}</small></span>${!own?`<small class="co-member-time-label">${esc(t('lastSync'))}</small>`:local&&!connected?`<small class="co-member-time-label">${esc(t('localTime'))}</small>`:''}`:''}${task?`<span class="co-member-task" title="${esc(task)}">${esc(task)}</span>`:''}${r.mode==='challenge'?`<span class="co-member-points">${Number(m.points)||0} ${esc(t('points'))}${(m.verification==='pending_verification'||own&&gaps[m.sourceSessionId])?` · ${esc(t('unverified'))}`:''}</span>`:''}</div></article>`;
    }).join('')}</div></div><div class="co-study-controls">`;
-   if(phase==='between_rounds')html+=`<div class="co-study-break">${d.breakEndsAt?`<span>${esc(t(now()<d.breakEndsAt?'breakTime':'breakDone'))}${now()<d.breakEndsAt?' · '+formatSeconds((d.breakEndsAt-now())/1000):''}</span>`:button('coStudyBreak','breakStart','break',false)}</div>`;
+   if(phase==='between_rounds'){
+    const remaining=d.breakEndsAt-now();
+    html+=`<div class="co-study-break">${d.breakEndsAt?`<span>${esc(t(remaining>0?'breakTime':'breakDone'))}${remaining>0?` · <span ${clock(formatSeconds(remaining/1000))}></span>`:''}</span>`:button('coStudyBreak','breakStart','break',false)}</div>`;
+   }
    if(['ready','between_rounds'].includes(phase)&&me?.status!=='left'){
     html+=`<div id="coStudyReadiness" class="co-study-readiness${allReady?' is-ready':''}" role="status" aria-live="polite"><strong>${readyCount}/2 ${esc(t('readyCount'))}</strong>${allReady?`<span>${esc(t(isHost?'allReady':'waitHost'))}</span>`:me?.ready?`<span>${esc(t('waitReady'))}</span>`:''}</div><div class="co-study-preparation"><div class="co-study-fields" ${me?.ready?'hidden':''}><label for="coStudyTask">${esc(t('task'))}</label><input id="coStudyTask" maxlength="100" autocomplete="off" placeholder="${esc(t('taskPlaceholder'))}" value="${esc(d.task)}" ${me?.ready?'disabled':''}><label class="co-study-check"><input id="coStudyShare" type="checkbox" ${d.share?'checked':''} ${me?.ready?'disabled':''}>${esc(t('share'))}</label><label class="co-study-check"><input id="coStudyConsent" type="checkbox" ${d.consent?'checked':''} ${me?.ready?'disabled':''}>${esc(t('consent'))}</label>`;
     if(isHost&&!r.roundIndex)html+=`<label class="co-study-mode-label" for="coStudyRoomMode">${esc(t('mode'))}<select id="coStudyRoomMode" ${busy?'disabled':''}><option value="together" ${r.mode==='together'?'selected':''}>${esc(t('together'))}</option><option value="challenge" ${r.mode==='challenge'?'selected':''}>${esc(t('challenge'))}</option></select></label>`;
@@ -5053,7 +5160,7 @@ window.CoStudy=(()=>{
     html+=`<div class="co-study-actions">${button('coStudyReady',me?.ready?'unready':'ready','ready',busy||(!me?.ready&&!!block),!me?.ready?'co-primary':'')}${isHost?button('coStudyStart','start','start',busy||!allReady||!!block,allReady?'co-primary':''):''}</div></div>`;
    }
    if(phase==='active'){
-    if(Number(r.startsAt)>now())html+=`<p class="co-study-countdown">${esc(t('countdown'))} <b id="coStudyCountdown">${Math.max(0,Math.ceil((r.startsAt-now())/1000))}</b> ${esc(t('seconds'))}</p>`;
+    if(Number(r.startsAt)>now())html+=`<p class="co-study-countdown">${esc(t('countdown'))} <b id="coStudyCountdown" ${clock(String(Math.max(0,Math.ceil((r.startsAt-now())/1000))))}></b> ${esc(t('seconds'))}</p>`;
     else if(matchingSession(r)||['studying','paused'].includes(me?.status)){
      if(block)html+=`<p class="co-study-warning">${esc(t(block))}</p>`;
      if(!matchingSession(r)&&!s.history?.some(h=>h.id===me.sourceSessionId))html+=`<p>${esc(t('recoverHint'))}</p>${button('coStudyRecover','recover','recover',busy||!!block,'co-primary')}`;
@@ -5078,12 +5185,14 @@ window.CoStudy=(()=>{
   const dialog=$('coStudyDialog'),body=$('coStudyBody');
   if(expanded&&!dialog.open)dialog.showModal();else if(!expanded&&dialog.open)dialog.close();
   syncSignals();
-  if(html===lastRender){renderScene(r,s);return;}
-  lastRender=html;const scrollTop=body.scrollTop,scene=$('coStudyScene');body.innerHTML=html;
-  // Keep a single canvas across one-second timer/form updates.
-  if(scene&&$('coStudyScene'))$('coStudyScene').replaceWith(scene);
-  body.scrollTop=scrollTop;
-  if(focus?.id){const el=$(focus.id);if(el&&!el.disabled){el.focus({preventScroll:true});try{el.setSelectionRange(focus.start,focus.end);}catch{}}}
+  if(html!==lastRender){
+   lastRender=html;
+   const scrollTop=body.scrollTop,focus=document.activeElement;
+   const start=focus?.selectionStart,end=focus?.selectionEnd;
+   replaceBody(body,html);body.scrollTop=scrollTop;
+   if(focus?.id&&!focus.isConnected){const el=$(focus.id);if(el&&!el.disabled){el.focus({preventScroll:true});try{el.setSelectionRange(start,end);}catch{}}}
+  }
+  for(const element of body.querySelectorAll('[data-co-clock]'))setText(element,clocks[Number(element.dataset.coClock)]);
   renderScene(r,s);
  }
  async function startLocal(room,explicit=false){
@@ -5095,7 +5204,7 @@ window.CoStudy=(()=>{
   // Only auto-start a round this tab observed becoming active. Reloads need an explicit action.
   if(!explicit&&lastRoomVersion?.roundId!==room.roundId)return false;
   autoStarting=true;startedRounds.add(stamp);
-  try{const ok=await adapter.start?.({id:me.sourceSessionId,sourceSessionId:me.sourceSessionId,roomId:room.id,roundId:room.roundId,plannedSeconds:room.plannedSeconds||1200,task:draft(room).task||read().lastTask||'',startedAt:now()});if(!ok){notice=t(blockReason(room)||'otherTab');return false;}if(me.status==='paused')await adapter.pause?.();lastHeartbeat=0;return true;}finally{autoStarting=false;render();}
+  try{const ok=await adapter.start?.({id:me.sourceSessionId,sourceSessionId:me.sourceSessionId,roomId:room.id,roundId:room.roundId,plannedSeconds:room.plannedSeconds||1200,task:draft(room).task||read().lastTask||'',startedAt:now(),partnerName:room.members.find(m=>m.id!==me.id)?.name,roundIndex:room.roundIndex,mode:room.mode});if(!ok){notice=t(blockReason(room)||'otherTab');return false;}if(me.status==='paused')await adapter.pause?.();lastHeartbeat=0;return true;}finally{autoStarting=false;render();}
  }
  async function reconcile(){
   if(disposed||working||timerActionInFlight||!connected)return;const room=activeRoom(),me=member(room);if(!room||!me)return;
@@ -5169,7 +5278,7 @@ window.CoStudy=(()=>{
  function notify(){if(!root)return;render();queueMicrotask(reconcile);}
  function init(bridge){
   if(root)return;adapter=bridge;root=$('coStudyPanel');if(!root)return;root.classList.add('co-study-panel');root.setAttribute('data-no-translate','');
-  root.innerHTML='<button id="coStudyToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="coStudyDialog"></button><dialog id="coStudyDialog" aria-labelledby="coStudyDialogTitle"><header class="co-study-heading"><h2 id="coStudyDialogTitle"></h2><button type="button" id="coStudyClose" data-co-action="close-panel" autofocus>×</button></header><div id="coStudyBody"></div></dialog>';
+  root.innerHTML='<button id="coStudyToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="coStudyDialog"><span class="co-study-mark" aria-hidden="true">✦</span><span id="coStudyToggleLabel"></span><b id="coStudySummary" hidden></b></button><dialog id="coStudyDialog" aria-labelledby="coStudyDialogTitle"><header class="co-study-heading"><h2 id="coStudyDialogTitle"></h2><button type="button" id="coStudyClose" data-co-action="close-panel" autofocus>×</button></header><div id="coStudyBody"></div></dialog>';
   $('coStudyDialog').addEventListener('cancel',e=>{e.preventDefault();expanded=false;savePrefs();render();});
   $('coStudyDialog').addEventListener('close',()=>{if(expanded){expanded=false;savePrefs();render();}$('coStudyToggle').focus({preventScroll:true});});
   try{const prefs=JSON.parse(localStorage.getItem(PREF)||'{}');expanded=false;rulesOpen=!!prefs.rulesOpen;selectedId=typeof prefs.selectedId==='string'?prefs.selectedId:null;Object.assign(drafts,JSON.parse(localStorage.getItem(DRAFT)||'{}'));Object.assign(gaps,JSON.parse(localStorage.getItem(GAPS)||'{}'));}catch{}
@@ -5398,6 +5507,7 @@ try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(saved&&typeof s
  if(!saved.progressVersion){for(const h of state.history){if(h.mode==='work'&&!h.demo){const key=dateKey(new Date(h.at)),d=state.reportDays[key]||(state.reportDays[key]={seconds:0,completed:0,workSeconds:0,workCompleted:0});d.workSeconds=(d.workSeconds||0)+h.seconds;d.workCompleted=(d.workCompleted||0)+(h.outcome==='complete'?1:0);}}}
 }}catch(e){try{localStorage.removeItem(STORAGE_KEY);}catch(_){canSave=false;}}
 const themePriceRefund=HomeCatalog.applyThemePrices(state);
+state.goalReviewReceipts=GoalRewards.receipts(state,readPersistedProgress());
 HomeCatalog.rememberFinds(state);
 let pendingCraft=null;
 let draftColor=state.profile.color,draftName=state.profile.name,afterSetup='focus',currentGamePage='focus',lastClockStamp='';
@@ -5416,7 +5526,8 @@ let saveOwnerReady=true,saveOwner=true,releaseSaveOwner=null,requestingSaveOwner
 let pendingIdleSave=null,idleSavePromise=null;
 let savedStateStamp=null;try{savedStateStamp=localStorage.getItem(STORAGE_KEY);}catch{}
 const readonlyControls=new Map();let ownerRecoveryPending=false;
-const progressControls='#startButton,#stopButton,#confirmStop,#minusTime,#plusTime,#demoButton,[data-mode],#taskInput,#editHomeButton,#clearHomeSlot,[data-item],[data-tool],#resetTool,#removeOutfit,[data-home-item],[data-theme],[data-hold],[data-display-treasure],[data-store-treasure],[data-sell-treasure],#putBackButton,#putBackTreasure,[data-place-crafted],#confirmCraft,#confirmTreasureSale,#finishTodayButton,#outcomeInput,#petName,#petColor,[data-color],#enterGame,#importProgress,#saveTransferFile';
+const progressControls='#startButton,#stopButton,#confirmStop,#minusTime,#plusTime,#demoButton,[data-mode],#taskInput,#goalBonusOptIn,#confirmGoalBonus,#changeGoalBonus,#editHomeButton,#clearHomeSlot,[data-item],[data-tool],#resetTool,#removeOutfit,[data-home-item],[data-theme],[data-hold],[data-display-treasure],[data-store-treasure],[data-sell-treasure],#putBackButton,#putBackTreasure,[data-place-crafted],#confirmCraft,#confirmTreasureSale,#finishTodayButton,#outcomeInput,#petName,#petColor,[data-color],#enterGame,#importProgress,#saveTransferFile';
+function readPersistedProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch{return null;}}
 function sharedOwner(){try{const value=JSON.parse(localStorage.getItem(SAVE_OWNER_KEY)||'null');return value&&typeof value.id==='string'?value:null;}catch{return null;}}
 function otherProgressOwner(){const owner=sharedOwner();return !!owner&&owner.id!==saveTabId;}
 function mayWriteProgress(){return canSave&&!otherProgressOwner()&&(!navigator.locks||!!releaseSaveOwner||state.session?.status!=='running');}
@@ -5429,7 +5540,7 @@ function showSaveOwnership(){
 function adoptSharedSave(){
  let raw,disk;try{raw=localStorage.getItem(STORAGE_KEY);if(!raw||raw===savedStateStamp)return false;disk=JSON.parse(raw);}catch{return false;}
  if(!disk?.profile||!Array.isArray(disk.inventory)||!disk.home||!Array.isArray(disk.history))return false;
- state={...state,...disk,session:disk.session||null,deviceImports:disk.deviceImports||{}};
+ state={...state,...disk,session:disk.session||null,deviceImports:disk.deviceImports||{},goalReviewReceipts:GoalRewards.receipts(disk)};
  savedStateStamp=raw;deviceLedgerStamp=JSON.stringify(state.deviceImports);lastSave=Date.now();return true;
 }
 function refreshSharedView(){
@@ -5559,6 +5670,21 @@ function renderDeviceTimer(){
 
 function remaining(){const s=state.session;return s?(s.status==='running'?Math.max(0,Math.ceil((s.deadline-Date.now())/1000)):s.remaining):(demoSelected?15:state.minutes*60);}
 function focusSession(s){return !!s&&!s.demo&&(s.mode==='study'||s.mode==='work');}
+function pendingGoalReview(entry){return GoalRewards.pending(entry,state.goalReviewReceipts);}
+function renderGoalControls(){
+ const session=state.session, optIn=$('#goalBonusOptIn');
+ const available=focusSession(session??{mode:state.mode,demo:demoSelected})&&!session?.coStudy&&!deviceControl;
+ $('#goalBonusChoice').hidden=!available;
+ optIn.disabled=!!session||!available;
+ if(session||!available)optIn.checked=available&&session?.goalBonus===true;
+ const help=EumoI18n.t('Earn 1 bonus star per {minutes} active minutes, up to {max}, if you worked on this task.')
+  .replace('{minutes}',GoalRewards.rule.secondsPerStar/60).replace('{max}',GoalRewards.rule.maxStars);
+ const hint=$('#goalBonusRule');
+ hint.hidden=!available||!!session||!optIn.checked;
+ if(hint.textContent!==help)hint.textContent=help;
+ $('#goalBonusChoice').title=help;
+ $('#reviewGoalBonus').hidden=!!session||deviceControl||!state.history.some(pendingGoalReview);
+}
 function trackStudy(){
  if(!mayWriteProgress())return;
  const t=state.session;if(!t||t.status!=='running')return;
@@ -5571,7 +5697,7 @@ function pauseSession(){if(!mayWriteProgress())return;trackStudy();const t=state
 
 function ensureDigDay(){if(!state.session&&state.digDay!==todayKey()){state.surfaceDepth=state.depth;state.digDay=todayKey();return true;}return false;}
 function petMood(){if(deviceIsDigging())return 'awake';return state.session?(state.session.status==='paused'||state.session.mode==='rest'?'rest':'awake'):(Date.now()-state.idleAt>=300000?'asleep':Date.now()-state.idleAt>=90000?'drowsy':'awake');}
-function renderTimer(){document.body.dataset.petState=petMood();const s=state.session,n=remaining(),min=Math.floor(n/60),sec=n%60;$('#timeDisplay').innerHTML=String(min).padStart(2,'0')+'<span>:</span>'+String(sec).padStart(2,'0');$('#timeDisplay').setAttribute('aria-label',`${min} minutes ${sec} seconds remaining`);$('#durationLabel').textContent=s?(s.demo?'15 sec':`${Math.round(s.plannedSeconds/60)} min`):demoSelected?'15 sec':`${state.minutes} min`;$('#startText').textContent=s?(s.status==='running'?'Pause':'Resume'):'Start';$('.play-symbol').innerHTML=FocusIcons.svg(s?.status==='running'?'pause':'play');$('#startButton').setAttribute('aria-label',EumoI18n.t(s?(s.status==='running'?'Pause':'Resume'):'Start'));$('#startButton').title=$('#startButton').getAttribute('aria-label');$('#stopButton').hidden=!s;$('#demoButton').hidden=!!s;$('#demoButton').textContent=demoSelected?'Exit demo':'15s demo';$('#timerLabel').textContent=s?(s.status==='running'?'Running':'Paused'):demoSelected?'Demo':'Ready';$('#minusTime').disabled=!!s||(!demoSelected&&state.minutes<=5);$('#plusTime').disabled=!!s?.demo||!!s?.coStudy||(s?s.plannedSeconds:state.minutes*60)>=7200;FocusIcons.set($('#focusMode'),state.mode,modes[state.mode]);document.body.classList.toggle('running',s?.status==='running');$$('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode));FocusIcons.set(b,b.dataset.mode,modes[b.dataset.mode]);b.disabled=!!s;});$('#taskInput').disabled=!!s;if(s)$('#taskInput').value=s.task||'';const busy=!!s;$('#homePetButton').disabled=busy;$('#petButton').disabled=busy;$('#wardrobePetButton').disabled=busy;$('#petButton').title=busy?'Session in progress':`Pet ${state.profile.name}`;updateHomeMode();updateGoldenControls();const gold=s?RareTreasures.awards(s,Journey.pickups(s)):[];$('#goldenPickup').hidden=!gold.length;$('#goldenPickup').textContent=gold.length?'✦ GOLDEN FIND · '+RareTreasures.get(gold[gold.length-1].id).name+' · in your backpack':'';renderDig();MineView.refresh();renderReportStats();renderDeviceTimer();showSaveOwnership();}
+function renderTimer(){document.body.dataset.petState=petMood();const s=state.session,n=remaining(),min=Math.floor(n/60),sec=n%60;$('#timeDisplay').innerHTML=String(min).padStart(2,'0')+'<span>:</span>'+String(sec).padStart(2,'0');$('#timeDisplay').setAttribute('aria-label',`${min} minutes ${sec} seconds remaining`);$('#durationLabel').textContent=s?(s.demo?'15 sec':`${Math.round(s.plannedSeconds/60)} min`):demoSelected?'15 sec':`${state.minutes} min`;$('#startText').textContent=s?(s.status==='running'?'Pause':'Resume'):'Start';$('.play-symbol').innerHTML=FocusIcons.svg(s?.status==='running'?'pause':'play');$('#startButton').setAttribute('aria-label',EumoI18n.t(s?(s.status==='running'?'Pause':'Resume'):'Start'));$('#startButton').title=$('#startButton').getAttribute('aria-label');$('#stopButton').hidden=!s;$('#demoButton').hidden=!!s;$('#demoButton').textContent=demoSelected?'Exit demo':'15s demo';$('#timerLabel').textContent=s?(s.status==='running'?'Running':'Paused'):demoSelected?'Demo':'Ready';$('#minusTime').disabled=!!s||(!demoSelected&&state.minutes<=5);$('#plusTime').disabled=!!s?.demo||!!s?.coStudy||(s?s.plannedSeconds:state.minutes*60)>=7200;FocusIcons.set($('#focusMode'),state.mode,modes[state.mode]);document.body.classList.toggle('running',s?.status==='running');$$('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode));FocusIcons.set(b,b.dataset.mode,modes[b.dataset.mode]);b.disabled=!!s;});renderGoalControls();$('#taskInput').disabled=!!s;if(s)$('#taskInput').value=s.task||'';const busy=!!s;$('#homePetButton').disabled=busy;$('#petButton').disabled=busy;$('#wardrobePetButton').disabled=busy;$('#petButton').title=busy?'Session in progress':`Pet ${state.profile.name}`;updateHomeMode();updateGoldenControls();const gold=s?RareTreasures.awards(s,Journey.pickups(s)):[];$('#goldenPickup').hidden=!gold.length;$('#goldenPickup').textContent=gold.length?'✦ GOLDEN FIND · '+RareTreasures.get(gold[gold.length-1].id).name+' · in your backpack':'';renderDig();MineView.refresh();renderReportStats();renderDeviceTimer();showSaveOwnership();}
 function renderDig(){const m=PixelArt.digMetrics({...state,remaining:remaining()});$('#depthDisplay').textContent=String(Math.floor(m.worldDepth)).padStart(3,'0');$('#totalDepth').textContent=Math.floor(state.depth);$('#digPercent').textContent=Math.floor(m.fraction*100)+'%';$('#digProgress').style.width=(m.fraction*100)+'%';$('#mineStatus').textContent=state.session?(state.session.status==='running'?(Journey.eligible(state.session)?'Digging':'Resting'):'Resting'):({awake:'Idle',rest:'Resting',drowsy:'Drowsy',asleep:'Sleeping'}[petMood()]);if(deviceIsDigging())$('#mineStatus').textContent=EumoI18n.t('canele digging');if(!state.session&&!deviceIsDigging()&&m.worldDepth===0)$('#mineStatus').textContent='Surface';$('#sceneLabel').textContent=m.worldDepth===0?'Surface':Terrain.layerAt(m.worldDepth).name;}
 function renderStats(){$('#balance').textContent=state.balance;$('#closetBalance').textContent=state.balance;$('#ownedCount').textContent=state.owned.length+state.ownedTools.length;$('#equippedList').innerHTML=state.equipped.length?state.equipped.map(id=>`<span class="equipment-chip">${outfits.find(o=>o.id===id).name}</span>`).join(''):'No equipment';$('#removeOutfit').disabled=!state.equipped.length;HomeCatalog.rememberFinds(state);renderGoldenShelf();renderCloset();renderReportStats();renderHome();}
 function renderCloset(){
@@ -5601,9 +5727,15 @@ async function toggleLocalSession(){
  if(deviceControl)return false;
  trackStudy();clearPet();state.idleAt=Date.now();const t=state.session;
  if(!t){
+  const taskInput=$('#taskInput'),task=cleanText(taskInput.value);
+  const goalBonus=$('#goalBonusOptIn').checked&&focusSession({mode:state.mode,demo:demoSelected});
+  if(goalBonus&&!task){
+   taskInput.setCustomValidity(EumoI18n.t('Enter a task to set a goal.'));
+   taskInput.reportValidity();releaseIdleOwner();return false;
+  }
   ensureDigDay();homeEditing=false;taskPreparedAt=0;
-  const seconds=demoSelected?15:state.minutes*60,now=Date.now();state.lastTask=cleanText($('#taskInput').value);
-  state.session={id:globalThis.crypto?.randomUUID?.()||String(now)+'-'+Math.random().toString(36).slice(2),status:'running',mode:state.mode,plannedSeconds:seconds,deadline:now+seconds*1000,demo:demoSelected,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{}};
+  const seconds=demoSelected?15:state.minutes*60,now=Date.now();state.lastTask=task;
+  state.session={id:globalThis.crypto?.randomUUID?.()||String(now)+'-'+Math.random().toString(36).slice(2),status:'running',mode:state.mode,plannedSeconds:seconds,deadline:now+seconds*1000,demo:demoSelected,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task,daySeconds:{},...(goalBonus?{goalBonus:true}:{})};
  }else if(t.status==='running'){pauseSession();return state.session?.status==='paused';}
  else{homeEditing=false;t.deadline=Date.now()+t.remaining*1000;t.trackedAt=Date.now();t.status='running';delete t.pausedAt;}
  MineView.reset();const written=save();renderTimer();MoleChat.onGameEvent(t?'session_resumed':'session_started');FriendsClient.notify();window.CoStudy?.notify?.();return written;
@@ -5614,27 +5746,90 @@ async function toggleFocusSession(){
  return toggleLocalSession();
 }
 $('#startButton').addEventListener('click',toggleFocusSession);
-$('#taskInput').value=state.lastTask;$('#taskInput').addEventListener('input',()=>{state.lastTask=cleanText($('#taskInput').value);taskPreparedAt=state.lastTask?Date.now():0;save();});
+$('#taskInput').value=state.lastTask;$('#taskInput').addEventListener('input',()=>{$('#taskInput').setCustomValidity('');state.lastTask=cleanText($('#taskInput').value);taskPreparedAt=state.lastTask?Date.now():0;save();});
+$('#goalBonusOptIn').addEventListener('change',()=>{$('#taskInput').setCustomValidity('');renderGoalControls();});
 $('#plusTime').addEventListener('click',()=>{trackStudy();const s=state.session;if(s){if(s.demo||s.coStudy||s.plannedSeconds>=7200)return;s.plannedSeconds+=300;if(s.status==='running')s.deadline+=300000;else s.remaining+=300;}else if(demoSelected){demoSelected=false;state.minutes=5;}else state.minutes=Math.min(120,state.minutes+5);save();renderTimer();});
 $('#minusTime').addEventListener('click',()=>{if(state.session)return;if(demoSelected)demoSelected=false;else state.minutes=Math.max(5,state.minutes-5);save();renderTimer();});
 $('#demoButton').addEventListener('click',()=>{demoSelected=!demoSelected;renderTimer();});
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(state.session)return;state.mode=b.dataset.mode;save();renderTimer();}));
-function requestStop(forDay=false){trackStudy();if(state.session&&remaining()===0){finishSession('complete',false);if(forDay)showTodaySummary();return;}finishDayPending=forDay;$('#stopTitle').textContent=forDay?'Finish today?':'End session?';$('#stopCopy').textContent=forDay?'End this session and save today’s time and collected items.':'Your recorded time, dug depth and collected items will be saved.';$('#confirmStop').textContent=forDay?'End session & finish today':'End and save';$('#stopDialog').showModal();}
+async function requestStop(forDay=false){trackStudy();if(state.session&&remaining()===0){const saved=await finishFromControl('complete',false);if(forDay&&saved)showTodaySummary();return;}finishDayPending=forDay;$('#stopTitle').textContent=forDay?'Finish today?':'End session?';$('#stopCopy').textContent=forDay?'End this session and save today’s time and collected items.':'Your recorded time, dug depth and collected items will be saved.';$('#confirmStop').textContent=forDay?'End session & finish today':'End and save';$('#stopDialog').showModal();}
 $('#stopButton').addEventListener('click',()=>requestStop());$('#continueButton').addEventListener('click',()=>{$('#stopDialog').close();finishDayPending=false;});
-$('#confirmStop').addEventListener('click',()=>{const day=finishDayPending;$('#stopDialog').close();finishDayPending=false;finishSession(remaining()===0?'complete':'stopped',false);if(day)showTodaySummary();});
+$('#confirmStop').addEventListener('click',async()=>{const day=finishDayPending;$('#stopDialog').close();finishDayPending=false;const saved=await finishFromControl(remaining()===0?'complete':'stopped',!day&&state.session?.goalBonus===true);if(day&&saved)showTodaySummary();});
+async function finishFromControl(outcome,showDialog){
+ const session=state.session;
+ if(session?.goalBonus===true&&navigator.locks&&!releaseSaveOwner){
+  if(!await acquireSaveOwner('timer'))return false;
+  if(state.session?.id!==session.id){releaseIdleOwner();return false;}
+ }
+ return finishSession(outcome,showDialog);
+}
 function finishSession(outcome='complete',showDialog=true){
- if(!mayWriteProgress()||!state.session)return;trackStudy();const t=state.session,r=Journey.rewards(t),at=t.status==='running'?Math.min(Date.now(),t.deadline):Date.now();
+ if(!mayWriteProgress()||!state.session)return false;trackStudy();const t=state.session,r=Journey.rewards(t),at=t.status==='running'?Math.min(Date.now(),t.deadline):Date.now();
+ const beforeGoalFinish=t.goalBonus===true?JSON.stringify(state):null;
  const golden=RareTreasures.settle(state,t,Journey.pickups(t));
  state.depth+=r.depth;state.balance+=r.stars;r.finds.forEach((n,i)=>state.inventory[i]+=n);if(focusSession(t)){state.eligibleSeconds+=t.elapsed;state.totalSeconds+=t.elapsed;}
  if(outcome==='complete')state.sessions++;
  const h={id:t.id,at,startedAt:t.startedAt,mode:t.mode,task:cleanText(t.task),note:'',seconds:t.elapsed,stars:r.stars,depth:r.depth,finds:r.finds,golden:golden.map(a=>a.id),collected:r.collected.map(e=>e.id),demo:!!t.demo,daySeconds:t.daySeconds||{},outcome,...(t.coStudy?{coStudy:{...t.coStudy}}:{})};
- if(t.elapsed>0){state.history.unshift(h);lastFinishedId=h.id;}
+ if(t.goalBonus===true&&GoalRewards.eligible(h)&&!state.goalReviewReceipts.includes(h.id))h.goalReview='pending';
+ if(t.elapsed>0)state.history.unshift(h);
  if(focusSession(t)&&outcome==='complete'){const key=dateKey(new Date(at)),day=state.reportDays[key]||(state.reportDays[key]={seconds:0,completed:0,workSeconds:0,workCompleted:0}),field=t.mode==='work'?'workCompleted':'completed';day[field]=(day[field]||0)+1;}
- state.session=null;taskPreparedAt=0;state.idleAt=Date.now();demoSelected=false;ensureDigDay();save();releaseIdleOwner();renderTimer();renderStats();if(!$('#reports').hidden)renderReports();MoleChat.onGameEvent('session_finished',{seconds:t.elapsed,demo:!!t.demo,mode:t.mode,outcome});FriendsClient.notify();window.CoStudy?.notify?.();
- $('#goldenFinishCopy').hidden=!golden.length;$('#goldenFinishCopy').textContent=golden.map(a=>'✦ GOLDEN FIND · '+RareTreasures.get(a.id).name).join(' · ');if(golden.length)toast('Golden find! '+golden.map(a=>RareTreasures.get(a.id).name).join(' · '));
- $('#finishHeading').textContent=t.demo?'DEVELOPER DEMO':outcome==='complete'?'SESSION COMPLETE':'SESSION SAVED';$('#finishStars').textContent=`+${r.stars} ✦`;$('#finishCopy').textContent=`${duration(t.elapsed,true)} · ${Math.floor(r.depth)} m dug · ${Math.floor(state.depth)} m total`;
- $('#discoveryCopy').textContent=r.finds.some(Boolean)?r.finds.map((n,i)=>n?`${discoveries[i].name} × ${n}`:'').filter(Boolean).join(' · '):'No finds this time';$('#outcomeInput').value='';$('#stopDialog').close();if(showDialog&&!$('#finishDialog').open)$('#finishDialog').showModal();
+ state.session=null;state.idleAt=Date.now();ensureDigDay();
+ if(!save()&&beforeGoalFinish){
+  if(!state.session&&(t.elapsed===0||state.history[0]===h))state=JSON.parse(beforeGoalFinish);
+  releaseIdleOwner(true);renderTimer();renderStats();toast(EumoI18n.t('Could not save this session.'));return false;
+ }
+ lastFinishedId=t.elapsed>0?h.id:null;$('#goalBonusOptIn').checked=false;taskPreparedAt=0;demoSelected=false;
+ releaseIdleOwner();renderTimer();renderStats();if(!$('#reports').hidden)renderReports();MoleChat.onGameEvent('session_finished',{seconds:t.elapsed,demo:!!t.demo,mode:t.mode,outcome});FriendsClient.notify();window.CoStudy?.notify?.();
+ if(golden.length)toast('Golden find! '+golden.map(a=>RareTreasures.get(a.id).name).join(' · '));
+ $('#stopDialog').close();renderFinish(h);if(showDialog&&!$('#finishDialog').open)$('#finishDialog').showModal();return true;
 }
+function renderFinish(entry){
+ const golden=(entry.golden||[]).map(id=>RareTreasures.get(id)).filter(Boolean);
+ const bonus=entry.goalBonusStars||0;
+ $('#goldenFinishCopy').hidden=!golden.length;
+ $('#goldenFinishCopy').textContent=golden.map(item=>'✦ GOLDEN FIND · '+item.name).join(' · ');
+ $('#finishHeading').textContent=entry.demo?'DEVELOPER DEMO':entry.outcome==='complete'?'SESSION COMPLETE':'SESSION SAVED';
+ $('#finishStars').textContent=`+${entry.stars+bonus} ✦`;
+ $('#finishCopy').textContent=`${duration(entry.seconds,true)} · ${Math.floor(entry.depth||0)} m dug · ${Math.floor(state.depth)} m total`;
+ $('#discoveryCopy').textContent=(entry.finds||[]).map((count,index)=>count&&discoveries[index]?`${discoveries[index].name} × ${count}`:'').filter(Boolean).join(' · ')||'No finds this time';
+ $('#outcomeInput').value=entry.note||'';
+ const pending=pendingGoalReview(entry);
+ $('#finishGoalTask').textContent=pending?entry.task:'';
+ $('#finishGoalReview').hidden=!pending;
+ const status=$('#finishGoalStatus');
+ status.hidden=!entry.goalReview||entry.goalReview==='pending';
+ status.textContent=bonus?`+${bonus} ${EumoI18n.t('goal bonus stars')}`:EumoI18n.t(entry.goalReview==='changed'?'Time rewards saved.':'Goal review saved.');
+}
+$('#reviewGoalBonus').addEventListener('click',()=>{
+ const entry=state.history.find(pendingGoalReview);
+ if(!entry||$('#finishDialog').open)return;
+ lastFinishedId=entry.id;renderFinish(entry);$('#finishDialog').showModal();
+});
+async function settleGoalReview(matched){
+ const id=lastFinishedId;
+ if(!id||!await acquireSaveOwner('goal-review'))return;
+ try{
+  // Read the receipt under the progress lock so another tab cannot claim it twice.
+  const entry=state.history.find(item=>item.id===id);
+  if(!entry)return;
+  if(!pendingGoalReview(entry)){renderFinish(entry);renderGoalControls();return;}
+  const bonus=matched?GoalRewards.amount(entry.seconds):0;
+  const previousNote=entry.note,previousBalance=state.balance,previousReceipts=state.goalReviewReceipts;
+  entry.note=cleanText($('#outcomeInput').value,160);
+  entry.goalReview=matched?'matched':'changed';entry.goalBonusStars=bonus;state.balance+=bonus;
+  state.goalReviewReceipts=[...previousReceipts,id];
+  if(!save()){
+   if(state.history.includes(entry)){
+    entry.note=previousNote;entry.goalReview='pending';delete entry.goalBonusStars;state.balance=previousBalance;state.goalReviewReceipts=previousReceipts;
+   }
+   const status=$('#finishGoalStatus');status.hidden=false;status.textContent=EumoI18n.t('Could not save the goal review.');
+   return;
+  }
+  renderFinish(entry);renderStats();renderGoalControls();$('#claimButton').focus();
+ }finally{releaseIdleOwner();}
+}
+$('#confirmGoalBonus').addEventListener('click',()=>settleGoalReview(true));
+$('#changeGoalBonus').addEventListener('click',()=>settleGoalReview(false));
 function complete(){finishSession('complete');}
 function saveOutcome(){if(!mayWriteProgress())return;const h=state.history.find(h=>h.id===lastFinishedId);if(h){h.note=cleanText($('#outcomeInput').value,160);save();if(!$('#reports').hidden)renderReports();}}
 $('#finishDialog').addEventListener('close',saveOutcome);$('#claimButton').addEventListener('click',()=>{saveOutcome();$('#finishDialog').close();});$('#finishHome').addEventListener('click',()=>{saveOutcome();$('#finishDialog').close();});
@@ -5679,10 +5874,21 @@ function renderTrend(){const points=trendData(),max=Math.max(20,Math.ceil(Math.m
  $('#trendChart').innerHTML=svg+'</svg>';$('#trendTotal').textContent=duration(points.reduce((s,p)=>s+p.minutes*60,0),true)+' total';}
 function renderCalendar(){const year=calendarView.getFullYear(),month=calendarView.getMonth(),count=new Date(year,month+1,0).getDate(),offset=(new Date(year,month,1).getDay()+6)%7,today=todayKey();$('#calendarMonth').textContent=calendarView.toLocaleDateString(EumoI18n.locale(),{month:'long',year:'numeric'});let html='<span class="calendar-blank" aria-hidden="true"></span>'.repeat(offset);for(let day=1;day<=count;day++){const key=dateKey(new Date(year,month,day)),seconds=reportSeconds(key),minutes=seconds/60,level=minutes>=60?3:minutes>=25?2:seconds>0?1:0,future=key>today;html+=`<button class="calendar-day ${key===selectedDay?'selected':''} ${key===today?'is-today':''} ${future?'future':''}" data-day="${key}" data-level="${level}" aria-pressed="${key===selectedDay}" aria-label="${new Date(year,month,day).toLocaleDateString(EumoI18n.locale(),{month:'long',day:'numeric',year:'numeric'})}: ${duration(seconds,true)}" ${future?'disabled':''}><span>${day}</span><small>${seconds>0?duration(seconds,true):''}</small></button>`;}$('#calendarGrid').innerHTML=html;$('#nextMonth').disabled=year===new Date().getFullYear()&&month===new Date().getMonth();}
 function dayEntries(key){return state.history.filter(h=>focusSession(h)&&(h.daySeconds&&Object.keys(h.daySeconds).length?h.daySeconds[key]>0:dateKey(new Date(h.at))===key));}
-function logEntry(h,key,active=false){const seconds=h.daySeconds?.[key]??h.seconds??0;return `<div class="log-entry ${active?'active-log':''}"><div><span ${h.task?'data-no-translate':''}>${escapeHTML(h.task||modes[h.mode])}</span><small>${modes[h.mode]} · ${active?(h.status==='running'?'In progress':'Paused'):h.outcome==='stopped'?'Ended early':'Completed'}</small>${h.note?`<small class="outcome-note">${escapeHTML(h.note)}</small>`:''}</div><strong>${duration(seconds,true)}</strong></div>`;}
-function renderDayLog(){const key=selectedDay;$('#logDate').textContent=parseDay(key).toLocaleDateString(EumoI18n.locale(),{month:'short',day:'numeric'});$('#logTotal').textContent=duration(reportSeconds(key),true);let html='';if(focusSession(state.session)&&(state.session.daySeconds?.[key]||0)>0)html+=logEntry(state.session,key,true);html+=dayEntries(key).map(h=>logEntry(h,key)).join('');if(!html&&reportSeconds(key)>0)html='<div class="log-entry"><div>Focus<small>Time recorded on this date</small></div><strong>'+duration(reportSeconds(key),true)+'</strong></div>';$('#logEntries').innerHTML=html||'<div class="log-empty">No focus sessions.</div>';}
+function coStudyLog(entry,key){
+ const shared=entry.coStudy;if(!shared)return '';
+ const name=cleanText(shared.partnerName,32);
+ const label=name?'Shared study with':'Shared study';
+ const round=Number.isSafeInteger(shared.roundIndex)&&shared.roundIndex>0
+  ?EumoI18n.t(shared.mode==='challenge'?'Challenge round {number}':'Round {number}').replace('{number}',shared.roundIndex):'';
+ const started=new Date(entry.startedAt);
+ const time=Number.isFinite(started.getTime())&&dateKey(started)===key
+  ?started.toLocaleTimeString(EumoI18n.locale(),{hour:'numeric',minute:'2-digit'}):'';
+ return `<small class="co-study-log"><span>${escapeHTML(EumoI18n.t(label))}</span>${name?` <span data-no-translate>${escapeHTML(name)}</span>`:''}${round?` · ${escapeHTML(round)}`:''}${time?` · ${escapeHTML(time)}`:''}</small>`;
+}
+function logEntry(h,key,active=false){const seconds=h.daySeconds?.[key]??h.seconds??0;return `<div class="log-entry ${active?'active-log':''}"><div><span ${h.task?'data-no-translate':''}>${escapeHTML(h.task||modes[h.mode])}</span><small>${modes[h.mode]} · ${active?(h.status==='running'?'In progress':'Paused'):h.outcome==='stopped'?'Ended early':'Completed'}</small>${coStudyLog(h,key)}${h.note?`<small class="outcome-note">${escapeHTML(h.note)}</small>`:''}</div><strong>${duration(seconds,true)}</strong></div>`;}
+function renderDayLog(){const key=selectedDay;$('#logDate').textContent=parseDay(key).toLocaleDateString(EumoI18n.locale(),{year:'numeric',month:'short',day:'numeric'});$('#logTotal').textContent=duration(reportSeconds(key),true);let html='';if(focusSession(state.session)&&(state.session.daySeconds?.[key]||0)>0)html+=logEntry(state.session,key,true);html+=dayEntries(key).map(h=>logEntry(h,key)).join('');if(!html&&reportSeconds(key)>0)html='<div class="log-entry"><div>Focus<small>Time recorded on this date</small></div><strong>'+duration(reportSeconds(key),true)+'</strong></div>';$('#logEntries').innerHTML=html||'<div class="log-empty">No focus sessions.</div>';}
 function finishTodaySummary(){if(!daySummaryPending)return;if(!mayWriteProgress()){daySummaryPending=false;return;}daySummaryPending=false;state.surfaceDepth=state.depth;state.digDay=todayKey();state.idleAt=Date.now();state.simpleView=false;homeEditing=false;clearPet();MineView.reset();save();renderSimpleView();navigateTo('focus');renderTimer();PixelArt.refreshFocus();MoleChat.onGameEvent('day_finished');FriendsClient.notify();}
-function showTodaySummary(){daySummaryPending=true;const key=todayKey(),seconds=reportSeconds(key),entries=dayEntries(key);$('#todaySummaryTime').textContent=duration(seconds,true)+' of focus';$('#moleTodayCopy').textContent=`${state.profile.name}: You logged ${duration(seconds,true)} of focus today.`;$('#todaySummaryTasks').innerHTML=entries.map(h=>logEntry(h,key)).join('')||'<p>No focus sessions today.</p>';const rewards=state.history.filter(focusSession).reduce((r,h)=>{const onDay=dateKey(new Date(h.at))===key;if(onDay){r.stars+=h.stars||0;r.finds+=(h.finds||[]).reduce((a,n)=>a+n,0);}return r;},{stars:0,finds:0});$('#todaySummaryRewards').textContent=`${rewards.stars} stars · ${rewards.finds} finds · demos excluded`;if(!$('#todayDialog').open)$('#todayDialog').showModal();renderReports();}
+function showTodaySummary(){daySummaryPending=true;const key=todayKey(),seconds=reportSeconds(key),entries=dayEntries(key);$('#todaySummaryTime').textContent=duration(seconds,true)+' of focus';$('#moleTodayCopy').textContent=`${state.profile.name}: You logged ${duration(seconds,true)} of focus today.`;$('#todaySummaryTasks').innerHTML=entries.map(h=>logEntry(h,key)).join('')||'<p>No focus sessions today.</p>';const rewards=state.history.filter(focusSession).reduce((r,h)=>{const onDay=dateKey(new Date(h.at))===key;if(onDay){r.stars+=(h.stars||0)+(h.goalBonusStars||0);r.finds+=(h.finds||[]).reduce((a,n)=>a+n,0);}return r;},{stars:0,finds:0});$('#todaySummaryRewards').textContent=`${rewards.stars} stars · ${rewards.finds} finds · demos excluded`;if(!$('#todayDialog').open)$('#todayDialog').showModal();renderReports();}
 $('#finishTodayButton').addEventListener('click',()=>{if(state.session)requestStop(true);else showTodaySummary();});$('#closeTodayButton').addEventListener('click',()=>{finishTodaySummary();$('#todayDialog').close();});$('#todayDialog').addEventListener('close',finishTodaySummary);
 
 
@@ -5808,20 +6014,39 @@ FriendsClient.init(()=>{trackStudy();return {...state,remaining:remaining()};});
 
 window.CoStudy?.init({
  read(){trackStudy();return {profile:state.profile,equipped:state.equipped,profileConfigured:state.profile.configured,session:state.session,history:state.history,lastTask:state.lastTask,deviceControl,canSave,mayWriteProgress:mayWriteProgress(),canControl:canSave&&!deviceControl&&!otherProgressOwner()};},
- async start({sourceSessionId,roomId,roundId,plannedSeconds,task}){
+ async start({sourceSessionId,roomId,roundId,plannedSeconds,task,partnerName,roundIndex,mode}){
   if(!canSave||deviceControl||!state.profile.configured||!sourceSessionId||!roomId||!roundId||plannedSeconds!==1200)return false;
   if(!await acquireSaveOwner('timer'))return false;
   // Re-check after acquiring: another tab or a local session may have changed.
   if(deviceControl||state.session||state.history.some(h=>h.id===sourceSessionId)){releaseIdleOwner();return false;}
   ensureDigDay();homeEditing=false;clearPet();taskPreparedAt=0;demoSelected=false;
   const now=Date.now();state.mode='study';state.lastTask=cleanText(task);state.idleAt=now;
-  state.session={id:sourceSessionId,status:'running',mode:'study',plannedSeconds,deadline:now+plannedSeconds*1000,demo:false,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{},coStudy:{roomId,roundId}};
+  state.session={id:sourceSessionId,status:'running',mode:'study',plannedSeconds,deadline:now+plannedSeconds*1000,demo:false,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{},coStudy:{roomId,roundId,
+   partnerName:cleanText(partnerName,32),roundIndex:Number.isSafeInteger(roundIndex)?roundIndex:null,mode:mode==='challenge'?'challenge':'together'}};
   $('#taskInput').value=state.lastTask;MineView.reset();const written=save();renderTimer();MoleChat.onGameEvent('session_started');FriendsClient.notify();return written;
  },
  pause(){if(deviceControl||!mayWriteProgress()||!state.session?.coStudy)return false;pauseSession();return state.session?.status==='paused';},
  async resume(){if(deviceControl||!state.session?.coStudy||state.session.status!=='paused')return false;return toggleLocalSession();},
  finish(){if(deviceControl||!mayWriteProgress()||!state.session?.coStudy)return false;finishSession(remaining()===0?'complete':'stopped',false);return !state.session;},
  review(sourceSessionId,note){if(!mayWriteProgress())return;const h=state.history.find(h=>h.id===sourceSessionId);if(h){h.note=cleanText(note,160);save();if(!$('#reports').hidden)renderReports();}},
+ recordRooms(rooms,selfId){
+  if(!mayWriteProgress()||!selfId)return;
+  const byId=new Map(rooms.map(room=>[room.id,room]));
+  let changed=false;
+  for(const entry of [...state.history,state.session]){
+   const shared=entry?.coStudy;
+   if(!shared||shared.partnerName&&shared.roundIndex)continue;
+   const room=byId.get(shared.roomId);
+   if(!room)continue;
+   const round=room.roundId===shared.roundId?room:room.history?.find(item=>item.roundId===shared.roundId);
+   if(!round?.members?.some(member=>member.id===selfId&&member.sourceSessionId===entry.id))continue;
+   const partner=room.members?.find(member=>member.id!==selfId);
+   if(!partner||!Number.isSafeInteger(round.roundIndex))continue;
+   shared.partnerName=shared.partnerName||cleanText(partner.name,32);
+   shared.roundIndex=round.roundIndex;shared.mode=room.mode==='challenge'?'challenge':'together';changed=true;
+  }
+  if(changed){save();if(!$('#reports').hidden)renderDayLog();}
+ },
  openFriends(){document.querySelector('#coStudyDialog')?.close();$('#openFriends').click();}
 });
 window.StudyGuidance?.init({
@@ -5836,7 +6061,7 @@ FloatingMole.init({
  snapshot(){tick();return {...state,remaining:remaining(),idleMood:petMood(),petAt,petSpinAt};},
  visual(){return {...state,idleMood:petMood(),petAt,petSpinAt};},
  toggle(){if($('#finishDialog').open)$('#finishDialog').close();$('#startButton').click();},
- end(id){trackStudy();if(state.session?.id===id)finishSession(remaining()===0?'complete':'stopped',false);},
+ end(id){trackStudy();if(state.session?.id===id)finishFromControl(remaining()===0?'complete':'stopped',false);},
  pet(){pet({detail:0},'#miningCanvas','#petSpeech');},
  returnToFocus(){navigateTo('focus');},notify:toast
 });
@@ -5863,6 +6088,12 @@ SaveTransfer.init({
  beginImport:async()=>{
   if(!await acquireSaveOwner('import'))throw Error('BROWSER_STORAGE_CONFLICT');
   if(deviceControl||state.session?.status==='running'){releaseIdleOwner();throw Error('END_BROWSER_SESSION_FIRST');}
+ },
+ prepareImport(values){
+  const imported=JSON.parse(values[STORAGE_KEY]);
+  const receipts=GoalRewards.receipts(imported,readPersistedProgress());
+  if(!receipts.length)return values;
+  return {...values,[STORAGE_KEY]:JSON.stringify({...imported,goalReviewReceipts:receipts})};
  },
  cancelImport:()=>releaseIdleOwner(),
  beforeReload:()=>{canSave=false;FloatingMole.close();}

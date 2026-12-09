@@ -52,6 +52,7 @@ try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(saved&&typeof s
  if(!saved.progressVersion){for(const h of state.history){if(h.mode==='work'&&!h.demo){const key=dateKey(new Date(h.at)),d=state.reportDays[key]||(state.reportDays[key]={seconds:0,completed:0,workSeconds:0,workCompleted:0});d.workSeconds=(d.workSeconds||0)+h.seconds;d.workCompleted=(d.workCompleted||0)+(h.outcome==='complete'?1:0);}}}
 }}catch(e){try{localStorage.removeItem(STORAGE_KEY);}catch(_){canSave=false;}}
 const themePriceRefund=HomeCatalog.applyThemePrices(state);
+state.goalReviewReceipts=GoalRewards.receipts(state,readPersistedProgress());
 HomeCatalog.rememberFinds(state);
 let pendingCraft=null;
 let draftColor=state.profile.color,draftName=state.profile.name,afterSetup='focus',currentGamePage='focus',lastClockStamp='';
@@ -70,7 +71,8 @@ let saveOwnerReady=true,saveOwner=true,releaseSaveOwner=null,requestingSaveOwner
 let pendingIdleSave=null,idleSavePromise=null;
 let savedStateStamp=null;try{savedStateStamp=localStorage.getItem(STORAGE_KEY);}catch{}
 const readonlyControls=new Map();let ownerRecoveryPending=false;
-const progressControls='#startButton,#stopButton,#confirmStop,#minusTime,#plusTime,#demoButton,[data-mode],#taskInput,#editHomeButton,#clearHomeSlot,[data-item],[data-tool],#resetTool,#removeOutfit,[data-home-item],[data-theme],[data-hold],[data-display-treasure],[data-store-treasure],[data-sell-treasure],#putBackButton,#putBackTreasure,[data-place-crafted],#confirmCraft,#confirmTreasureSale,#finishTodayButton,#outcomeInput,#petName,#petColor,[data-color],#enterGame,#importProgress,#saveTransferFile';
+const progressControls='#startButton,#stopButton,#confirmStop,#minusTime,#plusTime,#demoButton,[data-mode],#taskInput,#goalBonusOptIn,#confirmGoalBonus,#changeGoalBonus,#editHomeButton,#clearHomeSlot,[data-item],[data-tool],#resetTool,#removeOutfit,[data-home-item],[data-theme],[data-hold],[data-display-treasure],[data-store-treasure],[data-sell-treasure],#putBackButton,#putBackTreasure,[data-place-crafted],#confirmCraft,#confirmTreasureSale,#finishTodayButton,#outcomeInput,#petName,#petColor,[data-color],#enterGame,#importProgress,#saveTransferFile';
+function readPersistedProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch{return null;}}
 function sharedOwner(){try{const value=JSON.parse(localStorage.getItem(SAVE_OWNER_KEY)||'null');return value&&typeof value.id==='string'?value:null;}catch{return null;}}
 function otherProgressOwner(){const owner=sharedOwner();return !!owner&&owner.id!==saveTabId;}
 function mayWriteProgress(){return canSave&&!otherProgressOwner()&&(!navigator.locks||!!releaseSaveOwner||state.session?.status!=='running');}
@@ -83,7 +85,7 @@ function showSaveOwnership(){
 function adoptSharedSave(){
  let raw,disk;try{raw=localStorage.getItem(STORAGE_KEY);if(!raw||raw===savedStateStamp)return false;disk=JSON.parse(raw);}catch{return false;}
  if(!disk?.profile||!Array.isArray(disk.inventory)||!disk.home||!Array.isArray(disk.history))return false;
- state={...state,...disk,session:disk.session||null,deviceImports:disk.deviceImports||{}};
+ state={...state,...disk,session:disk.session||null,deviceImports:disk.deviceImports||{},goalReviewReceipts:GoalRewards.receipts(disk)};
  savedStateStamp=raw;deviceLedgerStamp=JSON.stringify(state.deviceImports);lastSave=Date.now();return true;
 }
 function refreshSharedView(){
@@ -213,6 +215,21 @@ function renderDeviceTimer(){
 
 function remaining(){const s=state.session;return s?(s.status==='running'?Math.max(0,Math.ceil((s.deadline-Date.now())/1000)):s.remaining):(demoSelected?15:state.minutes*60);}
 function focusSession(s){return !!s&&!s.demo&&(s.mode==='study'||s.mode==='work');}
+function pendingGoalReview(entry){return GoalRewards.pending(entry,state.goalReviewReceipts);}
+function renderGoalControls(){
+ const session=state.session, optIn=$('#goalBonusOptIn');
+ const available=focusSession(session??{mode:state.mode,demo:demoSelected})&&!session?.coStudy&&!deviceControl;
+ $('#goalBonusChoice').hidden=!available;
+ optIn.disabled=!!session||!available;
+ if(session||!available)optIn.checked=available&&session?.goalBonus===true;
+ const help=EumoI18n.t('Earn 1 bonus star per {minutes} active minutes, up to {max}, if you worked on this task.')
+  .replace('{minutes}',GoalRewards.rule.secondsPerStar/60).replace('{max}',GoalRewards.rule.maxStars);
+ const hint=$('#goalBonusRule');
+ hint.hidden=!available||!!session||!optIn.checked;
+ if(hint.textContent!==help)hint.textContent=help;
+ $('#goalBonusChoice').title=help;
+ $('#reviewGoalBonus').hidden=!!session||deviceControl||!state.history.some(pendingGoalReview);
+}
 function trackStudy(){
  if(!mayWriteProgress())return;
  const t=state.session;if(!t||t.status!=='running')return;
@@ -225,7 +242,7 @@ function pauseSession(){if(!mayWriteProgress())return;trackStudy();const t=state
 
 function ensureDigDay(){if(!state.session&&state.digDay!==todayKey()){state.surfaceDepth=state.depth;state.digDay=todayKey();return true;}return false;}
 function petMood(){if(deviceIsDigging())return 'awake';return state.session?(state.session.status==='paused'||state.session.mode==='rest'?'rest':'awake'):(Date.now()-state.idleAt>=300000?'asleep':Date.now()-state.idleAt>=90000?'drowsy':'awake');}
-function renderTimer(){document.body.dataset.petState=petMood();const s=state.session,n=remaining(),min=Math.floor(n/60),sec=n%60;$('#timeDisplay').innerHTML=String(min).padStart(2,'0')+'<span>:</span>'+String(sec).padStart(2,'0');$('#timeDisplay').setAttribute('aria-label',`${min} minutes ${sec} seconds remaining`);$('#durationLabel').textContent=s?(s.demo?'15 sec':`${Math.round(s.plannedSeconds/60)} min`):demoSelected?'15 sec':`${state.minutes} min`;$('#startText').textContent=s?(s.status==='running'?'Pause':'Resume'):'Start';$('.play-symbol').innerHTML=FocusIcons.svg(s?.status==='running'?'pause':'play');$('#startButton').setAttribute('aria-label',EumoI18n.t(s?(s.status==='running'?'Pause':'Resume'):'Start'));$('#startButton').title=$('#startButton').getAttribute('aria-label');$('#stopButton').hidden=!s;$('#demoButton').hidden=!!s;$('#demoButton').textContent=demoSelected?'Exit demo':'15s demo';$('#timerLabel').textContent=s?(s.status==='running'?'Running':'Paused'):demoSelected?'Demo':'Ready';$('#minusTime').disabled=!!s||(!demoSelected&&state.minutes<=5);$('#plusTime').disabled=!!s?.demo||!!s?.coStudy||(s?s.plannedSeconds:state.minutes*60)>=7200;FocusIcons.set($('#focusMode'),state.mode,modes[state.mode]);document.body.classList.toggle('running',s?.status==='running');$$('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode));FocusIcons.set(b,b.dataset.mode,modes[b.dataset.mode]);b.disabled=!!s;});$('#taskInput').disabled=!!s;if(s)$('#taskInput').value=s.task||'';const busy=!!s;$('#homePetButton').disabled=busy;$('#petButton').disabled=busy;$('#wardrobePetButton').disabled=busy;$('#petButton').title=busy?'Session in progress':`Pet ${state.profile.name}`;updateHomeMode();updateGoldenControls();const gold=s?RareTreasures.awards(s,Journey.pickups(s)):[];$('#goldenPickup').hidden=!gold.length;$('#goldenPickup').textContent=gold.length?'✦ GOLDEN FIND · '+RareTreasures.get(gold[gold.length-1].id).name+' · in your backpack':'';renderDig();MineView.refresh();renderReportStats();renderDeviceTimer();showSaveOwnership();}
+function renderTimer(){document.body.dataset.petState=petMood();const s=state.session,n=remaining(),min=Math.floor(n/60),sec=n%60;$('#timeDisplay').innerHTML=String(min).padStart(2,'0')+'<span>:</span>'+String(sec).padStart(2,'0');$('#timeDisplay').setAttribute('aria-label',`${min} minutes ${sec} seconds remaining`);$('#durationLabel').textContent=s?(s.demo?'15 sec':`${Math.round(s.plannedSeconds/60)} min`):demoSelected?'15 sec':`${state.minutes} min`;$('#startText').textContent=s?(s.status==='running'?'Pause':'Resume'):'Start';$('.play-symbol').innerHTML=FocusIcons.svg(s?.status==='running'?'pause':'play');$('#startButton').setAttribute('aria-label',EumoI18n.t(s?(s.status==='running'?'Pause':'Resume'):'Start'));$('#startButton').title=$('#startButton').getAttribute('aria-label');$('#stopButton').hidden=!s;$('#demoButton').hidden=!!s;$('#demoButton').textContent=demoSelected?'Exit demo':'15s demo';$('#timerLabel').textContent=s?(s.status==='running'?'Running':'Paused'):demoSelected?'Demo':'Ready';$('#minusTime').disabled=!!s||(!demoSelected&&state.minutes<=5);$('#plusTime').disabled=!!s?.demo||!!s?.coStudy||(s?s.plannedSeconds:state.minutes*60)>=7200;FocusIcons.set($('#focusMode'),state.mode,modes[state.mode]);document.body.classList.toggle('running',s?.status==='running');$$('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode));FocusIcons.set(b,b.dataset.mode,modes[b.dataset.mode]);b.disabled=!!s;});renderGoalControls();$('#taskInput').disabled=!!s;if(s)$('#taskInput').value=s.task||'';const busy=!!s;$('#homePetButton').disabled=busy;$('#petButton').disabled=busy;$('#wardrobePetButton').disabled=busy;$('#petButton').title=busy?'Session in progress':`Pet ${state.profile.name}`;updateHomeMode();updateGoldenControls();const gold=s?RareTreasures.awards(s,Journey.pickups(s)):[];$('#goldenPickup').hidden=!gold.length;$('#goldenPickup').textContent=gold.length?'✦ GOLDEN FIND · '+RareTreasures.get(gold[gold.length-1].id).name+' · in your backpack':'';renderDig();MineView.refresh();renderReportStats();renderDeviceTimer();showSaveOwnership();}
 function renderDig(){const m=PixelArt.digMetrics({...state,remaining:remaining()});$('#depthDisplay').textContent=String(Math.floor(m.worldDepth)).padStart(3,'0');$('#totalDepth').textContent=Math.floor(state.depth);$('#digPercent').textContent=Math.floor(m.fraction*100)+'%';$('#digProgress').style.width=(m.fraction*100)+'%';$('#mineStatus').textContent=state.session?(state.session.status==='running'?(Journey.eligible(state.session)?'Digging':'Resting'):'Resting'):({awake:'Idle',rest:'Resting',drowsy:'Drowsy',asleep:'Sleeping'}[petMood()]);if(deviceIsDigging())$('#mineStatus').textContent=EumoI18n.t('canele digging');if(!state.session&&!deviceIsDigging()&&m.worldDepth===0)$('#mineStatus').textContent='Surface';$('#sceneLabel').textContent=m.worldDepth===0?'Surface':Terrain.layerAt(m.worldDepth).name;}
 function renderStats(){$('#balance').textContent=state.balance;$('#closetBalance').textContent=state.balance;$('#ownedCount').textContent=state.owned.length+state.ownedTools.length;$('#equippedList').innerHTML=state.equipped.length?state.equipped.map(id=>`<span class="equipment-chip">${outfits.find(o=>o.id===id).name}</span>`).join(''):'No equipment';$('#removeOutfit').disabled=!state.equipped.length;HomeCatalog.rememberFinds(state);renderGoldenShelf();renderCloset();renderReportStats();renderHome();}
 function renderCloset(){
@@ -255,9 +272,15 @@ async function toggleLocalSession(){
  if(deviceControl)return false;
  trackStudy();clearPet();state.idleAt=Date.now();const t=state.session;
  if(!t){
+  const taskInput=$('#taskInput'),task=cleanText(taskInput.value);
+  const goalBonus=$('#goalBonusOptIn').checked&&focusSession({mode:state.mode,demo:demoSelected});
+  if(goalBonus&&!task){
+   taskInput.setCustomValidity(EumoI18n.t('Enter a task to set a goal.'));
+   taskInput.reportValidity();releaseIdleOwner();return false;
+  }
   ensureDigDay();homeEditing=false;taskPreparedAt=0;
-  const seconds=demoSelected?15:state.minutes*60,now=Date.now();state.lastTask=cleanText($('#taskInput').value);
-  state.session={id:globalThis.crypto?.randomUUID?.()||String(now)+'-'+Math.random().toString(36).slice(2),status:'running',mode:state.mode,plannedSeconds:seconds,deadline:now+seconds*1000,demo:demoSelected,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{}};
+  const seconds=demoSelected?15:state.minutes*60,now=Date.now();state.lastTask=task;
+  state.session={id:globalThis.crypto?.randomUUID?.()||String(now)+'-'+Math.random().toString(36).slice(2),status:'running',mode:state.mode,plannedSeconds:seconds,deadline:now+seconds*1000,demo:demoSelected,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task,daySeconds:{},...(goalBonus?{goalBonus:true}:{})};
  }else if(t.status==='running'){pauseSession();return state.session?.status==='paused';}
  else{homeEditing=false;t.deadline=Date.now()+t.remaining*1000;t.trackedAt=Date.now();t.status='running';delete t.pausedAt;}
  MineView.reset();const written=save();renderTimer();MoleChat.onGameEvent(t?'session_resumed':'session_started');FriendsClient.notify();window.CoStudy?.notify?.();return written;
@@ -268,27 +291,90 @@ async function toggleFocusSession(){
  return toggleLocalSession();
 }
 $('#startButton').addEventListener('click',toggleFocusSession);
-$('#taskInput').value=state.lastTask;$('#taskInput').addEventListener('input',()=>{state.lastTask=cleanText($('#taskInput').value);taskPreparedAt=state.lastTask?Date.now():0;save();});
+$('#taskInput').value=state.lastTask;$('#taskInput').addEventListener('input',()=>{$('#taskInput').setCustomValidity('');state.lastTask=cleanText($('#taskInput').value);taskPreparedAt=state.lastTask?Date.now():0;save();});
+$('#goalBonusOptIn').addEventListener('change',()=>{$('#taskInput').setCustomValidity('');renderGoalControls();});
 $('#plusTime').addEventListener('click',()=>{trackStudy();const s=state.session;if(s){if(s.demo||s.coStudy||s.plannedSeconds>=7200)return;s.plannedSeconds+=300;if(s.status==='running')s.deadline+=300000;else s.remaining+=300;}else if(demoSelected){demoSelected=false;state.minutes=5;}else state.minutes=Math.min(120,state.minutes+5);save();renderTimer();});
 $('#minusTime').addEventListener('click',()=>{if(state.session)return;if(demoSelected)demoSelected=false;else state.minutes=Math.max(5,state.minutes-5);save();renderTimer();});
 $('#demoButton').addEventListener('click',()=>{demoSelected=!demoSelected;renderTimer();});
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(state.session)return;state.mode=b.dataset.mode;save();renderTimer();}));
-function requestStop(forDay=false){trackStudy();if(state.session&&remaining()===0){finishSession('complete',false);if(forDay)showTodaySummary();return;}finishDayPending=forDay;$('#stopTitle').textContent=forDay?'Finish today?':'End session?';$('#stopCopy').textContent=forDay?'End this session and save today’s time and collected items.':'Your recorded time, dug depth and collected items will be saved.';$('#confirmStop').textContent=forDay?'End session & finish today':'End and save';$('#stopDialog').showModal();}
+async function requestStop(forDay=false){trackStudy();if(state.session&&remaining()===0){const saved=await finishFromControl('complete',false);if(forDay&&saved)showTodaySummary();return;}finishDayPending=forDay;$('#stopTitle').textContent=forDay?'Finish today?':'End session?';$('#stopCopy').textContent=forDay?'End this session and save today’s time and collected items.':'Your recorded time, dug depth and collected items will be saved.';$('#confirmStop').textContent=forDay?'End session & finish today':'End and save';$('#stopDialog').showModal();}
 $('#stopButton').addEventListener('click',()=>requestStop());$('#continueButton').addEventListener('click',()=>{$('#stopDialog').close();finishDayPending=false;});
-$('#confirmStop').addEventListener('click',()=>{const day=finishDayPending;$('#stopDialog').close();finishDayPending=false;finishSession(remaining()===0?'complete':'stopped',false);if(day)showTodaySummary();});
+$('#confirmStop').addEventListener('click',async()=>{const day=finishDayPending;$('#stopDialog').close();finishDayPending=false;const saved=await finishFromControl(remaining()===0?'complete':'stopped',!day&&state.session?.goalBonus===true);if(day&&saved)showTodaySummary();});
+async function finishFromControl(outcome,showDialog){
+ const session=state.session;
+ if(session?.goalBonus===true&&navigator.locks&&!releaseSaveOwner){
+  if(!await acquireSaveOwner('timer'))return false;
+  if(state.session?.id!==session.id){releaseIdleOwner();return false;}
+ }
+ return finishSession(outcome,showDialog);
+}
 function finishSession(outcome='complete',showDialog=true){
- if(!mayWriteProgress()||!state.session)return;trackStudy();const t=state.session,r=Journey.rewards(t),at=t.status==='running'?Math.min(Date.now(),t.deadline):Date.now();
+ if(!mayWriteProgress()||!state.session)return false;trackStudy();const t=state.session,r=Journey.rewards(t),at=t.status==='running'?Math.min(Date.now(),t.deadline):Date.now();
+ const beforeGoalFinish=t.goalBonus===true?JSON.stringify(state):null;
  const golden=RareTreasures.settle(state,t,Journey.pickups(t));
  state.depth+=r.depth;state.balance+=r.stars;r.finds.forEach((n,i)=>state.inventory[i]+=n);if(focusSession(t)){state.eligibleSeconds+=t.elapsed;state.totalSeconds+=t.elapsed;}
  if(outcome==='complete')state.sessions++;
  const h={id:t.id,at,startedAt:t.startedAt,mode:t.mode,task:cleanText(t.task),note:'',seconds:t.elapsed,stars:r.stars,depth:r.depth,finds:r.finds,golden:golden.map(a=>a.id),collected:r.collected.map(e=>e.id),demo:!!t.demo,daySeconds:t.daySeconds||{},outcome,...(t.coStudy?{coStudy:{...t.coStudy}}:{})};
- if(t.elapsed>0){state.history.unshift(h);lastFinishedId=h.id;}
+ if(t.goalBonus===true&&GoalRewards.eligible(h)&&!state.goalReviewReceipts.includes(h.id))h.goalReview='pending';
+ if(t.elapsed>0)state.history.unshift(h);
  if(focusSession(t)&&outcome==='complete'){const key=dateKey(new Date(at)),day=state.reportDays[key]||(state.reportDays[key]={seconds:0,completed:0,workSeconds:0,workCompleted:0}),field=t.mode==='work'?'workCompleted':'completed';day[field]=(day[field]||0)+1;}
- state.session=null;taskPreparedAt=0;state.idleAt=Date.now();demoSelected=false;ensureDigDay();save();releaseIdleOwner();renderTimer();renderStats();if(!$('#reports').hidden)renderReports();MoleChat.onGameEvent('session_finished',{seconds:t.elapsed,demo:!!t.demo,mode:t.mode,outcome});FriendsClient.notify();window.CoStudy?.notify?.();
- $('#goldenFinishCopy').hidden=!golden.length;$('#goldenFinishCopy').textContent=golden.map(a=>'✦ GOLDEN FIND · '+RareTreasures.get(a.id).name).join(' · ');if(golden.length)toast('Golden find! '+golden.map(a=>RareTreasures.get(a.id).name).join(' · '));
- $('#finishHeading').textContent=t.demo?'DEVELOPER DEMO':outcome==='complete'?'SESSION COMPLETE':'SESSION SAVED';$('#finishStars').textContent=`+${r.stars} ✦`;$('#finishCopy').textContent=`${duration(t.elapsed,true)} · ${Math.floor(r.depth)} m dug · ${Math.floor(state.depth)} m total`;
- $('#discoveryCopy').textContent=r.finds.some(Boolean)?r.finds.map((n,i)=>n?`${discoveries[i].name} × ${n}`:'').filter(Boolean).join(' · '):'No finds this time';$('#outcomeInput').value='';$('#stopDialog').close();if(showDialog&&!$('#finishDialog').open)$('#finishDialog').showModal();
+ state.session=null;state.idleAt=Date.now();ensureDigDay();
+ if(!save()&&beforeGoalFinish){
+  if(!state.session&&(t.elapsed===0||state.history[0]===h))state=JSON.parse(beforeGoalFinish);
+  releaseIdleOwner(true);renderTimer();renderStats();toast(EumoI18n.t('Could not save this session.'));return false;
+ }
+ lastFinishedId=t.elapsed>0?h.id:null;$('#goalBonusOptIn').checked=false;taskPreparedAt=0;demoSelected=false;
+ releaseIdleOwner();renderTimer();renderStats();if(!$('#reports').hidden)renderReports();MoleChat.onGameEvent('session_finished',{seconds:t.elapsed,demo:!!t.demo,mode:t.mode,outcome});FriendsClient.notify();window.CoStudy?.notify?.();
+ if(golden.length)toast('Golden find! '+golden.map(a=>RareTreasures.get(a.id).name).join(' · '));
+ $('#stopDialog').close();renderFinish(h);if(showDialog&&!$('#finishDialog').open)$('#finishDialog').showModal();return true;
 }
+function renderFinish(entry){
+ const golden=(entry.golden||[]).map(id=>RareTreasures.get(id)).filter(Boolean);
+ const bonus=entry.goalBonusStars||0;
+ $('#goldenFinishCopy').hidden=!golden.length;
+ $('#goldenFinishCopy').textContent=golden.map(item=>'✦ GOLDEN FIND · '+item.name).join(' · ');
+ $('#finishHeading').textContent=entry.demo?'DEVELOPER DEMO':entry.outcome==='complete'?'SESSION COMPLETE':'SESSION SAVED';
+ $('#finishStars').textContent=`+${entry.stars+bonus} ✦`;
+ $('#finishCopy').textContent=`${duration(entry.seconds,true)} · ${Math.floor(entry.depth||0)} m dug · ${Math.floor(state.depth)} m total`;
+ $('#discoveryCopy').textContent=(entry.finds||[]).map((count,index)=>count&&discoveries[index]?`${discoveries[index].name} × ${count}`:'').filter(Boolean).join(' · ')||'No finds this time';
+ $('#outcomeInput').value=entry.note||'';
+ const pending=pendingGoalReview(entry);
+ $('#finishGoalTask').textContent=pending?entry.task:'';
+ $('#finishGoalReview').hidden=!pending;
+ const status=$('#finishGoalStatus');
+ status.hidden=!entry.goalReview||entry.goalReview==='pending';
+ status.textContent=bonus?`+${bonus} ${EumoI18n.t('goal bonus stars')}`:EumoI18n.t(entry.goalReview==='changed'?'Time rewards saved.':'Goal review saved.');
+}
+$('#reviewGoalBonus').addEventListener('click',()=>{
+ const entry=state.history.find(pendingGoalReview);
+ if(!entry||$('#finishDialog').open)return;
+ lastFinishedId=entry.id;renderFinish(entry);$('#finishDialog').showModal();
+});
+async function settleGoalReview(matched){
+ const id=lastFinishedId;
+ if(!id||!await acquireSaveOwner('goal-review'))return;
+ try{
+  // Read the receipt under the progress lock so another tab cannot claim it twice.
+  const entry=state.history.find(item=>item.id===id);
+  if(!entry)return;
+  if(!pendingGoalReview(entry)){renderFinish(entry);renderGoalControls();return;}
+  const bonus=matched?GoalRewards.amount(entry.seconds):0;
+  const previousNote=entry.note,previousBalance=state.balance,previousReceipts=state.goalReviewReceipts;
+  entry.note=cleanText($('#outcomeInput').value,160);
+  entry.goalReview=matched?'matched':'changed';entry.goalBonusStars=bonus;state.balance+=bonus;
+  state.goalReviewReceipts=[...previousReceipts,id];
+  if(!save()){
+   if(state.history.includes(entry)){
+    entry.note=previousNote;entry.goalReview='pending';delete entry.goalBonusStars;state.balance=previousBalance;state.goalReviewReceipts=previousReceipts;
+   }
+   const status=$('#finishGoalStatus');status.hidden=false;status.textContent=EumoI18n.t('Could not save the goal review.');
+   return;
+  }
+  renderFinish(entry);renderStats();renderGoalControls();$('#claimButton').focus();
+ }finally{releaseIdleOwner();}
+}
+$('#confirmGoalBonus').addEventListener('click',()=>settleGoalReview(true));
+$('#changeGoalBonus').addEventListener('click',()=>settleGoalReview(false));
 function complete(){finishSession('complete');}
 function saveOutcome(){if(!mayWriteProgress())return;const h=state.history.find(h=>h.id===lastFinishedId);if(h){h.note=cleanText($('#outcomeInput').value,160);save();if(!$('#reports').hidden)renderReports();}}
 $('#finishDialog').addEventListener('close',saveOutcome);$('#claimButton').addEventListener('click',()=>{saveOutcome();$('#finishDialog').close();});$('#finishHome').addEventListener('click',()=>{saveOutcome();$('#finishDialog').close();});
@@ -333,10 +419,21 @@ function renderTrend(){const points=trendData(),max=Math.max(20,Math.ceil(Math.m
  $('#trendChart').innerHTML=svg+'</svg>';$('#trendTotal').textContent=duration(points.reduce((s,p)=>s+p.minutes*60,0),true)+' total';}
 function renderCalendar(){const year=calendarView.getFullYear(),month=calendarView.getMonth(),count=new Date(year,month+1,0).getDate(),offset=(new Date(year,month,1).getDay()+6)%7,today=todayKey();$('#calendarMonth').textContent=calendarView.toLocaleDateString(EumoI18n.locale(),{month:'long',year:'numeric'});let html='<span class="calendar-blank" aria-hidden="true"></span>'.repeat(offset);for(let day=1;day<=count;day++){const key=dateKey(new Date(year,month,day)),seconds=reportSeconds(key),minutes=seconds/60,level=minutes>=60?3:minutes>=25?2:seconds>0?1:0,future=key>today;html+=`<button class="calendar-day ${key===selectedDay?'selected':''} ${key===today?'is-today':''} ${future?'future':''}" data-day="${key}" data-level="${level}" aria-pressed="${key===selectedDay}" aria-label="${new Date(year,month,day).toLocaleDateString(EumoI18n.locale(),{month:'long',day:'numeric',year:'numeric'})}: ${duration(seconds,true)}" ${future?'disabled':''}><span>${day}</span><small>${seconds>0?duration(seconds,true):''}</small></button>`;}$('#calendarGrid').innerHTML=html;$('#nextMonth').disabled=year===new Date().getFullYear()&&month===new Date().getMonth();}
 function dayEntries(key){return state.history.filter(h=>focusSession(h)&&(h.daySeconds&&Object.keys(h.daySeconds).length?h.daySeconds[key]>0:dateKey(new Date(h.at))===key));}
-function logEntry(h,key,active=false){const seconds=h.daySeconds?.[key]??h.seconds??0;return `<div class="log-entry ${active?'active-log':''}"><div><span ${h.task?'data-no-translate':''}>${escapeHTML(h.task||modes[h.mode])}</span><small>${modes[h.mode]} · ${active?(h.status==='running'?'In progress':'Paused'):h.outcome==='stopped'?'Ended early':'Completed'}</small>${h.note?`<small class="outcome-note">${escapeHTML(h.note)}</small>`:''}</div><strong>${duration(seconds,true)}</strong></div>`;}
-function renderDayLog(){const key=selectedDay;$('#logDate').textContent=parseDay(key).toLocaleDateString(EumoI18n.locale(),{month:'short',day:'numeric'});$('#logTotal').textContent=duration(reportSeconds(key),true);let html='';if(focusSession(state.session)&&(state.session.daySeconds?.[key]||0)>0)html+=logEntry(state.session,key,true);html+=dayEntries(key).map(h=>logEntry(h,key)).join('');if(!html&&reportSeconds(key)>0)html='<div class="log-entry"><div>Focus<small>Time recorded on this date</small></div><strong>'+duration(reportSeconds(key),true)+'</strong></div>';$('#logEntries').innerHTML=html||'<div class="log-empty">No focus sessions.</div>';}
+function coStudyLog(entry,key){
+ const shared=entry.coStudy;if(!shared)return '';
+ const name=cleanText(shared.partnerName,32);
+ const label=name?'Shared study with':'Shared study';
+ const round=Number.isSafeInteger(shared.roundIndex)&&shared.roundIndex>0
+  ?EumoI18n.t(shared.mode==='challenge'?'Challenge round {number}':'Round {number}').replace('{number}',shared.roundIndex):'';
+ const started=new Date(entry.startedAt);
+ const time=Number.isFinite(started.getTime())&&dateKey(started)===key
+  ?started.toLocaleTimeString(EumoI18n.locale(),{hour:'numeric',minute:'2-digit'}):'';
+ return `<small class="co-study-log"><span>${escapeHTML(EumoI18n.t(label))}</span>${name?` <span data-no-translate>${escapeHTML(name)}</span>`:''}${round?` · ${escapeHTML(round)}`:''}${time?` · ${escapeHTML(time)}`:''}</small>`;
+}
+function logEntry(h,key,active=false){const seconds=h.daySeconds?.[key]??h.seconds??0;return `<div class="log-entry ${active?'active-log':''}"><div><span ${h.task?'data-no-translate':''}>${escapeHTML(h.task||modes[h.mode])}</span><small>${modes[h.mode]} · ${active?(h.status==='running'?'In progress':'Paused'):h.outcome==='stopped'?'Ended early':'Completed'}</small>${coStudyLog(h,key)}${h.note?`<small class="outcome-note">${escapeHTML(h.note)}</small>`:''}</div><strong>${duration(seconds,true)}</strong></div>`;}
+function renderDayLog(){const key=selectedDay;$('#logDate').textContent=parseDay(key).toLocaleDateString(EumoI18n.locale(),{year:'numeric',month:'short',day:'numeric'});$('#logTotal').textContent=duration(reportSeconds(key),true);let html='';if(focusSession(state.session)&&(state.session.daySeconds?.[key]||0)>0)html+=logEntry(state.session,key,true);html+=dayEntries(key).map(h=>logEntry(h,key)).join('');if(!html&&reportSeconds(key)>0)html='<div class="log-entry"><div>Focus<small>Time recorded on this date</small></div><strong>'+duration(reportSeconds(key),true)+'</strong></div>';$('#logEntries').innerHTML=html||'<div class="log-empty">No focus sessions.</div>';}
 function finishTodaySummary(){if(!daySummaryPending)return;if(!mayWriteProgress()){daySummaryPending=false;return;}daySummaryPending=false;state.surfaceDepth=state.depth;state.digDay=todayKey();state.idleAt=Date.now();state.simpleView=false;homeEditing=false;clearPet();MineView.reset();save();renderSimpleView();navigateTo('focus');renderTimer();PixelArt.refreshFocus();MoleChat.onGameEvent('day_finished');FriendsClient.notify();}
-function showTodaySummary(){daySummaryPending=true;const key=todayKey(),seconds=reportSeconds(key),entries=dayEntries(key);$('#todaySummaryTime').textContent=duration(seconds,true)+' of focus';$('#moleTodayCopy').textContent=`${state.profile.name}: You logged ${duration(seconds,true)} of focus today.`;$('#todaySummaryTasks').innerHTML=entries.map(h=>logEntry(h,key)).join('')||'<p>No focus sessions today.</p>';const rewards=state.history.filter(focusSession).reduce((r,h)=>{const onDay=dateKey(new Date(h.at))===key;if(onDay){r.stars+=h.stars||0;r.finds+=(h.finds||[]).reduce((a,n)=>a+n,0);}return r;},{stars:0,finds:0});$('#todaySummaryRewards').textContent=`${rewards.stars} stars · ${rewards.finds} finds · demos excluded`;if(!$('#todayDialog').open)$('#todayDialog').showModal();renderReports();}
+function showTodaySummary(){daySummaryPending=true;const key=todayKey(),seconds=reportSeconds(key),entries=dayEntries(key);$('#todaySummaryTime').textContent=duration(seconds,true)+' of focus';$('#moleTodayCopy').textContent=`${state.profile.name}: You logged ${duration(seconds,true)} of focus today.`;$('#todaySummaryTasks').innerHTML=entries.map(h=>logEntry(h,key)).join('')||'<p>No focus sessions today.</p>';const rewards=state.history.filter(focusSession).reduce((r,h)=>{const onDay=dateKey(new Date(h.at))===key;if(onDay){r.stars+=(h.stars||0)+(h.goalBonusStars||0);r.finds+=(h.finds||[]).reduce((a,n)=>a+n,0);}return r;},{stars:0,finds:0});$('#todaySummaryRewards').textContent=`${rewards.stars} stars · ${rewards.finds} finds · demos excluded`;if(!$('#todayDialog').open)$('#todayDialog').showModal();renderReports();}
 $('#finishTodayButton').addEventListener('click',()=>{if(state.session)requestStop(true);else showTodaySummary();});$('#closeTodayButton').addEventListener('click',()=>{finishTodaySummary();$('#todayDialog').close();});$('#todayDialog').addEventListener('close',finishTodaySummary);
 
 
@@ -462,20 +559,39 @@ FriendsClient.init(()=>{trackStudy();return {...state,remaining:remaining()};});
 
 window.CoStudy?.init({
  read(){trackStudy();return {profile:state.profile,equipped:state.equipped,profileConfigured:state.profile.configured,session:state.session,history:state.history,lastTask:state.lastTask,deviceControl,canSave,mayWriteProgress:mayWriteProgress(),canControl:canSave&&!deviceControl&&!otherProgressOwner()};},
- async start({sourceSessionId,roomId,roundId,plannedSeconds,task}){
+ async start({sourceSessionId,roomId,roundId,plannedSeconds,task,partnerName,roundIndex,mode}){
   if(!canSave||deviceControl||!state.profile.configured||!sourceSessionId||!roomId||!roundId||plannedSeconds!==1200)return false;
   if(!await acquireSaveOwner('timer'))return false;
   // Re-check after acquiring: another tab or a local session may have changed.
   if(deviceControl||state.session||state.history.some(h=>h.id===sourceSessionId)){releaseIdleOwner();return false;}
   ensureDigDay();homeEditing=false;clearPet();taskPreparedAt=0;demoSelected=false;
   const now=Date.now();state.mode='study';state.lastTask=cleanText(task);state.idleAt=now;
-  state.session={id:sourceSessionId,status:'running',mode:'study',plannedSeconds,deadline:now+plannedSeconds*1000,demo:false,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{},coStudy:{roomId,roundId}};
+  state.session={id:sourceSessionId,status:'running',mode:'study',plannedSeconds,deadline:now+plannedSeconds*1000,demo:false,trackedAt:now,startedAt:now,elapsed:0,baseEligible:state.eligibleSeconds,rareSeed:state.rareSeed,rewardVersion:2,baseDepth:state.depth,task:state.lastTask,daySeconds:{},coStudy:{roomId,roundId,
+   partnerName:cleanText(partnerName,32),roundIndex:Number.isSafeInteger(roundIndex)?roundIndex:null,mode:mode==='challenge'?'challenge':'together'}};
   $('#taskInput').value=state.lastTask;MineView.reset();const written=save();renderTimer();MoleChat.onGameEvent('session_started');FriendsClient.notify();return written;
  },
  pause(){if(deviceControl||!mayWriteProgress()||!state.session?.coStudy)return false;pauseSession();return state.session?.status==='paused';},
  async resume(){if(deviceControl||!state.session?.coStudy||state.session.status!=='paused')return false;return toggleLocalSession();},
  finish(){if(deviceControl||!mayWriteProgress()||!state.session?.coStudy)return false;finishSession(remaining()===0?'complete':'stopped',false);return !state.session;},
  review(sourceSessionId,note){if(!mayWriteProgress())return;const h=state.history.find(h=>h.id===sourceSessionId);if(h){h.note=cleanText(note,160);save();if(!$('#reports').hidden)renderReports();}},
+ recordRooms(rooms,selfId){
+  if(!mayWriteProgress()||!selfId)return;
+  const byId=new Map(rooms.map(room=>[room.id,room]));
+  let changed=false;
+  for(const entry of [...state.history,state.session]){
+   const shared=entry?.coStudy;
+   if(!shared||shared.partnerName&&shared.roundIndex)continue;
+   const room=byId.get(shared.roomId);
+   if(!room)continue;
+   const round=room.roundId===shared.roundId?room:room.history?.find(item=>item.roundId===shared.roundId);
+   if(!round?.members?.some(member=>member.id===selfId&&member.sourceSessionId===entry.id))continue;
+   const partner=room.members?.find(member=>member.id!==selfId);
+   if(!partner||!Number.isSafeInteger(round.roundIndex))continue;
+   shared.partnerName=shared.partnerName||cleanText(partner.name,32);
+   shared.roundIndex=round.roundIndex;shared.mode=room.mode==='challenge'?'challenge':'together';changed=true;
+  }
+  if(changed){save();if(!$('#reports').hidden)renderDayLog();}
+ },
  openFriends(){document.querySelector('#coStudyDialog')?.close();$('#openFriends').click();}
 });
 window.StudyGuidance?.init({
@@ -490,7 +606,7 @@ FloatingMole.init({
  snapshot(){tick();return {...state,remaining:remaining(),idleMood:petMood(),petAt,petSpinAt};},
  visual(){return {...state,idleMood:petMood(),petAt,petSpinAt};},
  toggle(){if($('#finishDialog').open)$('#finishDialog').close();$('#startButton').click();},
- end(id){trackStudy();if(state.session?.id===id)finishSession(remaining()===0?'complete':'stopped',false);},
+ end(id){trackStudy();if(state.session?.id===id)finishFromControl(remaining()===0?'complete':'stopped',false);},
  pet(){pet({detail:0},'#miningCanvas','#petSpeech');},
  returnToFocus(){navigateTo('focus');},notify:toast
 });
@@ -517,6 +633,12 @@ SaveTransfer.init({
  beginImport:async()=>{
   if(!await acquireSaveOwner('import'))throw Error('BROWSER_STORAGE_CONFLICT');
   if(deviceControl||state.session?.status==='running'){releaseIdleOwner();throw Error('END_BROWSER_SESSION_FIRST');}
+ },
+ prepareImport(values){
+  const imported=JSON.parse(values[STORAGE_KEY]);
+  const receipts=GoalRewards.receipts(imported,readPersistedProgress());
+  if(!receipts.length)return values;
+  return {...values,[STORAGE_KEY]:JSON.stringify({...imported,goalReviewReceipts:receipts})};
  },
  cancelImport:()=>releaseIdleOwner(),
  beforeReload:()=>{canSave=false;FloatingMole.close();}

@@ -115,7 +115,16 @@ def run():
                     assert {m['id'] for m in page.evaluate('window.__sceneModel.members')} == {host_id, guest_id}
                     assert page.evaluate('window.__sceneModel.members.filter(m=>m.own).length') == 1
                     assert page.locator('#coStudyScene').evaluate('(c)=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v!==0)')
-                    page.evaluate('window.__originalScene=document.getElementById("coStudyScene")')
+                    page.evaluate('''()=>{
+                      const scene=window.__originalScene=document.getElementById('coStudyScene');
+                      const stage=scene.closest('.co-study-stage');
+                      window.__removedStage=0;
+                      new MutationObserver(records=>{
+                        for(const {removedNodes} of records){
+                          if([...removedNodes].some(node=>node===stage||node.contains(stage)))window.__removedStage++;
+                        }
+                      }).observe(document.getElementById('coStudyBody'),{childList:true,subtree:true});
+                    }''')
                     page.locator('#coStudyTask').fill('Read one paragraph')
                     page.locator('#coStudyConsent').check()
                     mutate(page, 'ready', lambda page=page: page.locator('#coStudyReady').click())
@@ -137,9 +146,17 @@ def run():
                     expect(page.locator('#coStudyScene')).to_have_attribute('data-scene-running', 'true')
 
                 frame = int(host.locator('#coStudyScene').get_attribute('data-scene-frame'))
-                host.wait_for_timeout(1400)
+                host.locator('#coStudyPause').focus()
+                host.evaluate('''()=>{
+                  window.__pauseControl=document.getElementById('coStudyPause');
+                  window.__clock=document.querySelector('.co-member-self [data-co-time]');
+                  window.__clockBefore=window.__clock.textContent;
+                }''')
+                host.wait_for_function('window.__clock.textContent!==window.__clockBefore')
                 assert int(host.locator('#coStudyScene').get_attribute('data-scene-frame')) > frame
-                assert host.evaluate('window.__originalScene===document.getElementById("coStudyScene")'), 'Timer ticks replaced canvas'
+                assert host.evaluate('window.__pauseControl===document.activeElement'), 'Clock tick removed or blurred the pause control'
+                assert host.evaluate('window.__clock===document.querySelector(".co-member-self [data-co-time]")'), 'Clock tick replaced its live label'
+                assert host.evaluate('window.__removedStage') == 0, 'Room rendering removed the stage from the DOM'
 
                 mutate(host, 'pause', lambda: host.locator('#coStudyPause').click())
                 refresh(guest)
@@ -196,8 +213,9 @@ def run():
                 assert guest.evaluate('state.session.status') == 'running'
                 contexts[1].set_offline(False)
                 refresh(guest)
+                assert [page.evaluate('window.__removedStage') for page in pages] == [0, 0], 'Room updates detached the live stage'
                 assert not errors, errors
-                print('PASS: two real shared-scene participants; actual ready/start/pause/resume state; persistent canvas across ticks; real peer wave and expiry without rewards/timer mutation; reduced-motion and close stop animation; mobile/short-landscape controls; offline peer state keeps local study running.')
+                print('PASS: two real shared-scene participants; actual ready/start/pause/resume state; mounted stage across ticks and room updates; stable clock label and control focus; real peer wave and expiry without rewards/timer mutation; reduced-motion and close stop animation; mobile/short-landscape controls; offline peer state keeps local study running.')
             finally:
                 browser.close()
     finally:
