@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3e5">
+<meta name="description" content="Zhenyao Wang’s individual design engineering portfolio for Eumo, a study companion co-developed with Yun Ye.">
+<title>Eumo · Individual Portfolio by Zhenyao Wang</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="editor" data-editor hidden aria-label="Local editing">
+  <div class="wrap editor-inner">
+    <p id="editor-status" role="status">Local editor. Save a copy to keep your changes.</p>
+    <div class="editor-actions">
+      <button id="edit-text" type="button" aria-pressed="false">Edit text</button>
+      <button id="add-credit" type="button">Add TA credit</button>
+      <button id="save-draft" type="button">Save draft HTML</button>
+      <button id="export-final" type="button">Export fixed HTML</button>
+    </div>
+  </div>
+  <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</aside>
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="brand" href="#main" aria-label="Eumo portfolio home">Eu<span>mo</span><i aria-hidden="true"></i></a>
+    <nav aria-label="Portfolio sections">
+      <a href="#brief">Brief</a>
+      <a href="#testing">Testing</a>
+      <a href="#iteration">Iteration</a>
+      <a href="#outcome">Outcome</a>
+      <a href="#next">Next steps</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Individual Portfolio · Zhenyao Wang</p>
+      <h1 id="hero-title" data-editable>A study rhythm <em>of your own.</em></h1>
+      <p class="hero-lead" data-editable>Eumo is a digital study companion for choosing a task, finding your pace and coming back after a break. Study alone or invite a friend.</p>
+      <div class="hero-links">
+        <a class="button" href="https://1111-phi-ten.vercel.app/#focus">Open Eumo <span aria-hidden="true">↗</span></a>
+        <a class="quiet" href="#iteration">See how it evolved <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-credit" data-editable>Co-developed with Yun Ye</p>
+    </div>
+    <figure class="hero-media">
+      <div class="frame">
+        <div class="frame-bar"><span>FOCUS</span><span class="pixel-signal" aria-hidden="true"></span></div>
+        <img src="assets/focus.png" width="1440" height="970" alt="Eumo Focus screen showing the mole in its mine, a personal task and the optional Goal bonus above the timer." fetchpriority="high">
+      </div>
+      <figcaption data-editable>Current interface · Captured with a staged local save.</figcaption>
+    </figure>
+  </section>
+
+  <section id="brief" class="section border" aria-labelledby="brief-title">
+    <div class="wrap brief-grid">
+      <div>
+        <p class="eyebrow">Client Brief</p>
+        <h2 id="brief-title" data-editable>Make it easier to <em>begin again.</em></h2>
+        <p class="section-lead" data-editable>For students doing self-directed coursework, a companion can make the next step feel concrete. The learner chooses the task, adjusts the pace and decides what progress means.</p>
+      </div>
+      <dl class="brief-facts">
+        <div><dt>Audience</dt><dd data-editable>Students studying independently at home, on campus or alongside a friend.</dd></div>
+        <div><dt>Design goal</dt><dd data-editable>Support self-regulation through a task, a timer, visible progress and a short reflection.</dd></div>
+        <div><dt>Design boundary</dt><dd data-editable>Attention and task quality stay outside the scoring rules. The learner controls what they share.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="testing" class="section study-section" aria-labelledby="testing-title">
+    <div class="wrap">
+      <p class="eyebrow">User Testing &amp; Research</p>
+      <h2 id="testing-title" data-editable>From feedback to <em>decisions.</em></h2>
+      <div class="evidence-band">
+        <article>
+          <h3>Formative feedback</h3>
+          <p data-editable>Instructor critique called for a clearer design rationale. Reported feedback also highlighted outfits, desktop use, friend visibility and simpler controls. Participant counts and a formal protocol are unavailable.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/blob/71d48385c9d3ba15cdec78e61a5d6df1216552e3/docs/presentation-evidence.md#L105-L113">Qualitative evidence record ↗</a>
+        </article>
+        <article>
+          <h3>69 automated checks</h3>
+          <p data-editable>At the December release, 38 co-study, 24 device and save, and 7 friends tests passed. Browser checks separately exercised two accounts, timing, recovery and responsive layouts.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/tree/f096ce4012de8c44e356445a7f7a9caea9712f95/tests">Release test files ↗</a>
+        </article>
+        <article>
+          <h3>User pilot pending</h3>
+          <p data-editable>The plan is six learners in three friend pairs, comparing solo, shared and challenge modes. Watch time to start, return after a break, perceived pressure and willingness to reuse. Participant findings are pending.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/blob/71d48385c9d3ba15cdec78e61a5d6df1216552e3/docs/CO_STUDY.md#L144-L161">Pilot scope ↗</a>
+        </article>
+      </div>
+      <figure class="research-map" aria-labelledby="research-map-caption">
+        <ol>
+          <li><strong>Choose</strong><span>Define a task before starting.</span><a href="#ref-zimmerman">Self-regulated learning</a></li>
+          <li><strong>Study</strong><span>Keep individual pause and pace, with optional company.</span><a href="#ref-ryan">Learner autonomy</a></li>
+          <li><strong>Reflect</strong><span>Review progress and decide whether to return.</span><a href="#ref-harkin">Goal monitoring</a></li>
+        </ol>
+        <figcaption id="research-map-caption">Research-to-design diagram. Each source informs a product decision.</figcaption>
+      </figure>
+      <details class="source-fold" id="comparisons">
+        <summary>Compare six study and focus tools</summary>
+        <div class="compare-grid">
+          <article><h3>Zoom</h3><p>Live video meetings provide a shared appointment. Eumo borrows the shared start and uses a low-demand visual room.</p><a href="https://github.com/zoom/meetingsdk-web-sample">Zoom Meeting SDK ↗</a></article>
+          <article><h3>Discord</h3><p>Server text and voice channels support persistent groups. Eumo centers the interaction on a private study session.</p><a href="https://github.com/discord/discord-api-docs/blob/main/developers/resources/channel.mdx">Discord channel types ↗</a></article>
+          <article><h3>Focusmate</h3><p>Reference for scheduled one-to-one video coworking. Eumo starts with an existing friend and shared readiness.</p><a href="https://www.focusmate.com/">Focusmate overview ↗</a></article>
+          <article><h3>Study Together</h3><p>Reference for community study rooms. Eumo uses a two-person invite and independent controls.</p><a href="https://www.studytogether.com/">Study Together overview ↗</a></article>
+          <article><h3>Forest</h3><p>A focus timer grows a virtual tree. Its strict mode can wither the tree, while Eumo preserves earned progress on an early exit.</p><a href="https://www.forestapp.cc/">Forest product site ↗</a></article>
+          <article><h3>Habitica</h3><p>Checking off habits, dailies and to-dos earns game rewards. Eumo gives time its own reward and keeps goal reflection optional.</p><a href="https://github.com/HabitRPG/habitica/blob/develop/website/common/locales/en/front.json">Habitica official feature copy ↗</a></article>
+        </div>
+        <p class="reference-note">Scope: Zoom, Discord and Habitica use official documentation. The Forest description follows the November 17 research log. Focusmate and Study Together are design references whose current service details remain to be checked.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="iteration" class="section border" aria-labelledby="iteration-title">
+    <div class="wrap">
+      <p class="eyebrow">Iteration</p>
+      <h2 id="iteration-title" data-editable>From a mole to <em>a study partner.</em></h2>
+      <div class="early-grid">
+        <article>
+          <figure>
+            <img src="assets/early-concept.png" width="1440" height="900" loading="lazy" alt="Original green LOOP PET concept page with the Start a little headline and an early pixel mole.">
+            <figcaption>Archive capture · Original LOOP PET concept</figcaption>
+          </figure>
+          <h3>Begin with a small task</h3>
+          <p data-editable>Starting felt abstract in the brief. The concept paired small actions with a mole that digs, exploring web, desk, wrist and bag contexts. The original landing-page archive preserves that direction.</p>
+        </article>
+        <article>
+          <figure>
+            <img src="assets/early-companion.png" width="1440" height="900" loading="lazy" alt="Early lilac LOOP PET interactive prototype with Momo beside a 25-minute timer.">
+            <figcaption>Archive capture · Early interactive companion</figcaption>
+          </figure>
+          <h3>Make the loop playable</h3>
+          <p data-editable>A concept page could show the idea. The next preserved prototype let learners try it through a persistent timer, a companion and a collection. The archived build still runs.</p>
+        </article>
+      </div>
+      <div class="timeline">
+        <article>
+          <time datetime="2026-10-19">Oct 19</time>
+          <div><h3>Get past setup</h3><p data-editable>Embedded forms could strand learners at naming. I gave the pixel build an explicit start action and tested the entry path.</p></div>
+          <a href="https://github.com/zhenyaowang0401/Eumo/commit/cec55533c4f8894ad54fcbf8eb93d2aba191717c">Pixel v4 ↗</a>
+        </article>
+        <article>
+          <time datetime="2026-10-21">Oct 21</time>
+          <div><h3>Let early effort count</h3><p data-editable>Ending a session early used to discard the current dig. I moved to active-time settlement with carry across sessions. Boundary tests cover split and continuous time.</p></div>
+          <a href="https://github.com/zhenyaowang0401/Eumo/commit/1636472a18abbfab21c2b4db0037e080e41e7eee">Reward change ↗</a>
+        </article>
+        <article>
+          <time datetime="2026-11-25">Nov 25</time>
+          <div><h3>Make presence real</h3><p data-editable>Friend status alone could not coordinate a start. Two accepted friends gained an invite, readiness and shared start, with individual pauses. Two-browser checks exercised the room.</p></div>
+          <a href="https://github.com/zhenyaowang0401/Eumo/commit/62cca68dd598294e89a67457f06376d8cb52e915">Shared-room change ↗</a>
+        </article>
+        <article>
+          <time datetime="2026-12-09">Dec 9</time>
+          <div><h3>Tie the reward to intention</h3><p data-editable>I added an optional goal review and kept time rewards independent. The same release fixed second-by-second room flicker and wrote co-study context into personal records.</p></div>
+          <a href="https://github.com/zhenyaowang0401/Eumo/commit/f096ce4012de8c44e356445a7f7a9caea9712f95">Released changes ↗</a>
+        </article>
+      </div>
+      <figure class="process-image">
+        <img src="assets/early-pixels.png" width="1440" height="1145" loading="lazy" alt="Archived in-progress pixel version showing an early mole mining scene and focus controls.">
+        <figcaption data-editable>Digital process capture · The first pixel mine explored making elapsed effort visible as digging.</figcaption>
+      </figure>
+      <figure class="process-image editor-photo" data-photo-slot data-required-photo data-editor-until-photo hidden>
+        <img alt="Eumo making process photograph" data-photo hidden>
+        <button class="photo-button" type="button" data-editor hidden>Add process photo</button>
+        <figcaption data-editable>Making process · Add a date, what is shown and the photographer’s credit.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="outcome" class="section outcome-section" aria-labelledby="outcome-title">
+    <div class="wrap">
+      <p class="eyebrow">Outcome · Design &amp; Engineering</p>
+      <h2 id="outcome-title" data-editable>Reward the work. <em>Protect the choice.</em></h2>
+      <div class="mechanism">
+        <figure class="review-image">
+          <img src="assets/goal-review.png" width="420" height="586" loading="lazy" alt="Actual goal review dialogue asking if the learner worked on their chosen task, with buttons for partial progress or changing tasks.">
+          <figcaption>Goal review · Staged 20-minute session.</figcaption>
+        </figure>
+        <div class="mechanism-copy">
+          <p class="eyebrow">20 active minutes · Solo study or work</p>
+          <p class="equation"><span>4 base stars</span><b>+ up to 2 goal stars</b></p>
+          <p data-editable>Opt in using the existing task field. Confirm that you worked on it, even partly, to receive one bonus star per ten active minutes, capped at two. Switching tasks or skipping the review keeps the base reward.</p>
+          <p data-editable>Only active Study or Work time earns formal stars. In a shared challenge, each verified 20-minute round plus a review earns one separate challenge point, up to two rounds.</p>
+          <p class="small-note" data-editable>A pending review survives refresh. This browser tracks the original session ID so a repeated claim or restored older backup cannot grant the same bonus again.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/goal-rewards.js">Goal reward rules in code ↗</a>
+        </div>
+      </div>
+
+      <div class="outcomes-grid">
+        <article>
+          <figure>
+            <img src="assets/current-shared.png" loading="lazy" alt="An actual two-person Eumo study room with each demo learner’s mole and separate timer state.">
+            <figcaption>Shared room · Two staged demo accounts.</figcaption>
+          </figure>
+          <h3>Stay in the room</h3>
+          <p data-editable>Timer ticks now update text in place and keep the two-mole scene mounted. Learners can wave, pause independently and keep a dated co-study record with partner and round when available.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/tests/test_co_study_scene_browser.py">Two-browser scene regression ↗</a>
+          <details class="record-detail">
+            <summary>See the co-study record</summary>
+            <figure><img src="assets/current-record.png" loading="lazy" width="1354" height="1525" alt="Eumo’s calendar record showing a staged partner, Challenge round 1, and the local start time."><figcaption>Personal record · Staged demo account.</figcaption></figure>
+          </details>
+        </article>
+        <article>
+          <figure>
+            <img src="assets/wardrobe.png" loading="lazy" alt="Eumo’s in-app wardrobe screenshot showing the team’s collected character outfits and accessories.">
+            <figcaption>Wardrobe · Actual team product capture.</figcaption>
+          </figure>
+          <h3>Give progress a visible form</h3>
+          <p data-editable>I contributed to selected outfits and accessory series. The wardrobe connects personal expression to the companion learners see during study.</p>
+        </article>
+      </div>
+
+      <div class="device-block">
+        <div>
+          <p class="eyebrow">Physical extension · Canele</p>
+          <h3>Pair, confirm, bring progress back</h3>
+          <p data-editable>I worked on the web–device connection. The browser accepts a four-digit code, the device confirms access, and the browser imports settled time and rewards with a replay receipt. Yun Ye developed the enclosure, form and visual design.</p>
+          <a class="evidence-link" href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/docs/CANELE.md">Connection and save behavior ↗</a>
+        </div>
+        <figure class="device-photo" data-photo-slot data-required-photo>
+          <img alt="Physical Canele enclosure photograph" data-photo hidden>
+          <div class="device-flow" data-photo-fallback aria-label="Pairing sequence">
+            <span>Web code</span><b aria-hidden="true">→</b><span>Device confirmation</span><b aria-hidden="true">→</b><span>Progress import</span>
+          </div>
+          <button class="photo-button" type="button" data-editor hidden>Add enclosure photo</button>
+          <figcaption data-editable>Integration diagram · The enclosure is built. Final photographs are pending.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="section border" aria-labelledby="next-title">
+    <div class="wrap next-grid">
+      <div>
+        <p class="eyebrow">Next Steps</p>
+        <h2 id="next-title" data-editable>Test how it fits <em>real study.</em></h2>
+      </div>
+      <ul class="next-list">
+        <li><strong>Run the six-person pilot.</strong> Compare starting, returning after a break, willingness to reuse and pressure from rewards.</li>
+        <li><strong>Validate the physical device.</strong> Measure Canele pairing and reward import. Capture the physical enclosure and build process. The previous timing measurement ran in the browser.</li>
+        <li><strong>Check real phone keyboards.</strong> Confirm the task field, timer action and review controls remain reachable during input.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="section credits-section" aria-labelledby="credit-title">
+  <div class="wrap">
+    <div class="credit-grid">
+      <div>
+        <p class="eyebrow">Credits</p>
+        <h2 id="credit-title" data-editable>Shared project. <em>Individual role.</em></h2>
+        <p data-editable>Eumo was developed collaboratively by Zhenyao Wang and Yun Ye.</p>
+      </div>
+      <dl class="brief-facts">
+        <div><dt>Zhenyao Wang</dt><dd data-editable>Digital product concept, interaction and game mechanics, web code, web–device integration, and selected outfits and accessory series.</dd></div>
+        <div><dt>Yun Ye</dt><dd data-editable>Physical enclosure, product form and visual design.</dd></div>
+        <div id="teaching-credit" hidden><dt>Teaching support</dt><dd data-editable></dd></div>
+      </dl>
+    </div>
+    <details class="source-fold" id="references">
+      <summary>References and asset credits</summary>
+      <ol class="references">
+        <li id="ref-zimmerman"><strong>Zimmerman (2002).</strong> <cite>Becoming a self-regulated learner: An overview.</cite> The cyclical model connects forethought, action and reflection to the task–session–review loop. <a href="https://doi.org/10.1207/s15430421tip4102_2">Theory Into Practice ↗</a></li>
+        <li id="ref-ryan"><strong>Ryan &amp; Deci (2000).</strong> <cite>Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.</cite> Autonomy and relatedness inform learner-set goals and optional companionship. <a href="https://doi.org/10.1037/0003-066X.55.1.68">American Psychologist ↗</a></li>
+        <li id="ref-harkin"><strong>Harkin et al. (2016).</strong> <cite>Does monitoring goal progress promote goal attainment?</cite> A meta-analysis of 138 randomized studies motivates visible logs and reflection. The included interventions did not evaluate Eumo. <a href="https://doi.org/10.1037/bul0000025">Psychological Bulletin ↗</a></li>
+        <li><strong>Project evidence.</strong> Early images are local archive captures. Current Focus, goal review and shared study are isolated demo captures. Wardrobe and mole assets come from the joint project. <a href="https://github.com/zhenyaowang0401/Eumo/blob/f096ce4012de8c44e356445a7f7a9caea9712f95/present/THIRD_PARTY.md">Source and image credits ↗</a></li>
+        <li><strong>Type.</strong> DM Sans and Pixelify Sans are distributed under the SIL Open Font License. <a href="assets/dm-sans-OFL.txt" download="DM-Sans-OFL.txt" data-embed-license>DM Sans license</a> · <a href="assets/OFL.txt" download="Pixelify-Sans-OFL.txt" data-embed-license>Pixelify Sans license</a></li>
+      </ol>
+    </details>
+    <p class="footer-line"><span>Eumo · Individual Portfolio</span><a href="#main">Back to top ↑</a></p>
+  </div>
+</footer>
+<script defer src="portfolio.js"></script>
+</body>
+</html>
