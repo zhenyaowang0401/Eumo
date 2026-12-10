@@ -14,7 +14,7 @@
 
 V1 has 14 numbered pages. The competitive research page groups online study and timers separately from physical toys and digital companions. The iteration overview uses original archive screenshots and links to the full September–November sequence. The Business Model page carries over the original presentation's proposed revenue streams.
 
-Page 14 (`#objects`) is reserved for the physical product iteration. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive remains a reference copy for that update.
+The current portfolio reserves page 12 (`#objects`) for physical product iteration, immediately after Digital. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive retains the original page order.
 
 ## Image evidence
 
