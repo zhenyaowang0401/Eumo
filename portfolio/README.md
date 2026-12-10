@@ -31,6 +31,7 @@ The 15-page portfolio adds the December Shared Study Room chapter after November
 | `study-room-join.png`, `study-room-running.png` | Two local demo accounts using the real Together flow and database. The six-person classroom limit comes from the December team update. The screenshots document the two-person interface. |
 | `companion-chat.png`, `current-home.png` | Product commit `f096ce4`, current interface with a staged conversation and a separate staged home save. External services were disabled for the captures. |
 | `current-setup.png`, `current-music.png`, `floating-mole.png` | Current product interface captured with staged saves. The floating panel is an actual Chromium Document Picture-in-Picture window. |
+| `brief-focus-night.png` | Night-mode Focus screenshot supplied by Zhenyao Wang for the Need Key page. |
 | `wardrobe.png` | Product screenshot from the joint Eumo presentation assets. |
 | `iteration-shop.png` | October Eumo v2 archive, `docs/images/eumo-v2-shop.png`. |
 | `iteration-floating.png`, `iteration-woodland.png`, `iteration-flower.png`, `iteration-burrow.png` | November development captures from `docs/images/`: `eumo-floating-crisp.png`, `eumo-woodland-day.png`, `eumo-flower-day.png`, and `eumo-burrow-personalized.png`. |
