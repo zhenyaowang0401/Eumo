@@ -14,7 +14,7 @@
 
 V1 has 14 numbered pages. The competitive research page groups online study and timers separately from physical toys and digital companions. The iteration overview uses original archive screenshots and links to the full September–November sequence. The Business Model page carries over the original presentation's proposed revenue streams.
 
-The current portfolio reserves page 12 (`#objects`) for physical product iteration, immediately after Digital. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive retains the original page order.
+The 15-page portfolio adds the December Shared Study Room chapter after November and ends with Market Rollout and Credits. Page 13 (`#objects`) is reserved for physical product iteration, immediately after Product Features. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive retains the original page order.
 
 ## Image evidence
 
@@ -28,6 +28,7 @@ The current portfolio reserves page 12 (`#objects`) for physical product iterati
 | `early-pixels.png` | Preserved LOOP PET Pixel v1 development preview. |
 | `focus.png`, `goal-review.png` | Product commit `f096ce4`, staged isolated save and test timer. |
 | `current-shared.png`, `current-record.png` | Product commit `f096ce4`, two local demo accounts using the actual shared API and database fixture. |
+| `study-room-join.png`, `study-room-running.png` | Two local demo accounts using the real Together flow and database. The six-person classroom limit comes from the December team update. The screenshots document the two-person interface. |
 | `companion-chat.png`, `current-home.png` | Product commit `f096ce4`, current interface with a staged conversation and a separate staged home save. External services were disabled for the captures. |
 | `current-setup.png`, `current-music.png`, `floating-mole.png` | Current product interface captured with staged saves. The floating panel is an actual Chromium Document Picture-in-Picture window. |
 | `wardrobe.png` | Product screenshot from the joint Eumo presentation assets. |
