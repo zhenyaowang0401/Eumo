@@ -36,6 +36,8 @@ The 15-page portfolio adds the December Shared Study Room chapter after November
 | `iteration-floating.png`, `iteration-woodland.png`, `iteration-flower.png`, `iteration-burrow.png` | November development captures from `docs/images/`: `eumo-floating-crisp.png`, `eumo-woodland-day.png`, `eumo-flower-day.png`, and `eumo-burrow-personalized.png`. |
 | `reference-study.png`, `reference-pet.png`, `competitor-reference-illustrations.png`, `reference-mole.png` | Copied from the original Eumo presentation. The Pomodoro and Cat On Chair illustrations share the reference sprite. See `present/THIRD_PARTY.md` for image provenance. |
 | `folio-shovel.png`, `folio-pickaxe.png` | Eumo's original Garden shovel and Focus pickaxe artwork, rasterized for the page numbers. |
+| `rollout-campus.png`, `rollout-checklist.png` | Eumo's original mole artwork with new pixel props for campus outreach and the market test. |
+| `rollout-laptop.png` | Eumo’s original `rog-laptop` collectible, rendered from `treasures.js`. |
 
 The iteration timeline uses the author's estimate of roughly 40–50 working versions. September reflects the author's account of the initial brief. The earliest dated LOOP PET archive is from October, and the Git history provides evidence for the selected October and November milestones.
 
