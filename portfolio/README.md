@@ -14,7 +14,7 @@
 
 V1 has 14 numbered pages. The competitive research page groups online study and timers separately from physical toys and digital companions. The iteration overview uses original archive screenshots and links to the full September–November sequence. The Business Model page carries over the original presentation's proposed revenue streams.
 
-The current 16-page portfolio ends with Market Rollout and Credits. Product Features is followed by the three physical prototype stages (`#objects`, page 13) and the fit and assembly revisions (`#physical-assembly`, page 14). The iteration timeline links directly to the physical process. The V1 archive retains the original page order.
+The current 17-page portfolio ends with Market Rollout and Credits. Product Features is followed by the three physical prototype stages (`#objects`, page 13), the fit and assembly revisions (`#physical-assembly`, page 14) and the exterior and exploded concepts (`#canele-concept`, page 15). The iteration timeline links directly to the physical process. The V1 archive retains the original page order.
 
 ## Image evidence
 
@@ -26,6 +26,7 @@ The current 16-page portfolio ends with Market Rollout and Credits. Product Feat
 | `physical-controls.jpg`, `physical-touch.jpg`, `physical-enclosure.jpg` | Yun Ye’s *Eumo / Canele Prototype Book*, p. 5, cross-checked against the *Physical Prototype Grouping Sheet*. These are prototype photos, scaled for the web. The final image shows printed parts. |
 | `physical-keychains.jpg`, `physical-toppers.jpg` | Yun Ye’s Prototype Book, p. 7. The photographs show the beaded keychain prototypes and separate physical toppers. |
 | `physical-shell-cad.png`, `physical-button-cad.png` | Yun Ye’s Prototype Book, p. 9. CAD images of screen retention, rear cover and the V12 two-piece button. Fit observations are documented on p. 12. |
+| `canele-concept-exterior.png`, `canele-concept-exploded.png` | Yun Ye’s Prototype Book, p. 16. AI-assisted illustrations showing intended form and part relationships. Electronics are schematic. |
 | `keychain-lavender.png` | Retouched from the supplied team prototype photo. |
 | `canele-yellow.png` | Product visualization based on the enclosure model and yellow working-prototype photo. |
 | `early-pixels.png` | Preserved LOOP PET Pixel v1 development preview. |
