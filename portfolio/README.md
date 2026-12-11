@@ -6,15 +6,15 @@
 - Desktop chapters are sized to the viewport. The lower-right arrows move through them in order. Long content can still scroll at smaller viewport heights and higher zoom.
 - The Need Key sits under the opening product images. Each product image opens its corresponding feature in the walkthrough after the research and iteration sections.
 - Open `Eumo_Individual_Portfolio_Editable.html` in a browser to edit text or add images locally.
-- Add the actual process and finished enclosure photos, with captions and credits. Add TA credit where applicable.
-- Save an editable snapshot, then use **Export fixed HTML** once the images and captions are complete. The exported copy contains its own assets and has no editor controls. Retain that file as submitted.
+- The physical prototype photos are prefilled. Replace a photo and update its caption as needed. Add TA credit where applicable.
+- Save an editable snapshot, then use **Export fixed HTML** when the portfolio is ready to submit. The exported copy contains its own assets and has no editor controls. Retain that file as submitted.
 - To rebuild the download artifacts from source, run `python3 portfolio/export.py /path/to/downloads` from the repository root.
 
 ## V1 handoff
 
 V1 has 14 numbered pages. The competitive research page groups online study and timers separately from physical toys and digital companions. The iteration overview uses original archive screenshots and links to the full September–November sequence. The Business Model page carries over the original presentation's proposed revenue streams.
 
-The 15-page portfolio adds the December Shared Study Room chapter after November and ends with Market Rollout and Credits. Page 13 (`#objects`) is reserved for physical product iteration, immediately after Product Features. Add the making-process and finished-prototype photos, captions and actual changes when the materials are ready. The V1 archive retains the original page order.
+The current 16-page portfolio ends with Market Rollout and Credits. Product Features is followed by the three physical prototype stages (`#objects`, page 13) and the fit and assembly revisions (`#physical-assembly`, page 14). The iteration timeline links directly to the physical process. The V1 archive retains the original page order.
 
 ## Image evidence
 
@@ -23,6 +23,9 @@ The 15-page portfolio adds the December Shared Study Room chapter after November
 | `early-concept.png` | Original LOOP PET landing-page screenshot, copied from `desktop_top.png` in the supplied October archive. |
 | `early-companion.png` | Interactive LOOP PET soft prototype archive. Captured in isolated Chromium. |
 | `early-physical-concept.png` | Original LOOP PET archive’s desk, wrist and bag form studies. |
+| `physical-controls.jpg`, `physical-touch.jpg`, `physical-enclosure.jpg` | Yun Ye’s *Eumo / Canele Prototype Book*, p. 5, cross-checked against the *Physical Prototype Grouping Sheet*. These are prototype photos, scaled for the web. The final image shows printed parts. |
+| `physical-keychains.jpg`, `physical-toppers.jpg` | Yun Ye’s Prototype Book, p. 7. The photographs show the beaded keychain prototypes and separate physical toppers. |
+| `physical-shell-cad.png`, `physical-button-cad.png` | Yun Ye’s Prototype Book, p. 9. CAD images of screen retention, rear cover and the V12 two-piece button. Fit observations are documented on p. 12. |
 | `keychain-lavender.png` | Retouched from the supplied team prototype photo. |
 | `canele-yellow.png` | Product visualization based on the enclosure model and yellow working-prototype photo. |
 | `early-pixels.png` | Preserved LOOP PET Pixel v1 development preview. |
@@ -42,4 +45,4 @@ The 15-page portfolio adds the December Shared Study Room chapter after November
 
 The iteration timeline uses the author's estimate of roughly 40–50 working versions. September reflects the author's account of the initial brief. The earliest dated LOOP PET archive is from October, and the Git history provides evidence for the selected October and November milestones.
 
-The current portfolio documents software verification and the planned study. Final enclosure photographs, making-process photos and measured Canele hardware results are still due. The interface and archival captures are digital evidence. They show no real participant records. The original product and team presentation remain separate.
+The portfolio includes the original physical prototype photographs and V12 CAD evidence. The 11 December prototype record describes fit feedback and designer-reported synchronization. A final assembled photograph and quantitative Canele hardware acceptance results are still pending.
